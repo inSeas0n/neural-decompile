@@ -1,0 +1,35 @@
+{
+  "title": "NeuralDecompile: Witness-First Neural-to-Lean-4 Decompilation, Preorder E-Graphs & Dual-Lane Pure-Init Lean 4.37.0 Palomar 5/5 Certificates",
+  "version": "1.0.0",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "Pure-Init",
+    "Palomar 5-Kernel Verification",
+    "Preorder E-Graph",
+    "Sum-of-Squares Certificates",
+    "Performance Estimation Problem",
+    "Neural Decompilation",
+    "Formal Verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/inSeas0n/neural-decompile",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ],
+  "description": "NeuralDecompile v1.0.0 is a dual-lane witness-first neural-to-Lean-4 decompilation system combining: (1) Lane 1 (formal/), preserving 36 zero-sorry Mathlib4 v4.36.0 Hilbert-space certificates (Altschuler-Parrilo Q(sqrt(2)) T=3 Silver Stepsize, Nesterov NAG, Polyak Heavy-Ball, Polyak-Lojasiewicz, 2x2 Bottcher-Wenzel, Artin-Motzkin, Nesbitt, Schur/Sylvester, C4 walk-trace); (2) Lane 2 (lean/), a standalone 0-dependency Pure-Init Lean 4.37.0 Palomar 5/5 certification tower (121 public theorems: 33 zero-axiom, 88 propext-only, 0 Classical.choice, 20 cross-language golden vectors, 8 kernel-failing negative controls); (3) an offline Rust proof-producing preorder e-graph engine (rust/egg_simplifier) cross-checked against Lean golden vectors and Python CEGIS/Z3; and (4) reproducible RTX 4070 Ti SUPER sm_89 FP64 differentiable PEP BMI discovery receipts verified against independent CVXPY/CLARABEL SDPs. Authored by Jordan D. Endres with AI assistance from Antigravity (Gemini 4 Neon xHigh). Independent research; not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., Springer Nature / Nature Portfolio, NVIDIA Corporation, AMD, Meta Platforms, or the Rust Foundation."
+}

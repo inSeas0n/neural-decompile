@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0",
+  "repo": "inSeas0n/neural-decompile",
+  "lake_dir": "lean",
+  "lean_version": "v4.37.0",
+  "challenge_module": "Challenge",
+  "solution_module": "NeuralDecompileCert",
+  "challenge_file": "lean/Challenge.lean",
+  "axioms_allowed": [
+    "propext",
+    "Quot.sound"
+  ],
+  "axioms_observed": [
+    "propext"
+  ],
+  "classical_choice_count": 0,
+  "public_theorems_total": 121,
+  "public_theorems_zero_axiom": 33,
+  "public_theorems_propext_only": 88,
+  "mathlib4_lane1_theorems_preserved": 36,
+  "comparator_hash": "5c1da15d9c49b10b48238a7c82bab7936535a8c10710b79db1bf363b22141353",
+  "theorems": [
+    "NeuralDecompileCert.sign_le_sound",
+    "NeuralDecompileCert.sign_add_sound",
+    "NeuralDecompileCert.sign_mul_sound",
+    "NeuralDecompileCert.sign_pow_sound",
+    "NeuralDecompileCert.evalSign_sound",
+    "NeuralDecompileCert.evalSign_ctx_mono",
+    "NeuralDecompileCert.rule_abs_triangle",
+    "NeuralDecompileCert.rule_young_2ab",
+    "NeuralDecompileCert.rule_weighted_young_cleared",
+    "NeuralDecompileCert.rule_cauchy_schwarz_2d",
+    "NeuralDecompileCert.rule_cauchy_schwarz_3d",
+    "NeuralDecompileCert.rule_amgm_3_sq",
+    "NeuralDecompileCert.rule_schur_2x2_psd",
+    "NeuralDecompileCert.rule_div_pos_cleared_iff",
+    "NeuralDecompileCert.checkRuleStep_sound",
+    "NeuralDecompileCert.bfs_path_sound",
+    "NeuralDecompileCert.motzkin_artin_sos_identity",
+    "NeuralDecompileCert.motzkin_global_nonneg",
+    "NeuralDecompileCert.nesbitt_cleared_ineq",
+    "NeuralDecompileCert.bw2x2_traceless_sos_identity",
+    "NeuralDecompileCert.bw2x2_general_ineq",
+    "NeuralDecompileCert.sylvester_3x3_psd_nonneg",
+    "NeuralDecompileCert.silver_t3_all_pivots_pos",
+    "NeuralDecompileCert.heavy_ball_beats_gd_strict"
+  ],
+  "golden_vectors_file": "artifacts/golden_vectors.json",
+  "golden_vectors_total": 20,
+  "golden_vectors_sha256": "3a74fadfeab6abd349cd9a438f4611dc5a0d4d2a06c1e013cc59ba1f9bf4df5b",
+  "negative_controls": [
+    {
+      "file": "lean/neg/neg_01_sign_unknown_pos.lean",
+      "expected_rc": 1,
+      "sha256": "7f11e554b0b1351ebc580a48dcb39b9532cc30f0a82ce63330abc276f460cddf"
+    },
+    {
+      "file": "lean/neg/neg_02_reversed_young.lean",
+      "expected_rc": 1,
+      "sha256": "5dc7a1b298ccaa2db1bb59b4014401e5d99f50ffddf95e8edb76dddcecbce649"
+    },
+    {
+      "file": "lean/neg/neg_03_unrestricted_scale.lean",
+      "expected_rc": 1,
+      "sha256": "2cc1c451d4377843b96c223ea6aa74916ec60dc7df9005a5225706116c0ae236"
+    },
+    {
+      "file": "lean/neg/neg_04_indefinite_schur.lean",
+      "expected_rc": 1,
+      "sha256": "81a365cd95f9bf7bf641031e1784a5a04d8d9c6f1028e6a0dd9cfe4a2fc70b79"
+    },
+    {
+      "file": "lean/neg/neg_05_motzkin_shifted.lean",
+      "expected_rc": 1,
+      "sha256": "cbe7717767cad5db33e14a1056fb32c3541b493eec591e3468960b2810c578ea"
+    },
+    {
+      "file": "lean/neg/neg_06_nesbitt_negative_var.lean",
+      "expected_rc": 1,
+      "sha256": "9e01f14535e9a562acdeb11156e16a407c70c5d24cbc005c8be04d98de5ef5ae"
+    },
+    {
+      "file": "lean/neg/neg_07_silver_bad_pivot.lean",
+      "expected_rc": 1,
+      "sha256": "23e5e4945c880e7e46e1b8fef6e5e80c22c828629f41f1ac658f16f9edf85de8"
+    },
+    {
+      "file": "lean/neg/neg_08_heavy_ball_degenerate.lean",
+      "expected_rc": 1,
+      "sha256": "1e5e99f41558a2fedc94642d7fd4312527fdb66f889919131819ceb487dd332e"
+    }
+  ],
+  "file_sha256": {
+    "lean/lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e",
+    "lean/lakefile.toml": "e186fef05545680b5bcf2c21bbae2025893df46d31ed818141a5bc89a0fb2d97",
+    "lean/lake-manifest.json": "9de8c86bbb311d5d72d0474b8cf9ef2dc7771a1de0e42ed8cd12fa2fabe74777",
+    "lean/NeuralDecompileCert.lean": "18edd15695e8c6c878ee4ab8d2e333fad0589af8d1675d0ab2271c67b35978b9",
+    "lean/NeuralDecompileCert/SignLattice.lean": "cc2a793fc8503f4bfc9c324d71a534857608fbd28d73c01fcb8a89e5039bfd3d",
+    "lean/NeuralDecompileCert/PreorderSoundness.lean": "017b63569250fca07fc32615dab01c7e6fd17eb448c82c672413fb58cd57dbed",
+    "lean/NeuralDecompileCert/WitnessSOS.lean": "ff665e6ab55a0c377faf27857ca7a3349ad0d5929d8c8f922baf97cabd2ef954",
+    "lean/Challenge.lean": "64b0582370cf162cc08c9e13b9fbdf16ee01db2f203dfadfcfe8df3666d4dfb2",
+    "lean/VerifyAxioms.lean": "43352bb765149ae95ea141103632a647701079625977df04d225a9d653dff5d8",
+    "lean/EmitGoldenVectors.lean": "88820c058ee940bbba76a834be99e665d5365a4dbfe602e8abc9d773f38a1e7a"
+  },
+  "paranoid_kernel_receipt": {
+    "lane2_check_level": "KERNEL_PARANOID",
+    "palomar_lane": "lean",
+    "palomar_ready": true,
+    "kernels_passed": [
+      "con-leche",
+      "con-ron",
+      "lean-kernel-challenge",
+      "leanchecker-paranoid",
+      "nanoda_bin"
+    ],
+    "kernels_skipped": [
+      "lean4lean:incompatible_olean_header_v4.37.0",
+      "ndjson-replay:mathlib_closure_skipped"
+    ],
+    "paranoid_theorems_checked": 24,
+    "dual_lane_audit_note": "Lane 2 (lean/, lake_dir='lean') passes 5/5 Palomar kernels (palomar_ready=true, 24 theorems, <3s). Repo-level agy-verify --paranoid also scans preserved Lane 1 (formal/, Mathlib4 v4.36.0, 36 theorems, 0 sorry), which is intentionally untouched with no Challenge.lean/Axioms.lean."
+  }
+}

@@ -1,0 +1,679 @@
+{
+  "schema_version": "1.0",
+  "repo": "inSeas0n/neural-decompile",
+  "precision_ladder": [
+    "Phase 1: PyTorch FP64 Adam on target accelerator (CUDA sm_89 / CPU fallback)",
+    "Phase 2: CPU FP64 SciPy L-BFGS-B annealing, pruning & feasibility polish",
+    "Phase 3: Independent CVXPY/CLARABEL primal SDP check + LLL algebraic snap"
+  ],
+  "device_telemetry": {
+    "requested_device": "cuda",
+    "selected_device": "cuda:0",
+    "cuda_used": true,
+    "cpu_fallback_supported": true,
+    "torch_version": "2.11.0+cu128",
+    "python_version": "3.14.10",
+    "platform": "Windows",
+    "gpu_name": "NVIDIA GeForce RTX 4070 Ti SUPER",
+    "cuda_capability": "8.9",
+    "sm_arch": "sm_89",
+    "total_vram_mib": 16375.5,
+    "peak_vram_allocated_mib": 22.456
+  },
+  "summary": {
+    "n_support": 7,
+    "n_schedule_problems": 6,
+    "n_lyapunov_problems": 1,
+    "unweighted_mean_bmi_residual": 9.199220084809623e-05,
+    "unweighted_mean_f_elim_residual": 1.9227576179464282e-05,
+    "unweighted_mean_schedule_sdp_gap": 3.876830033222589e-06,
+    "max_schedule_sdp_gap": 2.305446405692635e-05,
+    "rate_surrogate_vs_sdp_pearson_r": 0.9999999999992951,
+    "rate_surrogate_vs_sdp_spearman_rho": 1.0,
+    "trajectory_bmi_vs_sdp_gap_pearson_r": 0.9131383924287078,
+    "trajectory_bmi_vs_sdp_gap_spearman_rho": 0.8871816924314668,
+    "surrogate_anchor_correlation": 0.9131383924287078,
+    "anti_goodhart_threshold": 0.85,
+    "anti_goodhart_passed": true,
+    "u_curve_divergence": false,
+    "all_sdp_verified": true,
+    "total_wall_s": 52.9818
+  },
+  "schedule_problems": [
+    {
+      "problem_id": "nonconvex_t1_fixed_h1",
+      "problem_class": "nonconvex",
+      "T": 1,
+      "fixed_h": [
+        1.0
+      ],
+      "h_float": [
+        1.0
+      ],
+      "h_exact": [
+        "1"
+      ],
+      "C_T_float": 2.5,
+      "C_T_exact": "5/2",
+      "sdp_C_T": 2.500000000891639,
+      "reference_C_T": 2.5,
+      "reference_formula": "5/2",
+      "sdp_gap": 8.916392069124868e-10,
+      "sdp_status": "optimal",
+      "bmi_residual": 3.112574077356489e-16,
+      "f_elim_residual": 2.220446049250313e-16,
+      "active_multipliers": 1,
+      "polish_iters": 15,
+      "adam_device": "cuda:0",
+      "adam_wall_s": 2.2054,
+      "total_wall_s": 2.5732,
+      "u_curve_divergence": false,
+      "checkpoints": [
+        {
+          "stage": "init",
+          "bmi_residual": 0.39788858431853624,
+          "f_elim_residual": 0.2985338225054138,
+          "C_T_float": 23.031883461148773,
+          "sdp_C_T": 2.500000000891639,
+          "sdp_gap": 20.531883460257134,
+          "sdp_status": "optimal",
+          "h_float": [
+            1.0
+          ]
+        },
+        {
+          "stage": "mid_adam",
+          "bmi_residual": 0.006633583665372931,
+          "f_elim_residual": 2.3987655787658317e-05,
+          "C_T_float": 2.45057839635994,
+          "sdp_C_T": 2.500000000891639,
+          "sdp_gap": 0.04942160453169908,
+          "sdp_status": "optimal",
+          "h_float": [
+            1.0
+          ]
+        },
+        {
+          "stage": "post_adam",
+          "bmi_residual": 4.2551763720482735e-05,
+          "f_elim_residual": 5.135649628777688e-06,
+          "C_T_float": 2.4278928353225946,
+          "sdp_C_T": 2.500000000891639,
+          "sdp_gap": 0.07210716556904462,
+          "sdp_status": "optimal",
+          "h_float": [
+            1.0
+          ]
+        },
+        {
+          "stage": "post_anneal",
+          "bmi_residual": 2.0000000020302705e-06,
+          "f_elim_residual": 2.692582399924909e-07,
+          "C_T_float": 2.500013406321886,
+          "sdp_C_T": 2.500000000891639,
+          "sdp_gap": 1.3405430246749006e-05,
+          "sdp_status": "optimal",
+          "h_float": [
+            1.0
+          ]
+        },
+        {
+          "stage": "final_polish",
+          "bmi_residual": 3.112574077356489e-16,
+          "f_elim_residual": 2.220446049250313e-16,
+          "C_T_float": 2.5,
+          "sdp_C_T": 2.500000000891639,
+          "sdp_gap": 8.916392069124868e-10,
+          "sdp_status": "optimal",
+          "h_float": [
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "problem_id": "nonconvex_t2_fixed_h11",
+      "problem_class": "nonconvex",
+      "T": 2,
+      "fixed_h": [
+        1.0,
+        1.0
+      ],
+      "h_float": [
+        1.0,
+        1.0
+      ],
+      "h_exact": [
+        "1",
+        "1"
+      ],
+      "C_T_float": 3.9999999999999805,
+      "C_T_exact": "4",
+      "sdp_C_T": 4.000000003902924,
+      "reference_C_T": 4.0,
+      "reference_formula": "4",
+      "sdp_gap": 3.902943745970333e-09,
+      "sdp_status": "optimal",
+      "bmi_residual": 1.4078208216446666e-15,
+      "f_elim_residual": 2.220446049250313e-16,
+      "active_multipliers": 2,
+      "polish_iters": 21,
+      "adam_device": "cuda:0",
+      "adam_wall_s": 4.4467,
+      "total_wall_s": 5.4827,
+      "u_curve_divergence": false,
+      "checkpoints": [
+        {
+          "stage": "init",
+          "bmi_residual": 0.2966532072749775,
+          "f_elim_residual": 0.38938726632967074,
+          "C_T_float": 23.031883461148773,
+          "sdp_C_T": 4.000000003902924,
+          "sdp_gap": 19.031883457245847,
+          "sdp_status": "optimal",
+          "h_float": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "stage": "mid_adam",
+          "bmi_residual": 0.0021872117071280606,
+          "f_elim_residual": 4.199583363387783e-05,
+          "C_T_float": 3.704216121471882,
+          "sdp_C_T": 4.000000003902924,
+          "sdp_gap": 0.29578388243104214,
+          "sdp_status": "optimal",
+          "h_float": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "stage": "post_adam",
+          "bmi_residual": 0.00017523706668028409,
+          "f_elim_residual": 6.433919960369559e-06,
+          "C_T_float": 3.682004920445718,
+          "sdp_C_T": 4.000000003902924,
+          "sdp_gap": 0.3179950834572063,
+          "sdp_status": "optimal",
+          "h_float": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "stage": "post_anneal",
+          "bmi_residual": 1.2500000515786859e-06,
+          "f_elim_residual": 3.0136407800386804e-07,
+          "C_T_float": 4.00002353138871,
+          "sdp_C_T": 4.000000003902924,
+          "sdp_gap": 2.3527485785379554e-05,
+          "sdp_status": "optimal",
+          "h_float": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "stage": "final_polish",
+          "bmi_residual": 1.4078208216446666e-15,
+          "f_elim_residual": 2.220446049250313e-16,
+          "C_T_float": 3.9999999999999805,
+          "sdp_C_T": 4.000000003902924,
+          "sdp_gap": 3.902943745970333e-09,
+          "sdp_status": "optimal",
+          "h_float": [
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "problem_id": "nonconvex_t1_unsupervised_opt",
+      "problem_class": "nonconvex",
+      "T": 1,
+      "fixed_h": null,
+      "h_float": [
+        1.1546996087668164
+      ],
+      "h_exact": [
+        null
+      ],
+      "C_T_float": 2.5396007178374997,
+      "C_T_exact": null,
+      "sdp_C_T": 2.539600728264994,
+      "reference_C_T": 2.5396007178390017,
+      "reference_formula": "1 + 8*sqrt(3)/9 at h* = 2/sqrt(3) (1.154701)",
+      "sdp_gap": 1.0427494423481676e-08,
+      "sdp_status": "optimal",
+      "bmi_residual": 7.031686292955366e-16,
+      "f_elim_residual": 2.0230178278559179e-16,
+      "active_multipliers": 2,
+      "polish_iters": 18,
+      "adam_device": "cuda:0",
+      "adam_wall_s": 3.1296,
+      "total_wall_s": 3.5381,
+      "u_curve_divergence": false,
+      "checkpoints": [
+        {
+          "stage": "init",
+          "bmi_residual": 0.40961185986558746,
+          "f_elim_residual": 0.2985338225054138,
+          "C_T_float": 23.031883461148773,
+          "sdp_C_T": 2.5345000013277073,
+          "sdp_gap": 20.497383459821066,
+          "sdp_status": "optimal",
+          "h_float": [
+            1.0999999264259372
+          ]
+        },
+        {
+          "stage": "mid_adam",
+          "bmi_residual": 0.00010343315223162028,
+          "f_elim_residual": 1.0188477645140736e-05,
+          "C_T_float": 2.437026582360684,
+          "sdp_C_T": 2.538392318935837,
+          "sdp_gap": 0.1013657365751528,
+          "sdp_status": "optimal",
+          "h_float": [
+            1.1810142931048475
+          ]
+        },
+        {
+          "stage": "post_adam",
+          "bmi_residual": 9.804424430859542e-05,
+          "f_elim_residual": 1.7868795653362462e-05,
+          "C_T_float": 2.440896000296109,
+          "sdp_C_T": 2.5392331025760853,
+          "sdp_gap": 0.09833710227997638,
+          "sdp_status": "optimal",
+          "h_float": [
+            1.1692387846320957
+          ]
+        },
+        {
+          "stage": "post_anneal",
+          "bmi_residual": 1.9688158084997997e-06,
+          "f_elim_residual": 2.6868298341129883e-07,
+          "C_T_float": 2.539612760208819,
+          "sdp_C_T": 2.539600728260052,
+          "sdp_gap": 1.2031948767088352e-05,
+          "sdp_status": "optimal",
+          "h_float": [
+            1.1546985904220308
+          ]
+        },
+        {
+          "stage": "final_polish",
+          "bmi_residual": 7.031686292955366e-16,
+          "f_elim_residual": 2.0230178278559179e-16,
+          "C_T_float": 2.5396007178374997,
+          "sdp_C_T": 2.539600728264994,
+          "sdp_gap": 1.0427494423481676e-08,
+          "sdp_status": "optimal",
+          "h_float": [
+            1.1546996087668164
+          ]
+        }
+      ]
+    },
+    {
+      "problem_id": "convex_t1_fixed_h15",
+      "problem_class": "convex",
+      "T": 1,
+      "fixed_h": [
+        1.5
+      ],
+      "h_float": [
+        1.5
+      ],
+      "h_exact": [
+        "3/2"
+      ],
+      "C_T_float": 7.999977065952727,
+      "C_T_exact": "8",
+      "sdp_C_T": 8.000000120416784,
+      "reference_C_T": 8.0,
+      "reference_formula": "8",
+      "sdp_gap": 2.305446405692635e-05,
+      "sdp_status": "optimal",
+      "bmi_residual": 9.992007221626409e-16,
+      "f_elim_residual": 1.2412670766236366e-16,
+      "active_multipliers": 4,
+      "polish_iters": 40,
+      "adam_device": "cuda:0",
+      "adam_wall_s": 2.3029,
+      "total_wall_s": 4.7447,
+      "u_curve_divergence": false,
+      "checkpoints": [
+        {
+          "stage": "init",
+          "bmi_residual": 0.1728187035501868,
+          "f_elim_residual": 1.0,
+          "C_T_float": 23.031883461148773,
+          "sdp_C_T": 8.000000120416784,
+          "sdp_gap": 15.031883340731989,
+          "sdp_status": "optimal",
+          "h_float": [
+            1.5
+          ]
+        },
+        {
+          "stage": "mid_adam",
+          "bmi_residual": 0.0004020219763902766,
+          "f_elim_residual": 2.350115603879835e-05,
+          "C_T_float": 7.885763832285024,
+          "sdp_C_T": 8.000000120416784,
+          "sdp_gap": 0.11423628813176023,
+          "sdp_status": "optimal",
+          "h_float": [
+            1.5
+          ]
+        },
+        {
+          "stage": "post_adam",
+          "bmi_residual": 0.00012313676605740786,
+          "f_elim_residual": 5.492821369387018e-06,
+          "C_T_float": 7.8957338998320585,
+          "sdp_C_T": 8.000000120416784,
+          "sdp_gap": 0.10426622058472557,
+          "sdp_status": "optimal",
+          "h_float": [
+            1.5
+          ]
+        },
+        {
+          "stage": "post_anneal",
+          "bmi_residual": 4.9646254901003495e-06,
+          "f_elim_residual": 1.2881667872514803e-07,
+          "C_T_float": 8.000404631530293,
+          "sdp_C_T": 8.000000120416784,
+          "sdp_gap": 0.0004045111135084767,
+          "sdp_status": "optimal",
+          "h_float": [
+            1.5
+          ]
+        },
+        {
+          "stage": "final_polish",
+          "bmi_residual": 9.992007221626409e-16,
+          "f_elim_residual": 1.2412670766236366e-16,
+          "C_T_float": 7.999977065952727,
+          "sdp_C_T": 8.000000120416784,
+          "sdp_gap": 2.305446405692635e-05,
+          "sdp_status": "optimal",
+          "h_float": [
+            1.5
+          ]
+        }
+      ]
+    },
+    {
+      "problem_id": "convex_t2_fixed_h15_15",
+      "problem_class": "convex",
+      "T": 2,
+      "fixed_h": [
+        1.5,
+        1.5
+      ],
+      "h_float": [
+        1.5,
+        1.5
+      ],
+      "h_exact": [
+        "3/2",
+        "3/2"
+      ],
+      "C_T_float": 13.999999999769615,
+      "C_T_exact": "14",
+      "sdp_C_T": 14.000000118935468,
+      "reference_C_T": 14.0,
+      "reference_formula": "14 (exact F_{0,L} T=2 h=[3/2, 3/2])",
+      "sdp_gap": 1.191658522969874e-07,
+      "sdp_status": "optimal",
+      "bmi_residual": 2.886579864025407e-15,
+      "f_elim_residual": 4.335559509131367e-16,
+      "active_multipliers": 9,
+      "polish_iters": 29,
+      "adam_device": "cuda:0",
+      "adam_wall_s": 6.866,
+      "total_wall_s": 8.3663,
+      "u_curve_divergence": false,
+      "checkpoints": [
+        {
+          "stage": "init",
+          "bmi_residual": 0.1207460128965488,
+          "f_elim_residual": 1.0,
+          "C_T_float": 23.031883461148773,
+          "sdp_C_T": 14.000000118935468,
+          "sdp_gap": 9.031883342213305,
+          "sdp_status": "optimal",
+          "h_float": [
+            1.5,
+            1.5
+          ]
+        },
+        {
+          "stage": "mid_adam",
+          "bmi_residual": 7.165589804147832e-05,
+          "f_elim_residual": 3.243096068557607e-05,
+          "C_T_float": 4.5562226320585895,
+          "sdp_C_T": 14.000000118935468,
+          "sdp_gap": 9.44377748687688,
+          "sdp_status": "optimal",
+          "h_float": [
+            1.5,
+            1.5
+          ]
+        },
+        {
+          "stage": "post_adam",
+          "bmi_residual": 0.0009027798286353472,
+          "f_elim_residual": 0.0018550853266251566,
+          "C_T_float": 4.9101737835674175,
+          "sdp_C_T": 14.000000118935468,
+          "sdp_gap": 9.08982633536805,
+          "sdp_status": "optimal",
+          "h_float": [
+            1.5,
+            1.5
+          ]
+        },
+        {
+          "stage": "post_anneal",
+          "bmi_residual": 4.999999169474911e-06,
+          "f_elim_residual": 9.098193147927297e-08,
+          "C_T_float": 14.001107004748958,
+          "sdp_C_T": 14.000000118935468,
+          "sdp_gap": 0.001106885813490166,
+          "sdp_status": "optimal",
+          "h_float": [
+            1.5,
+            1.5
+          ]
+        },
+        {
+          "stage": "final_polish",
+          "bmi_residual": 2.886579864025407e-15,
+          "f_elim_residual": 4.335559509131367e-16,
+          "C_T_float": 13.999999999769615,
+          "sdp_C_T": 14.000000118935468,
+          "sdp_gap": 1.191658522969874e-07,
+          "sdp_status": "optimal",
+          "h_float": [
+            1.5,
+            1.5
+          ]
+        }
+      ]
+    },
+    {
+      "problem_id": "convex_silver_t3",
+      "problem_class": "convex",
+      "T": 3,
+      "fixed_h": [
+        1.4142135623730951,
+        2.414213562373095,
+        1.4142135623730951
+      ],
+      "h_float": [
+        1.4142135623730951,
+        2.414213562373095,
+        1.4142135623730951
+      ],
+      "h_exact": [
+        "sqrt(2)",
+        "sqrt(2) + 1",
+        "sqrt(2)"
+      ],
+      "C_T_float": 22.313708455931756,
+      "C_T_exact": "8*sqrt(2) + 11",
+      "sdp_C_T": 22.31370852805997,
+      "reference_C_T": 22.31370849898476,
+      "reference_formula": "11 + 8*sqrt(2)",
+      "sdp_gap": 7.212821273583359e-08,
+      "sdp_status": "optimal",
+      "bmi_residual": 8.873581036628053e-11,
+      "f_elim_residual": 1.8383909137958155e-12,
+      "active_multipliers": 11,
+      "polish_iters": 51,
+      "adam_device": "cuda:0",
+      "adam_wall_s": 13.1404,
+      "total_wall_s": 19.0839,
+      "u_curve_divergence": false,
+      "checkpoints": [
+        {
+          "stage": "init",
+          "bmi_residual": 0.15802649262565038,
+          "f_elim_residual": 1.0,
+          "C_T_float": 23.031883461148773,
+          "sdp_C_T": 22.31370852805997,
+          "sdp_gap": 0.7181749330888039,
+          "sdp_status": "optimal",
+          "h_float": [
+            1.4142135623730951,
+            2.414213562373095,
+            1.4142135623730951
+          ]
+        },
+        {
+          "stage": "mid_adam",
+          "bmi_residual": 8.672275625093429e-05,
+          "f_elim_residual": 0.00014700829909975108,
+          "C_T_float": 4.089710372129104,
+          "sdp_C_T": 22.31370852805997,
+          "sdp_gap": 18.223998155930865,
+          "sdp_status": "optimal",
+          "h_float": [
+            1.4142135623730951,
+            2.414213562373095,
+            1.4142135623730951
+          ]
+        },
+        {
+          "stage": "post_adam",
+          "bmi_residual": 0.00045709814103311874,
+          "f_elim_residual": 0.0008586401944733483,
+          "C_T_float": 4.635437020795238,
+          "sdp_C_T": 22.31370852805997,
+          "sdp_gap": 17.678271507264732,
+          "sdp_status": "optimal",
+          "h_float": [
+            1.4142135623730951,
+            2.414213562373095,
+            1.4142135623730951
+          ]
+        },
+        {
+          "stage": "post_anneal",
+          "bmi_residual": 5.000007200356427e-06,
+          "f_elim_residual": 1.8557837990844807e-07,
+          "C_T_float": 22.318396446974948,
+          "sdp_C_T": 22.31370852805997,
+          "sdp_gap": 0.0046879189149784395,
+          "sdp_status": "optimal",
+          "h_float": [
+            1.4142135623730951,
+            2.414213562373095,
+            1.4142135623730951
+          ]
+        },
+        {
+          "stage": "final_polish",
+          "bmi_residual": 8.873581036628053e-11,
+          "f_elim_residual": 1.8383909137958155e-12,
+          "C_T_float": 22.313708455931756,
+          "sdp_C_T": 22.31370852805997,
+          "sdp_gap": 7.212821273583359e-08,
+          "sdp_status": "optimal",
+          "h_float": [
+            1.4142135623730951,
+            2.414213562373095,
+            1.4142135623730951
+          ]
+        }
+      ]
+    }
+  ],
+  "heavy_ball_lyapunov": {
+    "problem_id": "heavy_ball_lyapunov_s_025_075",
+    "problem_class": "heavy_ball_lyapunov",
+    "s_interval": [
+      0.25,
+      0.75
+    ],
+    "bmi_residual": 0.0006439453171945553,
+    "f_elim_residual": 0.000134593031416655,
+    "final_loss": 5.981458513958433e-07,
+    "min_p_eig": 0.03925058376143181,
+    "sdp_all_anchors_feasible": true,
+    "sdp_anchor_checks": [
+      {
+        "s": 0.25,
+        "sdp_feasible": true,
+        "sdp_status": "optimal"
+      },
+      {
+        "s": 0.375,
+        "sdp_feasible": true,
+        "sdp_status": "optimal"
+      },
+      {
+        "s": 0.5,
+        "sdp_feasible": true,
+        "sdp_status": "optimal"
+      },
+      {
+        "s": 0.625,
+        "sdp_feasible": true,
+        "sdp_status": "optimal"
+      },
+      {
+        "s": 0.75,
+        "sdp_feasible": true,
+        "sdp_status": "optimal"
+      }
+    ],
+    "polyak_s02_sdp_infeasible_confirmed": true,
+    "polyak_s02_sdp_status": "infeasible",
+    "lessard_3cycle_witness": {
+      "mu": "1",
+      "L": "25",
+      "alpha": "1/9",
+      "beta": "4/9",
+      "period": 3,
+      "cycle_points": [
+        "2592/1225",
+        "792/1225",
+        "-2208/1225"
+      ]
+    },
+    "polish_iters": 1000,
+    "adam_device": "cuda:0",
+    "adam_wall_s": 5.5693,
+    "total_wall_s": 9.1923,
+    "u_curve_divergence": false
+  }
+}

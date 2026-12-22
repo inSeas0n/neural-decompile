@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use NeuralDecompile in academic or industrial work, please cite it as below."
+type: software
+title: "NeuralDecompile: Witness-First Neural-to-Lean-4 Decompilation, Preorder E-Graphs & Dual-Lane Pure-Init Lean 4.37.0 Palomar 5/5 Certificates"
+version: "1.0.0"
+date-released: "2026-12-21"
+license: MIT
+repository-code: "https://github.com/inSeas0n/neural-decompile"
+url: "https://jordanendres.com"
+# identifiers: Zenodo Version and Concept DOIs backfilled in Brief B after manual mint.
+authors:
+  - given-names: "Jordan D."
+    family-names: "Endres"
+    email: "jdendres93@gmail.com"
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+keywords:
+  - "lean4"
+  - "pure-init"
+  - "palomar"
+  - "e-graph"
+  - "preorder-saturation"
+  - "sum-of-squares"
+  - "performance-estimation-problem"
+  - "neural-decompilation"
+abstract: >-
+  Witness-first neural-to-Lean-4 decompilation architecture combining FP64
+  differentiable PEP BMI discovery, an offline Rust proof-producing preorder
+  e-graph engine, 36 preserved Mathlib4 v4.36.0 Hilbert-space certificates,
+  and a 0-dependency Pure-Init Lean 4.37.0 Palomar 5/5 certification tower
+  (121 public theorems, 0 Classical.choice, 20 cross-language golden vectors,
+  and 8 kernel refutation negative controls).

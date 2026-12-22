@@ -1,0 +1,25 @@
+# Python & virtual environments
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Lean 4 / Lake build artifacts
+formal/.lake/
+lean/.lake/
+
+# Rust e-graph build artifacts
+rust/target/
+rust/*/target/
+
+# Experiment runs, checkpoints, and large numeric dumps
+runs/
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.log

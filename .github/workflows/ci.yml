@@ -1,0 +1,149 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "release/**", "public/**"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lean-palomar:
+    name: Lean 4.37.0 Pure-Init & Golden Parity
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify LF line endings and SHA256SUMS.txt
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib, subprocess, sys
+          tracked = subprocess.check_output(["git", "ls-files"], text=True).splitlines()
+          crlf = []
+          for rel in tracked:
+              p = pathlib.Path(rel)
+              if p.suffix.lower() in {".pdf", ".png", ".jpg", ".webp", ".exe"}:
+                  continue
+              if b"\r\n" in p.read_bytes():
+                  crlf.append(rel)
+          if crlf:
+              print("CRLF line endings found:", crlf, file=sys.stderr)
+              sys.exit(1)
+          print(f"LF check passed across {len(tracked)} tracked files.")
+          PY
+          sha256sum -c SHA256SUMS.txt
+
+      - name: Install elan and Lean v4.37.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build Pure-Init tower, verify axioms, challenge, and golden vectors
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd lean
+          lake build
+          lake env lean -D warningAsError=true -D warn.sorry=true VerifyAxioms.lean
+          lake env lean -D warningAsError=true -D warn.sorry=true Challenge.lean
+          lake env lean -D warningAsError=true -D warn.sorry=true --run EmitGoldenVectors.lean
+          cd ..
+          git diff --exit-code artifacts/golden_vectors.json
+          (cd artifacts && sha256sum -c golden_vectors.json.sha256)
+
+      - name: Verify all negative refutation controls fail kernel check
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd lean
+          count=0
+          for f in neg/neg_*.lean; do
+            count=$((count + 1))
+            if lake env lean "$f" >/dev/null 2>&1; then
+              echo "ERROR: negative control unexpectedly succeeded: $f" >&2
+              exit 1
+            fi
+            echo "PASS (refuted as expected): $f"
+          done
+          if [ "$count" -lt 8 ]; then
+            echo "ERROR: expected >= 8 negative controls, found $count" >&2
+            exit 1
+          fi
+
+  rust-preorder:
+    name: Rust Preorder E-Graph (test + release)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install stable Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Run Rust unit tests and build release binary
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo test --manifest-path rust/egg_simplifier/Cargo.toml --locked
+          cargo build --release --manifest-path rust/egg_simplifier/Cargo.toml --locked
+
+      - name: Upload compiled egg_simplifier binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: egg-simplifier-linux
+          path: rust/egg_simplifier/target/release/egg_simplifier
+          if-no-files-found: error
+
+  python-fast-cpu:
+    name: Python Fast CPU Differential, Z3 & Hygiene
+    runs-on: ubuntu-latest
+    needs: [rust-preorder]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download compiled Linux egg_simplifier binary
+        uses: actions/download-artifact@v4
+        with:
+          name: egg-simplifier-linux
+          path: rust/egg_simplifier/target/release
+
+      - name: Mark egg_simplifier executable
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x rust/egg_simplifier/target/release/egg_simplifier
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install lightweight CPU dependencies (skip pytorch-cu128)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip
+          python -m pip install --no-cache-dir \
+            pytest ruff sympy z3-solver numpy scipy pydantic mpmath clarabel cvxpy
+          python -m pip install --no-deps --no-build-isolation -e .
+
+      - name: Run Ruff lint and CPU differential + Z3 + hygiene suite
+        shell: bash
+        run: |
+          set -euo pipefail
+          ruff check src/ tests/ scripts/
+          pytest -q \
+            tests/test_lean_rust_golden_parity.py \
+            tests/test_preorder_egraph.py \
+            tests/test_hpr2_resolver.py \
+            tests/test_ir.py \
+            tests/test_public_hygiene_and_z3.py

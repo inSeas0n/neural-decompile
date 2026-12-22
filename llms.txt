@@ -1,0 +1,19 @@
+# NeuralDecompile v1.0.0 — LLM Router
+
+> Independent research by Jordan D. Endres (ORCID `0009-0007-1081-324X`, https://jordanendres.com) with AI assistance from Gemini 4 Neon xHigh. Not affiliated with Google LLC, Google DeepMind, Alphabet Inc., Springer Nature / Nature Portfolio, NVIDIA, AMD, Meta, or the Rust Foundation.
+
+## Dual-Lane Architecture
+- **Lane 2 (`lean/`, Pure-`Init` Lean `v4.37.0`, Palomar `5/5`, `0` Mathlib4):**
+  - `lean/NeuralDecompileCert/SignLattice.lean` (`57` thms): 3-state `SignCtx` (`Pos`/`NonNeg`/`Unknown`) mirroring `rust/egg_simplifier/src/preorder.rs`.
+  - `lean/NeuralDecompileCert/PreorderSoundness.lean` (`31` thms): preorder rules, contextual lifting, `checkRuleStep_sound`, `bfs_path_sound`.
+  - `lean/NeuralDecompileCert/WitnessSOS.lean` (`33` thms): Artin-Motzkin, Nesbitt, 2x2 Bottcher-Wenzel, 3x3 Sylvester `LDL^T`, `Z[sqrt(2)]` Silver T=3 pivots, Heavy-Ball > GD.
+  - **Audit:** `121` public theorems (`33` zero-axiom `[]`, `88` `[propext]`-only, `0` `Classical.choice`, `0` `sorryAx`, `0` `native_decide`), `24` Challenge pins (`lean/Challenge.lean`), `20` Lean golden vectors (`artifacts/golden_vectors.json`), `8` kernel refutations (`lean/neg/neg_01..08.lean`).
+- **Lane 1 (`formal/`, Mathlib4 `v4.36.0`, untouched):** `36` Hilbert-space theorems (`0` `sorry`: Silver T=3, NAG, Heavy-Ball, Polyak-PL, Bottcher-Wenzel 2x2, Motzkin/Nesbitt, Schur/Sylvester, C4).
+- **Rust E-Graph (`rust/egg_simplifier/`):** Offline `egg` 0.11 proof-producing preorder saturation (`8` tests + release binary), differential-verified on all `20` Lean golden vectors.
+- **Python & Silicon (`src/neural_decompile/`, `scripts/`):** FP64 PEP BMI discovery, Z3/SymPy CEGIS, CVXPY/CLARABEL SDP anchor, opt-in zero-PII `hpr2_resolver.py`, RTX `sm_89` / CPU receipt (`artifacts/gpu_discovery_receipt.json`).
+
+## Verify Commands
+- Pure-Init Lean: `cd lean && lake build && lake env lean -D warningAsError=true -D warn.sorry=true VerifyAxioms.lean && lake env lean -D warningAsError=true -D warn.sorry=true Challenge.lean`
+- Rust: `cargo test --manifest-path rust/egg_simplifier/Cargo.toml --locked && cargo build --release --manifest-path rust/egg_simplifier/Cargo.toml --locked`
+- Python CPU: `pytest -q tests/test_lean_rust_golden_parity.py tests/test_preorder_egraph.py tests/test_hpr2_resolver.py tests/test_ir.py tests/test_public_hygiene_and_z3.py`
+- Metadata: `formalization.yaml`, `comparator.json`, `CITATION.cff`, `codemeta.json`, `.zenodo.json`, `SHA256SUMS.txt`

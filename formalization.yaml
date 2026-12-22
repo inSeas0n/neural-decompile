@@ -1,0 +1,119 @@
+version: "v0.4"
+schema_version: "0.4"
+
+project:
+  title: "NeuralDecompile: Dual-Lane Preorder E-Graph & Algebraic SOS Certification"
+  short_name: "NeuralDecompile"
+  repository: "https://github.com/inSeas0n/neural-decompile"
+  homepage: "https://jordanendres.com"
+  license: "MIT"
+  authors:
+    - name: "Jordan D. Endres"
+      orcid: "0009-0007-1081-324X"
+  language: "Lean 4"
+  lean_version: "v4.37.0"
+  lake_dir: "lean"
+  axioms_allowed:
+    - "propext"
+    - "Quot.sound"
+  axioms_observed:
+    - "propext"
+  dependencies: []
+
+classification:
+  msc:
+    - "68V15"
+    - "68V20"
+    - "90C22"
+    - "90C25"
+    - "15A45"
+  keywords:
+    - "e-graph"
+    - "preorder-saturation"
+    - "sum-of-squares"
+    - "performance-estimation-problem"
+    - "lean4"
+    - "palomar"
+    - "pure-init"
+
+sources:
+  - title: "Performance Estimation Problems for First-Order Optimization Methods"
+    authors: "Adrien B. Taylor, Julien M. Hendrickx, Francois Glineur"
+    year: 2017
+    doi: "10.1007/s10107-016-1009-3"
+  - title: "Acceleration by Stepsize Hedging: Multi-Step Descent and the Silver Stepsize Schedule"
+    authors: "Jason M. Altschuler, Pablo A. Parrilo"
+    year: 2025
+    arxiv: "2309.07879"
+  - title: "The Frobenius Norm and the Commutator"
+    authors: "Albrecht Bottcher, David Wenzel"
+    year: 2008
+    doi: "10.1016/j.laa.2008.05.020"
+  - title: "egg: Fast and Extensible Equality Saturation"
+    authors: "Max Willsey, Chandrakana Nandi, Yisu Remy Wang, Oliver Flatt, Zachary Tatlock, Pavel Panchekha"
+    year: 2021
+    doi: "10.1145/3434304"
+
+related_formalizations:
+  - title: "Passive Quantum Memory (Palomar 5-Kernel Verification Convention)"
+    url: "https://github.com/pmhayden/passive-quantum-memory"
+    arxiv: "2611.21749"
+    relationship: "other"
+
+automation:
+  ai_assisted: true
+  primary_model: "Gemini 4 Neon xHigh"
+  notes: "Dual-lane architecture: Lane 1 preserves 36 Mathlib4 v4.36.0 Hilbert-space theorems untouched in formal/; Lane 2 is a 0-dependency Pure-Init Lean 4.37.0 Palomar 5/5 tower (121 public theorems: 33 zero-axiom, 88 propext-only, 0 Classical.choice) under lean/."
+
+status:
+  sorry_count: 0
+  lean_pos_files: 18
+  lean_pos_files_lane1_formal: 11
+  lean_pos_files_lane2_pure_init: 7
+  lean_neg_files: 8
+  public_theorems_pure_init: 121
+  public_theorems_pure_init_zero_axiom: 33
+  public_theorems_pure_init_propext_only: 88
+  public_theorems_mathlib4_lane1: 36
+  lean_pos_theorems_all_decls: 168
+  golden_vectors_total: 20
+  main_results:
+    - declaration: "NeuralDecompileCert.evalSign_sound"
+      file: "lean/NeuralDecompileCert/SignLattice.lean"
+      summary: "Soundness of 3-state SignCtx abstract interpreter mirroring rust/egg_simplifier/src/preorder.rs"
+    - declaration: "NeuralDecompileCert.evalSign_ctx_mono"
+      file: "lean/NeuralDecompileCert/SignLattice.lean"
+      summary: "Monotonicity of SignCtx evaluation under lattice refinement"
+    - declaration: "NeuralDecompileCert.rule_weighted_young_cleared"
+      file: "lean/NeuralDecompileCert/PreorderSoundness.lean"
+      summary: "Cleared-denominator weighted Young inequality for positive weights"
+    - declaration: "NeuralDecompileCert.rule_cauchy_schwarz_3d"
+      file: "lean/NeuralDecompileCert/PreorderSoundness.lean"
+      summary: "Exact 3D Cauchy-Schwarz inequality over Int"
+    - declaration: "NeuralDecompileCert.rule_schur_2x2_psd"
+      file: "lean/NeuralDecompileCert/PreorderSoundness.lean"
+      summary: "Unscaled 2x2 Schur complement PSD certificate"
+    - declaration: "NeuralDecompileCert.checkRuleStep_sound"
+      file: "lean/NeuralDecompileCert/PreorderSoundness.lean"
+      summary: "Soundness of wildcard-free proof-witness-tagged preorder step checker"
+    - declaration: "NeuralDecompileCert.bfs_path_sound"
+      file: "lean/NeuralDecompileCert/PreorderSoundness.lean"
+      summary: "Inductive soundness of arbitrary-length BFS preorder paths"
+    - declaration: "NeuralDecompileCert.motzkin_global_nonneg"
+      file: "lean/NeuralDecompileCert/WitnessSOS.lean"
+      summary: "Global nonnegativity of the Motzkin polynomial via Artin 3-square SOS identity"
+    - declaration: "NeuralDecompileCert.nesbitt_cleared_ineq"
+      file: "lean/NeuralDecompileCert/WitnessSOS.lean"
+      summary: "Sharp cleared-denominator Nesbitt inequality for positive integers"
+    - declaration: "NeuralDecompileCert.bw2x2_general_ineq"
+      file: "lean/NeuralDecompileCert/WitnessSOS.lean"
+      summary: "Unrestricted 2x2 Bottcher-Wenzel commutator inequality via twiceTraceless integer shift"
+    - declaration: "NeuralDecompileCert.sylvester_3x3_psd_nonneg"
+      file: "lean/NeuralDecompileCert/WitnessSOS.lean"
+      summary: "3x3 Sylvester criterion PSD certificate via exact two-step LDL^T identity"
+    - declaration: "NeuralDecompileCert.silver_t3_all_pivots_pos"
+      file: "lean/NeuralDecompileCert/WitnessSOS.lean"
+      summary: "Exact Z[sqrt(2)] positivity of all four Altschuler-Parrilo T=3 Silver LDL^T pivots"
+    - declaration: "NeuralDecompileCert.heavy_ball_beats_gd_strict"
+      file: "lean/NeuralDecompileCert/WitnessSOS.lean"
+      summary: "Strict cleared-denominator acceleration of Polyak Heavy-Ball over optimal GD"

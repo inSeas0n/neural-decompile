@@ -1,0 +1,25 @@
+name = "NeuralDecompileCert"
+version = "1.0.0"
+defaultTargets = ["NeuralDecompileCert", "Challenge", "VerifyAxioms", "EmitGoldenVectors"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+warn.sorry = true
+warningAsError = true
+
+[[lean_lib]]
+name = "NeuralDecompileCert"
+moreLeanArgs = ["-DwarningAsError=true", "-Dwarn.sorry=true", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false"]
+
+[[lean_lib]]
+name = "Challenge"
+moreLeanArgs = ["-DwarningAsError=true", "-Dwarn.sorry=true", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false"]
+
+[[lean_lib]]
+name = "VerifyAxioms"
+moreLeanArgs = ["-DwarningAsError=true", "-Dwarn.sorry=true", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false"]
+
+[[lean_lib]]
+name = "EmitGoldenVectors"
+moreLeanArgs = ["-DwarningAsError=true", "-Dwarn.sorry=true", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false"]
