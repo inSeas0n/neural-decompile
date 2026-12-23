@@ -6,7 +6,7 @@
   "datePublished": "2026-12-21",
   "dateModified": "2026-12-21",
   "license": "https://spdx.org/licenses/MIT",
-  "identifier": "https://doi.org/10.5281/zenodo.REPLACE_ND_VER",
+  "identifier": "https://doi.org/10.5281/zenodo.25552907",
   "codeRepository": "https://github.com/inSeas0n/neural-decompile",
   "url": "https://jordanendres.com",
   "description": "Witness-first neural-to-Lean-4 decompilation, offline Rust preorder e-graphs, FP64 differentiable PEP BMI discovery, 36 preserved Mathlib4 v4.36.0 theorems, and a 121-theorem Pure-Init Lean 4.37.0 Palomar 5/5 verification tower (0 Classical.choice).",
