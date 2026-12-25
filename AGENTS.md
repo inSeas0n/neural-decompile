@@ -1,0 +1,7 @@
+# Agent Workspace Guidelines (`NeuralDecompile`)
+
+- **Dual-Lane Verification Boundary:** Keep Lane 2 (`lean/`, Pure-`Init` Lean `4.37.0`, `0` Mathlib, `0 sorry`, `0 native_decide`, `0 Classical.choice`, `0 Quot.sound`, axioms strictly `<= {propext}`) strictly decoupled from Lane 1 (`formal/`, untouched Mathlib4 `v4.36.0`). Run `lake build` inside `lean/` (never create a repo-root `lean-toolchain`).
+- **Offline Rust Preorder E-Graph & Differential Parity:** Keep `rust/egg_simplifier/` (`egg` 0.11, `--offline`) bit-exact against `artifacts/golden_vectors.json` (`20/20` vectors pinned in `artifacts/golden_vectors.json.sha256`) and Python `neural_decompile.{egraph,cegis,rationalize}`.
+- **Zero-GPU Default & UTF-8 LF Hygiene:** Default `CUDA_VISIBLE_DEVICES=-1`, `HIPPO_TELEMETRY=0`, `ELAN_NO_UPDATE=1`, `PYTHONUTF8=1`, `PYTHONDONTWRITEBYTECODE=1` unless explicitly running the optional `sm_89` discovery receipt. Keep all tracked text files UTF-8 (no BOM), LF (`\n`), with zero host paths or usernames.
+- **Local-Only Safety:** Do not push, create tags, or publish releases without explicit human sign-off.
+- **Verification Gates:** Run `lake build` (in `lean/`), `cargo test --offline` (in `rust/egg_simplifier/`), `pytest tests/test_lean_rust_golden_parity.py tests/test_public_hygiene_and_z3.py -v -p no:cacheprovider`, and `agy-verify publish-audit --repos NeuralDecompile --include-staging --check-staging-meta --check-ux --paranoid --palomar-ready --pretty`.
