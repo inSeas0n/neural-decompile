@@ -16,8 +16,28 @@ namespace EmitGoldenVectors
 
 open NeuralDecompileCert
 
+private def intGe0 : Int → Bool
+  | Int.ofNat _ => true
+  | Int.negSucc _ => false
+
+private def intGt0 : Int → Bool
+  | Int.ofNat 0 => false
+  | Int.ofNat (Nat.succ _) => true
+  | Int.negSucc _ => false
+
+private def intLe (a b : Int) : Bool := intGe0 (b - a)
+private def intLt (a b : Int) : Bool := intGt0 (b - a)
+
+private def escapeAsciiBytes : List UInt8 → List Char
+  | [] => []
+  | b :: rest =>
+    match b.toNat with
+    | 92 => '\\' :: '\\' :: escapeAsciiBytes rest
+    | 34 => '\\' :: '"' :: escapeAsciiBytes rest
+    | n => Char.ofNat n :: escapeAsciiBytes rest
+
 private def jsonStr (s : String) : String :=
-  "\"" ++ (s.replace "\\" "\\\\").replace "\"" "\\\"" ++ "\""
+  "\"" ++ String.ofList (escapeAsciiBytes s.toUTF8.toList) ++ "\""
 
 private def jsonBool (b : Bool) : String :=
   if b then "true" else "false"
@@ -41,8 +61,8 @@ private def signVector (id : String) (ctx : SignCtx) (expr : SExpr)
   let sgn := evalSign ctx expr
   let val := evalExpr envSample expr
   let signOk := match sgn with
-    | .pos => val > 0
-    | .nonNeg => val >= 0
+    | .pos => intGt0 val
+    | .nonNeg => intGe0 val
     | .unknown => true
   "    {\n" ++
   "      \"id\": " ++ jsonStr id ++ ",\n" ++
@@ -76,7 +96,7 @@ private def preorderVector (id : String) (ruleName lhsSexpr rhsSexpr : String)
   "      \"lean_bfs_checked\": " ++ jsonBool leanBfsChecked ++ ",\n" ++
   "      \"lean_eval_lhs\": " ++ toString leanEvalLhs ++ ",\n" ++
   "      \"lean_eval_rhs\": " ++ toString leanEvalRhs ++ ",\n" ++
-  "      \"lean_ineq_holds\": " ++ jsonBool (leanEvalLhs <= leanEvalRhs) ++ ",\n" ++
+  "      \"lean_ineq_holds\": " ++ jsonBool (intLe leanEvalLhs leanEvalRhs) ++ ",\n" ++
   "      \"expected_rust_proved\": " ++ jsonBool expectedRustProved ++ "\n" ++
   "    }"
 
@@ -182,19 +202,19 @@ def buildJson : String :=
   let mLhs := (2 * 2 + 3 * 3) * motzkinPoly 2 3
   let mSos := motzkinArtinSos 2 3
   let v15 := witnessVector "v15_sos_motzkin_2_3" "motzkin_artin_3sq"
-    mLhs mSos (motzkinPoly 2 3) (mLhs == mSos) (motzkinPoly 2 3 >= 0)
+    mLhs mSos (motzkinPoly 2 3) (intEqb mLhs mSos) (intGe0 (motzkinPoly 2 3))
     "(+ (+ (* a a) (* 2 (* a b))) (* b b))" "(sq (+ a b))"
 
   let mSharpLhs := (1 * 1 + 1 * 1) * motzkinPoly 1 1
   let mSharpSos := motzkinArtinSos 1 1
   let v16 := witnessVector "v16_sos_motzkin_sharp_1_1" "motzkin_sharp"
-    mSharpLhs mSharpSos (motzkinPoly 1 1) (mSharpLhs == mSharpSos) (motzkinPoly 1 1 == 0)
+    mSharpLhs mSharpSos (motzkinPoly 1 1) (intEqb mSharpLhs mSharpSos) (intEqb (motzkinPoly 1 1) 0)
     "(- (sq a) (sq a))" "0"
 
   let nGap := nesbittClearedGap 1 2 3
   let nSos := nesbittSos 1 2 3
   let v17 := witnessVector "v17_sos_nesbitt_1_2_3" "nesbitt_cleared_sos"
-    nGap nSos nGap (nGap == nSos) (nGap >= 0)
+    nGap nSos nGap (intEqb nGap nSos) (intGe0 nGap)
     "(+ (* x 0) (sq a))" "(sq a)"
 
   let matA : Mat2 := ⟨3, 1, 2, -1⟩
@@ -202,14 +222,14 @@ def buildJson : String :=
   let bwLhs := (Mat2.comm matA matB).frobSq
   let bwRhs := 2 * matA.frobSq * matB.frobSq
   let v18 := witnessVector "v18_sos_bw2x2_general" "bottcher_wenzel_2x2"
-    bwLhs bwRhs (bwRhs - bwLhs) (bwLhs <= bwRhs) (bwRhs - bwLhs >= 0)
+    bwLhs bwRhs (bwRhs - bwLhs) (intLe bwLhs bwRhs) (intGe0 (bwRhs - bwLhs))
     "(- (tr (matmul A B)) (tr (matmul B A)))" "0"
 
   let sD2 := sylvesterD2 2 1 3
   let sD3 := sylvesterD3 2 1 0 3 1 2
   let sQ3 := quad3 2 1 0 3 1 2 2 (-1) 3
   let v19 := witnessVector "v19_sos_sylvester_3x3" "sylvester_3x3_psd"
-    sD2 sD3 sQ3 (sD2 > 0 && sD3 >= 0) (sQ3 >= 0)
+    sD2 sD3 sQ3 (intGt0 sD2 && intGe0 sD3) (intGe0 sQ3)
     "(tr (trans A))" "(tr A)"
 
   -- ZSqrt2 Silver pivots + Heavy-Ball strict acceleration at l_rt=3, mu_rt=1
@@ -218,9 +238,9 @@ def buildJson : String :=
   let zBad : ZSqrt2 := ⟨5, -4⟩
   let hbLhs : Int := ((3 - 1) * (3 * 3 + 1 * 1)) * ((3 - 1) * (3 * 3 + 1 * 1))
   let gdRhs : Int := ((3 + 1) * (3 * 3 - 1 * 1)) * ((3 + 1) * (3 * 3 - 1 * 1))
-  let silverAndHbOk := z17_6.isPos && z17_12.isPos && (!zBad.isPos) && (hbLhs < gdRhs)
+  let silverAndHbOk := z17_6.isPos && z17_12.isPos && (!zBad.isPos) && intLt hbLhs gdRhs
   let v20 := witnessVector "v20_sos_zsqrt2_silver_hb" "zsqrt2_silver_and_heavyball"
-    hbLhs gdRhs (gdRhs - hbLhs) silverAndHbOk (z17_6.norm > 0 && z17_12.norm == 1 && gdRhs - hbLhs == 624)
+    hbLhs gdRhs (gdRhs - hbLhs) silverAndHbOk (intGt0 z17_6.norm && intEqb z17_12.norm 1 && intEqb (gdRhs - hbLhs) 624)
     "(det (trans A))" "(det A)"
 
   let allVecs := [v01, v02, v03, v04, v05, v06, v07, v08, v09, v10,
@@ -240,6 +260,6 @@ end EmitGoldenVectors
 def main : IO Unit := do
   let outDir : System.FilePath := System.FilePath.mk "../artifacts"
   IO.FS.createDirAll outDir
-  let outPath : System.FilePath := outDir / "golden_vectors.json"
+  let outPath : System.FilePath := System.FilePath.mk "../artifacts/golden_vectors.json"
   IO.FS.writeFile outPath EmitGoldenVectors.buildJson
   IO.println s!"Emitted {outPath} (20 deterministic Lean 4.37.0 golden vectors)."

@@ -1,13 +1,15 @@
 import NeuralDecompileCert
 import NonVacuity
+import EmitGoldenVectors
 
 /-!
-# Exhaustive Axiom Audit — All 125 Public Pure-`Init` Theorems
+# Exhaustive Axiom Audit — All 125 Public Pure-`Init` Theorems & 9 Executable/Emitter Defs
 
 Pins `#print axioms` across every public theorem in `SignLattice`,
-`PreorderSoundness`, `WitnessSOS`, and `NonVacuity`: strictly `⊆ {propext}`
-(0 `Classical.choice`, 0 `Quot.sound`, 0 `sorryAx`, 0 `native_decide`,
-0 `Lean.ofReduceBool`).
+`PreorderSoundness`, `WitnessSOS`, and `NonVacuity`, plus the remaining
+7 public `Sign`/`ZSqrt2` defs and `EmitGoldenVectors.buildJson`/`main`:
+strictly `⊆ {propext}` (0 `Classical.choice`, 0 `Quot.sound`, 0 `sorryAx`,
+0 `native_decide`, 0 `Lean.ofReduceBool`).
 -/
 
 /-- info: 'NeuralDecompileCert.int_sq_nonneg' does not depend on any axioms -/
@@ -509,3 +511,41 @@ Pins `#print axioms` across every public theorem in `SignLattice`,
 /-- info: 'NonVacuity.nonvac_nesbitt_silver_heavy_ball_witness' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms NonVacuity.nonvac_nesbitt_silver_heavy_ball_witness
+
+/-! ### Executable Definitions & Golden-Vector Emitter Closure (`⊆ {propext}`) -/
+
+/-- info: 'NeuralDecompileCert.Sign.toStr' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Sign.toStr
+
+/-- info: 'NeuralDecompileCert.Sign.holds' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Sign.holds
+
+/-- info: 'NeuralDecompileCert.Sign.isPos' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Sign.isPos
+
+/-- info: 'NeuralDecompileCert.Sign.isNonNeg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Sign.isNonNeg
+
+/-- info: 'NeuralDecompileCert.ZSqrt2.sub' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.ZSqrt2.sub
+
+/-- info: 'NeuralDecompileCert.ZSqrt2.neg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.ZSqrt2.neg
+
+/-- info: 'NeuralDecompileCert.ZSqrt2.isPosProp' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.ZSqrt2.isPosProp
+
+/-- info: 'EmitGoldenVectors.buildJson' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms EmitGoldenVectors.buildJson
+
+/-- info: 'main' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms main

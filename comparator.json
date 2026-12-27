@@ -99,10 +99,17 @@
     "lean/NeuralDecompileCert/PreorderSoundness.lean": "017b63569250fca07fc32615dab01c7e6fd17eb448c82c672413fb58cd57dbed",
     "lean/NeuralDecompileCert/WitnessSOS.lean": "ff665e6ab55a0c377faf27857ca7a3349ad0d5929d8c8f922baf97cabd2ef954",
     "lean/Challenge.lean": "64b0582370cf162cc08c9e13b9fbdf16ee01db2f203dfadfcfe8df3666d4dfb2",
-    "lean/VerifyAxioms.lean": "e6ebc846cef3f065289bd465d5e49cf199054bb5693b379667a4cdc24bd2228a",
-    "lean/EmitGoldenVectors.lean": "88820c058ee940bbba76a834be99e665d5365a4dbfe602e8abc9d773f38a1e7a",
+    "lean/VerifyAxioms.lean": "5ee7f41d3fdc0bfe3dda878ce3e17d458ed55651d41dbaeb57a307e3f7fbf7ff",
+    "lean/EmitGoldenVectors.lean": "e52d3c87befbb25fb1acde3706a22841cc6dfd0499cb67f74f877f7e95cec8c3",
     "lean/NonVacuity.lean": "63ff99d29677203c475cdd6e7f2aafb34696f1b996e9bd14c4d495d5ba2ff2f4"
   },
+  "pinned_theorems": [
+    "NeuralDecompile.Discovered.TierB.walk4_equiv_quad",
+    "NeuralDecompile.Discovered.TierB.trace_pow4_eq_card_closedWalk4",
+    "NeuralDecompile.Discovered.TierB.card_closedWalk4_partition",
+    "NeuralDecompile.Discovered.TierB.card_pair_ordered",
+    "NeuralDecompile.Discovered.TierB.finset_pair_eq_pair_iff"
+  ],
   "paranoid_kernel_receipt": {
     "lane2_check_level": "KERNEL_PARANOID",
     "palomar_lane": "lean",

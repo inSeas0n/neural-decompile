@@ -234,7 +234,7 @@ def test_palomar_metadata_and_zero_classical_choice_lock() -> None:
     ch_text = (LEAN_DIR / "Challenge.lean").read_text(encoding="utf-8")
     va_infos = re.findall(r"(?m)^/-- info: (.*) -/$", va_text)
     ch_infos = re.findall(r"(?m)^/-- info: (.*) -/$", ch_text)
-    assert len(va_infos) == 125
+    assert len(va_infos) == 134  # 125 public theorems + 9 executable/emitter defs
     assert len(ch_infos) == 24
     for info in (*va_infos, *ch_infos):
         assert "Classical.choice" not in info, f"Classical.choice leaked in {info}"
@@ -244,7 +244,7 @@ def test_palomar_metadata_and_zero_classical_choice_lock() -> None:
 
     va_zero = sum("does not depend on any axioms" in ln for ln in va_infos)
     va_propext = sum("depends on axioms: [propext]" in ln for ln in va_infos)
-    assert va_zero == 37 and va_propext == 88
+    assert va_zero == 44 and va_propext == 90
 
     # Verify Challenge.lean pins match comparator.json theorems 1:1
     ch_printed = re.findall(r"(?m)^#print axioms (\S+)$", ch_text)
@@ -257,3 +257,24 @@ def test_palomar_metadata_and_zero_classical_choice_lock() -> None:
     assert "public_theorems_pure_init: 125" in fy_text
     assert "public_theorems_mathlib4_lane1: 36" in fy_text
     assert "golden_vectors_total: 20" in fy_text
+
+
+def test_diffo_accept_reject_and_planted_mutation_negative_control() -> None:
+    """Confirm both accept and reject golden vectors exist and a planted mutant is rejected."""
+    data = _load_verified_golden_vectors()
+    vectors = data["vectors"]
+    accepted = [v for v in vectors if v["category"] == "preorder" and v["expected_rust_proved"]]
+    rejected = [v for v in vectors if v["category"] == "preorder" and not v["expected_rust_proved"]]
+    assert len(accepted) >= 1 and len(rejected) >= 1
+
+    # Planted mutation negative control: reversed Young must fail live Rust preorder check
+    neg = rejected[0]
+    res = saturate_preorder_with_rust_egg(
+        neg["lhs_sexpr"],
+        neg["rhs_sexpr"],
+        pos_vars=tuple(neg["pos_vars"]),
+        nonneg_vars=tuple(neg["nonneg_vars"]),
+        assumptions=tuple(neg["assumptions"]),
+    )
+    drift_detected = res.proved is not True
+    assert drift_detected is True, "Planted reversed-Young negative_control must_fail"

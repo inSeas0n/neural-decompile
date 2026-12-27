@@ -3,6 +3,7 @@
   "lean_check_level": "KERNEL_PARANOID",
   "paranoid": true,
   "palomar_ready": true,
+  "check_git_hygiene": true,
   "kernels_passed": [
     "con-leche",
     "con-ron",
@@ -15,10 +16,11 @@
     "lean4lean:incompatible_olean_header_v4.37.0",
     "ndjson-replay:mathlib_closure_skipped"
   ],
+  "repos_root": "..",
   "site_root": "",
-  "include_staging": false,
+  "include_staging": true,
   "online": false,
-  "duration_ms": 24677,
+  "duration_ms": 68327,
   "total_repos": 1,
   "failed_repos": 0,
   "repos": [
@@ -29,7 +31,9 @@
       "doi_synced": true,
       "sha256_policy": "full",
       "sha256_verified": true,
-      "sha256_count": 96,
+      "sha256_count": 99,
+      "git_hygiene_checked": true,
+      "git_hygiene_clean": true,
       "lean_lexical_clean": true,
       "lean_total_files": 28,
       "lean_pos_files": 20,
