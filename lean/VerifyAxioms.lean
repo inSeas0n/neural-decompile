@@ -1,11 +1,13 @@
 import NeuralDecompileCert
+import NonVacuity
 
 /-!
-# Exhaustive Axiom Audit — All 121 Public Pure-`Init` Theorems
+# Exhaustive Axiom Audit — All 125 Public Pure-`Init` Theorems
 
 Pins `#print axioms` across every public theorem in `SignLattice`,
-`PreorderSoundness`, and `WitnessSOS`: strictly `⊆ {propext}` (0 `Classical.choice`,
-0 `Quot.sound`, 0 `sorryAx`, 0 `native_decide`, 0 `Lean.ofReduceBool`).
+`PreorderSoundness`, `WitnessSOS`, and `NonVacuity`: strictly `⊆ {propext}`
+(0 `Classical.choice`, 0 `Quot.sound`, 0 `sorryAx`, 0 `native_decide`,
+0 `Lean.ofReduceBool`).
 -/
 
 /-- info: 'NeuralDecompileCert.int_sq_nonneg' does not depend on any axioms -/
@@ -491,3 +493,19 @@ Pins `#print axioms` across every public theorem in `SignLattice`,
 /-- info: 'NeuralDecompileCert.heavy_ball_lyapunov_psd_cleared' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms NeuralDecompileCert.heavy_ball_lyapunov_psd_cleared
+
+/-- info: 'NonVacuity.nonvac_sign_ctx_sound_witness' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NonVacuity.nonvac_sign_ctx_sound_witness
+
+/-- info: 'NonVacuity.nonvac_preorder_bfs_path_witness' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NonVacuity.nonvac_preorder_bfs_path_witness
+
+/-- info: 'NonVacuity.nonvac_witness_sos_motzkin_sylvester_bw' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NonVacuity.nonvac_witness_sos_motzkin_sylvester_bw
+
+/-- info: 'NonVacuity.nonvac_nesbitt_silver_heavy_ball_witness' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NonVacuity.nonvac_nesbitt_silver_heavy_ball_witness

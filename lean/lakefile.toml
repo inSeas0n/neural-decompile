@@ -1,6 +1,6 @@
 name = "NeuralDecompileCert"
 version = "1.0.0"
-defaultTargets = ["NeuralDecompileCert", "Challenge", "VerifyAxioms", "EmitGoldenVectors"]
+defaultTargets = ["NeuralDecompileCert", "NonVacuity", "Challenge", "VerifyAxioms", "EmitGoldenVectors"]
 
 [leanOptions]
 autoImplicit = false
@@ -10,6 +10,10 @@ warningAsError = true
 
 [[lean_lib]]
 name = "NeuralDecompileCert"
+moreLeanArgs = ["-DwarningAsError=true", "-Dwarn.sorry=true", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false"]
+
+[[lean_lib]]
+name = "NonVacuity"
 moreLeanArgs = ["-DwarningAsError=true", "-Dwarn.sorry=true", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false"]
 
 [[lean_lib]]

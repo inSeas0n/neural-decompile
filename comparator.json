@@ -14,11 +14,11 @@
     "propext"
   ],
   "classical_choice_count": 0,
-  "public_theorems_total": 121,
-  "public_theorems_zero_axiom": 33,
+  "public_theorems_total": 125,
+  "public_theorems_zero_axiom": 37,
   "public_theorems_propext_only": 88,
   "mathlib4_lane1_theorems_preserved": 36,
-  "comparator_hash": "5c1da15d9c49b10b48238a7c82bab7936535a8c10710b79db1bf363b22141353",
+  "comparator_hash": "c37cca66f07b93e6afcb7ace4de2e052a5773053138e35336d911a6932b43a16",
   "theorems": [
     "NeuralDecompileCert.sign_le_sound",
     "NeuralDecompileCert.sign_add_sound",
@@ -92,15 +92,16 @@
   ],
   "file_sha256": {
     "lean/lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e",
-    "lean/lakefile.toml": "e186fef05545680b5bcf2c21bbae2025893df46d31ed818141a5bc89a0fb2d97",
+    "lean/lakefile.toml": "5f041fb83bcb734bfee81d8260e2b467c6c8eb513317245c3827bde3add4abf1",
     "lean/lake-manifest.json": "9de8c86bbb311d5d72d0474b8cf9ef2dc7771a1de0e42ed8cd12fa2fabe74777",
     "lean/NeuralDecompileCert.lean": "18edd15695e8c6c878ee4ab8d2e333fad0589af8d1675d0ab2271c67b35978b9",
     "lean/NeuralDecompileCert/SignLattice.lean": "cc2a793fc8503f4bfc9c324d71a534857608fbd28d73c01fcb8a89e5039bfd3d",
     "lean/NeuralDecompileCert/PreorderSoundness.lean": "017b63569250fca07fc32615dab01c7e6fd17eb448c82c672413fb58cd57dbed",
     "lean/NeuralDecompileCert/WitnessSOS.lean": "ff665e6ab55a0c377faf27857ca7a3349ad0d5929d8c8f922baf97cabd2ef954",
     "lean/Challenge.lean": "64b0582370cf162cc08c9e13b9fbdf16ee01db2f203dfadfcfe8df3666d4dfb2",
-    "lean/VerifyAxioms.lean": "43352bb765149ae95ea141103632a647701079625977df04d225a9d653dff5d8",
-    "lean/EmitGoldenVectors.lean": "88820c058ee940bbba76a834be99e665d5365a4dbfe602e8abc9d773f38a1e7a"
+    "lean/VerifyAxioms.lean": "e6ebc846cef3f065289bd465d5e49cf199054bb5693b379667a4cdc24bd2228a",
+    "lean/EmitGoldenVectors.lean": "88820c058ee940bbba76a834be99e665d5365a4dbfe602e8abc9d773f38a1e7a",
+    "lean/NonVacuity.lean": "63ff99d29677203c475cdd6e7f2aafb34696f1b996e9bd14c4d495d5ba2ff2f4"
   },
   "paranoid_kernel_receipt": {
     "lane2_check_level": "KERNEL_PARANOID",

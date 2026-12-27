@@ -63,19 +63,19 @@ related_formalizations:
 automation:
   ai_assisted: true
   primary_model: "Gemini 4 Neon xHigh"
-  notes: "Dual-lane architecture: Lane 1 preserves 36 Mathlib4 v4.36.0 Hilbert-space theorems untouched in formal/; Lane 2 is a 0-dependency Pure-Init Lean 4.37.0 Palomar 5/5 tower (121 public theorems: 33 zero-axiom, 88 propext-only, 0 Classical.choice) under lean/."
+  notes: "Dual-lane architecture: Lane 1 preserves 36 Mathlib4 v4.36.0 Hilbert-space theorems untouched in formal/; Lane 2 is a 0-dependency Pure-Init Lean 4.37.0 Palomar 5/5 tower (125 public theorems: 37 zero-axiom incl. 4 NonVacuity witnesses, 88 propext-only, 0 Classical.choice) under lean/."
 
 status:
   sorry_count: 0
-  lean_pos_files: 18
+  lean_pos_files: 19
   lean_pos_files_lane1_formal: 11
-  lean_pos_files_lane2_pure_init: 7
+  lean_pos_files_lane2_pure_init: 8
   lean_neg_files: 8
-  public_theorems_pure_init: 121
-  public_theorems_pure_init_zero_axiom: 33
+  public_theorems_pure_init: 125
+  public_theorems_pure_init_zero_axiom: 37
   public_theorems_pure_init_propext_only: 88
   public_theorems_mathlib4_lane1: 36
-  lean_pos_theorems_all_decls: 168
+  lean_pos_theorems_all_decls: 172
   golden_vectors_total: 20
   main_results:
     - declaration: "NeuralDecompileCert.evalSign_sound"
