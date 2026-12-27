@@ -13,6 +13,9 @@
   "axioms_observed": [
     "propext"
   ],
+  "permitted_axioms": [
+    "propext"
+  ],
   "classical_choice_count": 0,
   "public_theorems_total": 125,
   "public_theorems_zero_axiom": 37,
