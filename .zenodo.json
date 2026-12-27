@@ -1,6 +1,6 @@
 {
   "title": "NeuralDecompile: Witness-First Neural-to-Lean-4 Decompilation, Preorder E-Graphs & Dual-Lane Pure-Init Lean 4.37.0 Palomar 5/5 Certificates",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "upload_type": "software",
   "license": "MIT",
   "creators": [

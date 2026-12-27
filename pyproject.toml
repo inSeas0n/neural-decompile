@@ -1,6 +1,6 @@
 [project]
 name = "neural-decompile"
-version = "1.0.0"
+version = "1.0.1"
 description = "Neural-to-Lean-4 Decompilation: Witness-First Algebraic Discovery, Proof-Producing E-Graphs & CEGIS Verification"
 requires-python = ">=3.12"
 dependencies = [

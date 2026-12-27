@@ -2,16 +2,16 @@ cff-version: 1.2.0
 message: "If you use NeuralDecompile in academic or industrial work, please cite it as below."
 type: software
 title: "NeuralDecompile: Witness-First Neural-to-Lean-4 Decompilation, Preorder E-Graphs & Dual-Lane Pure-Init Lean 4.37.0 Palomar 5/5 Certificates"
-version: "1.0.0"
-date-released: "2026-12-21"
-doi: "10.5281/zenodo.25552907"
+version: "1.0.1"
+date-released: "2026-12-27"
+doi: "10.5281/zenodo.25552906"
 identifiers:
-  - type: doi
-    value: "10.5281/zenodo.25552907"
-    description: "Zenodo archival DOI for v1.0.0"
   - type: doi
     value: "10.5281/zenodo.25552906"
     description: "Zenodo concept DOI representing all versions (latest release)"
+  - type: doi
+    value: "10.5281/zenodo.25552907"
+    description: "Zenodo archival DOI for v1.0.0"
 license: MIT
 repository-code: "https://github.com/inSeas0n/neural-decompile"
 url: "https://jordanendres.com"
