@@ -1,0 +1,63 @@
+{
+  "ok": true,
+  "lean_check_level": "KERNEL_PARANOID",
+  "paranoid": true,
+  "palomar_ready": true,
+  "kernels_passed": [
+    "con-leche",
+    "con-ron",
+    "lean-kernel-axioms",
+    "lean-kernel-challenge",
+    "leanchecker-paranoid",
+    "nanoda_bin"
+  ],
+  "kernels_skipped": [
+    "lean4lean:incompatible_olean_header_v4.37.0",
+    "ndjson-replay:mathlib_closure_skipped"
+  ],
+  "site_root": "",
+  "include_staging": false,
+  "online": false,
+  "duration_ms": 24677,
+  "total_repos": 1,
+  "failed_repos": 0,
+  "repos": [
+    {
+      "repo": "NeuralDecompile",
+      "staging": true,
+      "repo_verified": true,
+      "doi_synced": true,
+      "sha256_policy": "full",
+      "sha256_verified": true,
+      "sha256_count": 96,
+      "lean_lexical_clean": true,
+      "lean_total_files": 28,
+      "lean_pos_files": 20,
+      "lean_neg_files": 8,
+      "lean_pos_theorems": 172,
+      "comparator_hash": "c37cca66f07b93e6afcb7ace4de2e052a5773053138e35336d911a6932b43a16",
+      "kernels_passed": [
+        "con-leche",
+        "con-ron",
+        "lean-kernel-axioms",
+        "lean-kernel-challenge",
+        "leanchecker-paranoid",
+        "nanoda_bin"
+      ],
+      "kernels_skipped": [
+        "lean4lean:incompatible_olean_header_v4.37.0",
+        "ndjson-replay:mathlib_closure_skipped"
+      ],
+      "paranoid_checked_files": 2,
+      "paranoid_theorems_checked": 24,
+      "palomar_ready": true,
+      "tex_files": 0,
+      "tex_thm_envs": 0,
+      "version": "1.0.0",
+      "version_doi": "10.5281/zenodo.25552907",
+      "violations": []
+    }
+  ],
+  "site_violations": [],
+  "audit_scope": "clean_live_checkout_5kernel_paranoid_dual_lane"
+}
