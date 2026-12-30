@@ -133,7 +133,7 @@ jobs:
           set -euo pipefail
           python -m pip install --upgrade pip
           python -m pip install --no-cache-dir \
-            pytest ruff sympy z3-solver numpy scipy pydantic mpmath clarabel cvxpy
+            hatchling editables pytest ruff sympy z3-solver numpy scipy pydantic mpmath clarabel cvxpy
           python -m pip install --no-deps --no-build-isolation -e .
 
       - name: Run Ruff lint and CPU differential + Z3 + hygiene suite
