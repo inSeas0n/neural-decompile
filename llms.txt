@@ -1,5 +1,5 @@
 # NeuralDecompile v2.2.0 — LLM Router
-# Concept DOI: https://doi.org/10.5281/zenodo.25552906 | v2.1.0: 25827092 | v2.0.0: 25824993 | v1.0.0: 25552907
+> DOI (`v2.2.0`): https://doi.org/10.5281/zenodo.25838810 | Concept: https://doi.org/10.5281/zenodo.25552906 | v2.1.0: 25827092 | v2.0.0: 25824993 | v1.0.0: 25552907
 
 > Independent research by Jordan D. Endres (ORCID `0009-0007-1081-324X`, https://jordanendres.com) with AI assistance from Gemini 4 Neon xHigh. Not affiliated with Google, DeepMind, Springer Nature, NVIDIA, AMD, Meta, or Rust Foundation.
 

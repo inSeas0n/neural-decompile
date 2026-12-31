@@ -6,7 +6,7 @@
   "datePublished": "2026-12-31",
   "dateModified": "2026-12-31",
   "license": "https://spdx.org/licenses/MIT",
-  "identifier": "https://doi.org/10.5281/zenodo.25552906",
+  "identifier": "https://doi.org/10.5281/zenodo.25838810",
   "codeRepository": "https://github.com/inSeas0n/neural-decompile",
   "url": "https://jordanendres.com",
   "description": "Witness-first neural-to-Lean-4 decompilation, offline Rust preorder e-graphs, Sparse Tropical Microscopes (Targets 4.4a-4.4h including fractional clique-deflated Laplacian bounds & universal irregular-graph Hoffman chromatic lower bounds), 62 exact integer PEP SOS schedules (Nonconvex T=2..6, Convex Momentum Anytime T=3..10 beating Silver T=3/7/15 via split-SOS, Strongly Convex F_{1/10,1} & F_{1/100,1}), 36 preserved Mathlib4 v4.36.0 theorems, and a 1,024-theorem Pure-Init Lean 4.37.0 Palomar 5/5 verification tower (0 Classical.choice).",
