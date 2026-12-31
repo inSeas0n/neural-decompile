@@ -1,24 +1,23 @@
-"""CPU-only exact integer SOS matrix parity & hard-negative suite for W173 PEP schedules.
+"""CPU-only exact integer SOS matrix parity & hard-negative suite for v2.0.0 & v2.1.0 PEP schedules.
 
-Verifies across ALL 15 certified schedules in `artifacts/pep_anytime_v2_receipt.json`:
+Verifies across ALL 15 v2.0.0 schedules (`artifacts/pep_anytime_v2_receipt.json`) and ALL 22
+v2.1.0 schedules (`artifacts/pep_anytime_v21_receipt.json`, adding Nonconvex T=5 GD & Momentum
+and Convex Anytime T=5 K=1..5):
   1. Exact integer matrix identity `build_sos_mat(dim, sos_terms) == dual_mat` (`0` error).
   2. Exact integer function elimination `f_elim == [0, ..., 0]`.
   3. Strict nonnegativity of weights `w >= 0` (`sum(w) == scale`), descent multipliers `nu >= 0`,
      Lagrange multipliers `lam >= 0`, and SOS pivots `c_r >= 0`.
   4. Universal quadratic-form nonnegativity `z^T dual_mat z >= 0` on trajectory probes.
-  5. Strict rational rate improvements:
-       - All 6 Nonconvex schedules beat constant `h = 1` GD.
-       - All 3 Nonconvex Momentum schedules (`T = 2, 3, 4`) strictly beat optimal variable-stepsize
-         GD (`h = 2/sqrt(3)`).
-       - Convex Optimal `T = 4, 5` strictly beat constant `h = 3/2`.
-       - Convex Anytime `T = 3` strictly beats Altschuler-Parrilo Silver `T = 3` at ALL horizons
-         `K = 1, 2, 3`.
-  6. All 4 planted hard-negative mutations (`overstated_rate`, `negative_multiplier`,
-     `broken_f_elim`, `indefinite_pivot`) are fail-closed rejected.
+  5. Strict rational rate improvements across all Nonconvex Momentum (`T = 2..5` beating optimal
+     GD `h = 2/sqrt(3)`) and Convex Optimal/Anytime (`T = 3..5`) schedules.
+  6. Planted hard-negative mutations (`overstated_rate`, `negative_multiplier`, `broken_f_elim`,
+     `indefinite_pivot`) are fail-closed rejected on both `T = 2` and `T = 5` certificates, and
+     v2.1.0 receipts contain zero workstation/PII path leaks.
 """
 
 from __future__ import annotations
 
+from fractions import Fraction
 from pathlib import Path
 
 from neural_decompile.pep_anytime import (
@@ -34,6 +33,7 @@ from neural_decompile.pep_anytime import (
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 RECEIPT_PATH = REPO_ROOT / "artifacts" / "pep_anytime_v2_receipt.json"
+RECEIPT_V21_PATH = REPO_ROOT / "artifacts" / "pep_anytime_v21_receipt.json"
 
 EXPECTED_15_IDS: tuple[str, ...] = (
     "nonconvex_t2_gd",
@@ -51,6 +51,16 @@ EXPECTED_15_IDS: tuple[str, ...] = (
     "convex_anytime_t4_K2",
     "convex_anytime_t4_K3",
     "convex_anytime_t4_K4",
+)
+
+EXPECTED_22_IDS: tuple[str, ...] = EXPECTED_15_IDS + (
+    "nonconvex_t5_gd",
+    "nonconvex_t5_mom",
+    "convex_anytime_t5_K1",
+    "convex_anytime_t5_K2",
+    "convex_anytime_t5_K3",
+    "convex_anytime_t5_K4",
+    "convex_anytime_t5_K5",
 )
 
 
@@ -151,3 +161,65 @@ def test_pep_weighted_sq_sum_and_hard_negative_mutations_rejected() -> None:
     assert aud_piv.pivots_nonneg is False
     assert aud_piv.sos_matches_dual is False
     assert aud_piv.passed is False
+
+
+def test_pep_anytime_v21_22_schedules_zero_pii_and_t5_hard_negatives() -> None:
+    """Independently verify all 22 v2.1.0 schedules (15 v2.0.0 + 7 T=5) and T=5 hard negatives."""
+    assert RECEIPT_V21_PATH.is_file(), f"Missing v2.1.0 receipt: {RECEIPT_V21_PATH}"
+    raw_text = RECEIPT_V21_PATH.read_text(encoding="utf-8")
+    assert "c:\\" not in raw_text.lower() and "c:/" not in raw_text.lower()
+
+    data = load_pep_anytime_receipt(RECEIPT_V21_PATH)
+    assert data["release"] == "v2.1.0"
+    assert data["verdict"] == "CERTIFIED_BREAKTHROUGH"
+    assert data["positive_certs_count"] == 22
+    assert data["v200_certs_count"] == 15
+    assert data["v210_new_certs_count"] == 7
+    assert data["forbidden_axioms_detected"] == 0
+    assert data["exact_rational_certificates"]["all_f_elim_exact_zero"] is True
+    assert data["exact_rational_certificates"]["all_sos_zero_error"] is True
+
+    audits = verify_all_pep_certificates(RECEIPT_V21_PATH)
+    assert len(audits) == 22
+    by_id = {a.cert_id: a for a in audits}
+    assert tuple(by_id.keys()) == EXPECTED_22_IDS
+
+    for cid, audit in by_id.items():
+        assert audit.passed is True, f"{cid} failed exact integer SOS audit: {audit}"
+        assert build_sos_mat(audit.dim, audit.sos_terms) == audit.dual_mat
+        assert dot(audit.f_elim, list(range(1, len(audit.f_elim) + 1))) == 0
+        for z in (
+            [1 if j == 0 else 0 for j in range(audit.dim)],
+            [(-1) ** j * (j + 1) for j in range(audit.dim)],
+        ):
+            assert quad_form(audit.dual_mat, z) >= 0
+
+    # Nonconvex T=5 GD & Momentum: both beat constant h=1 (17/2 = 8.5)
+    assert by_id["nonconvex_t5_gd"].beats_constant is True
+    assert by_id["nonconvex_t5_mom"].beats_constant is True
+    # Nonconvex T=5 Momentum strictly beats optimal GD h=2/sqrt(3) (< 869801/100000) AND T=5 GD
+    assert by_id["nonconvex_t5_mom"].beats_optimal_gd is True
+    assert by_id["nonconvex_t5_mom"].rate_exact > by_id["nonconvex_t5_gd"].rate_exact
+    # Exact algebraic check that 869801/100000 > 1 + 40/(3*sqrt(3))
+    assert (40 * 100000) ** 2 < 27 * (769801**2)
+
+    # Convex Anytime T=5: strictly monotone K=1..5, K=1 > 799/100 & beats Silver T=3 K=1,
+    # and strictly beats constant h=3/2 (14, 20, 26, 32) at ALL K=2, 3, 4, 5!
+    t5_rates = [by_id[f"convex_anytime_t5_K{k}"].rate_exact for k in range(1, 6)]
+    assert all(t5_rates[i] < t5_rates[i + 1] for i in range(4))
+    assert t5_rates[0] > Fraction(799, 100)
+    assert by_id["convex_anytime_t5_K1"].beats_silver_t3 is True
+    for k in range(2, 6):
+        assert by_id[f"convex_anytime_t5_K{k}"].beats_constant is True
+
+    # Planted hard-negative mutations on Nonconvex T=5 Momentum all fail closed
+    certs = data["exact_rational_certificates"]["certificates"]
+    t5_mom_cert = next(c for c in certs if c["id"] == "nonconvex_t5_mom")
+    for mut_kind in (
+        "overstated_rate",
+        "negative_multiplier",
+        "broken_f_elim",
+        "indefinite_pivot",
+    ):
+        aud_mut = verify_certificate(mutate_nonconvex_certificate(t5_mom_cert, mut_kind))
+        assert aud_mut.passed is False, f"T=5 mutation {mut_kind} unexpectedly passed!"

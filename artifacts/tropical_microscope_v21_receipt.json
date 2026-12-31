@@ -1,0 +1,244 @@
+{
+  "schema": "neural_decompile.v21.tropical_microscope.receipt.v1",
+  "release": "v2.1.0",
+  "execution_rail": "100% CPU-Only (CUDA_VISIBLE_DEVICES=-1, 0 GPU)",
+  "dataset_config": {
+    "n_holdout": 1200,
+    "n_adv_cegis": 1000,
+    "graph_orders": "3..24",
+    "seed_holdout": 20269999,
+    "seed_adv": 20267777,
+    "zero_formula_labels": true
+  },
+  "target_4_4d_monotone_a2_tower": {
+    "status": "CERTIFIED",
+    "discovered_law": "lambda_1(G)^2 <= ... <= iterA2Bound(G, k+1) <= iterA2Bound(G, k) <= ... <= R_max <= Q_max <= S_max <= min(2m-(n-1), P_max, Delta^2)",
+    "dag": {
+      "inputs": [
+        "two_m",
+        "n_minus_1",
+        "delta_sq",
+        "p_max",
+        "s_max",
+        "q_max",
+        "r_max"
+      ],
+      "nodes": [],
+      "out_terms": [
+        [
+          "r_max",
+          1
+        ]
+      ],
+      "out_denom": 1
+    },
+    "z3_audit": {
+      "z3_equiv_all_Z": "unsat",
+      "z3_equiv_on_domain": "unsat",
+      "z3_domination_vs_baseline": "unsat",
+      "z3_strict_separation": "sat",
+      "z3_separation_witness": {
+        "two_m": 4,
+        "n_minus_1": 2,
+        "delta_sq": 2,
+        "p_max": 2,
+        "s_max": 2,
+        "q_max": 2,
+        "r_max": 1
+      },
+      "all_z3_passed": true
+    },
+    "witness_graph": {
+      "name": "graphWitness44d",
+      "n": 6,
+      "m": 7,
+      "q_max": 9,
+      "r_max": 8,
+      "lam1_sq": 7.791288,
+      "strict_improvement": true
+    }
+  },
+  "target_4_4e_monotone_signless_q_tower": {
+    "status": "CERTIFIED",
+    "discovered_law": "mu_1(G) <= q_1(G) <= ... <= iterQBound(G, k+1) <= iterQBound(G, k) <= ... <= Q_3 <= Q_2 <= Merris <= 2*Delta; min(Q_2, tri_lap) <= min(Merris, tri_lap) <= min(n, 2*Delta)",
+    "dag": {
+      "inputs": [
+        "n",
+        "two_delta",
+        "e_max",
+        "merris_ceil",
+        "q2_bound",
+        "tri_lap"
+      ],
+      "nodes": [
+        {
+          "name": "h0",
+          "terms": [
+            [
+              "q2_bound",
+              1
+            ],
+            [
+              "tri_lap",
+              -1
+            ]
+          ]
+        }
+      ],
+      "out_terms": [
+        [
+          "h0",
+          -1
+        ],
+        [
+          "q2_bound",
+          1
+        ]
+      ],
+      "out_denom": 1
+    },
+    "z3_audit": {
+      "z3_equiv_all_Z": "unsat",
+      "z3_equiv_on_domain": "unsat",
+      "z3_domination_vs_baseline": "unsat",
+      "z3_strict_separation": "sat",
+      "z3_separation_witness": {
+        "n": 3,
+        "two_delta": 3,
+        "e_max": 3,
+        "merris_ceil": 3,
+        "q2_bound": 2,
+        "tri_lap": 3
+      },
+      "all_z3_passed": true
+    },
+    "witness_q2_beats_44c": {
+      "name": "graphWitness44eQ2",
+      "n": 6,
+      "m": 6,
+      "merris_ceil": 6,
+      "q2_bound": 5,
+      "tri_lap": 6,
+      "bound_44c": 6,
+      "bound_44e": 5,
+      "mu1": 4.561553,
+      "strict_improvement": true
+    },
+    "witness_q3_lt_q2_lt_merris": {
+      "name": "graphWitness44eQ3",
+      "n": 9,
+      "m": 21,
+      "merris_ceil": 13,
+      "q2_bound": 12,
+      "q3_bound": 11,
+      "q1_eig": 10.710485,
+      "strict_tower": true
+    }
+  },
+  "holdout_benchmark": {
+    "n_graphs": 1200,
+    "violations_44d": 0,
+    "violations_44e_laplacian_mu1": 0,
+    "violations_44e_signless_q1_q2": 0,
+    "violations_44e_signless_q1_q3": 0,
+    "monotonicity_violations_a2": 0,
+    "monotonicity_violations_q": 0,
+    "exact_vs_float_max_drift_44d": 0.0,
+    "exact_vs_float_max_drift_44e": 0.0,
+    "target_4_4d_vs_q_max": {
+      "n_nontrivial_integer_improvable": 413,
+      "strict_beat_count": 330,
+      "strict_beat_frac_nontrivial": 0.799,
+      "mean_slack_q_max": 1.1735,
+      "mean_slack_r_max": 0.6419,
+      "mean_gap_reduction_pct": 45.31,
+      "stage0_50pct_gate_passed": true
+    },
+    "target_4_4d_vs_hong_perron": {
+      "n_nontrivial": 799,
+      "strict_beat_frac_nontrivial": 0.8773,
+      "mean_slack_baseline": 8.0227,
+      "mean_slack_r_max": 0.6419,
+      "mean_gap_reduction_pct": 92.0
+    },
+    "target_4_4e_laplacian_vs_44c": {
+      "n_nontrivial_integer_improvable": 194,
+      "strict_beat_count": 40,
+      "strict_beat_frac_nontrivial": 0.2062,
+      "strict_beat_vs_min_n_2delta": 0.6437,
+      "mean_slack_44c": 0.6741,
+      "mean_slack_44e_q2": 0.6399,
+      "mean_slack_44e_q3": 0.6266
+    },
+    "target_4_4e_signless_q1_vs_merris": {
+      "n_nontrivial_integer_improvable": 259,
+      "q2_strict_beat_frac_nontrivial": 0.6409,
+      "q3_strict_beat_frac_nontrivial": 0.834,
+      "mean_slack_merris": 0.6497,
+      "mean_slack_q2": 0.5056,
+      "mean_slack_q3": 0.4422,
+      "q2_gap_reduction_pct": 22.19,
+      "q3_gap_reduction_pct": 31.94
+    }
+  },
+  "adversarial_benchmark": {
+    "n_graphs": 1000,
+    "violations_44d": 0,
+    "violations_44e_laplacian_mu1": 0,
+    "violations_44e_signless_q1_q2": 0,
+    "violations_44e_signless_q1_q3": 0,
+    "monotonicity_violations_a2": 0,
+    "monotonicity_violations_q": 0,
+    "exact_vs_float_max_drift_44d": 0.0,
+    "exact_vs_float_max_drift_44e": 0.0,
+    "target_4_4d_vs_q_max": {
+      "n_nontrivial_integer_improvable": 359,
+      "strict_beat_count": 278,
+      "strict_beat_frac_nontrivial": 0.7744,
+      "mean_slack_q_max": 1.2031,
+      "mean_slack_r_max": 0.6291,
+      "mean_gap_reduction_pct": 47.71,
+      "stage0_50pct_gate_passed": true
+    },
+    "target_4_4d_vs_hong_perron": {
+      "n_nontrivial": 670,
+      "strict_beat_frac_nontrivial": 0.8746,
+      "mean_slack_baseline": 7.2781,
+      "mean_slack_r_max": 0.6291,
+      "mean_gap_reduction_pct": 91.36
+    },
+    "target_4_4e_laplacian_vs_44c": {
+      "n_nontrivial_integer_improvable": 126,
+      "strict_beat_count": 18,
+      "strict_beat_frac_nontrivial": 0.1429,
+      "strict_beat_vs_min_n_2delta": 0.6078,
+      "mean_slack_44c": 0.6117,
+      "mean_slack_44e_q2": 0.5927,
+      "mean_slack_44e_q3": 0.5827
+    },
+    "target_4_4e_signless_q1_vs_merris": {
+      "n_nontrivial_integer_improvable": 193,
+      "q2_strict_beat_frac_nontrivial": 0.6788,
+      "q3_strict_beat_frac_nontrivial": 0.8705,
+      "mean_slack_merris": 0.61,
+      "mean_slack_q2": 0.475,
+      "mean_slack_q3": 0.429,
+      "q2_gap_reduction_pct": 22.13,
+      "q3_gap_reduction_pct": 29.67
+    }
+  },
+  "lean4_audit": {
+    "toolchain": "leanprover/lean4:v4.37.0",
+    "positive_file": "lean/NeuralDecompileCert/TropicalMicroscopeV21.lean",
+    "positive_rc": 0,
+    "zero_classical_choice": true,
+    "zero_quot_sound": true,
+    "zero_sorry_ax": true,
+    "zero_native_decide": true,
+    "negative_files": [
+      "lean/neg/neg_16_tropical_44d_overclaim.lean",
+      "lean/neg/neg_17_tropical_44e_signless_overclaim.lean"
+    ],
+    "positive_theorem_count": 47
+  }
+}

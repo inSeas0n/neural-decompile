@@ -3,11 +3,11 @@ import NeuralDecompileCert
 /-!
 # Palomar Challenge Surface — `NeuralDecompileCert` (Pure-`Init` Lean `4.37.0`)
 
-Restates the 42 headline theorems spanning `SignLattice`, `PreorderSoundness`,
-`WitnessSOS`, `TropicalMicroscope`, `PepCore`, and `Pep` (Nonconvex GD/Momentum,
-Convex Optimal, and Convex Anytime schedules) as anonymous `example`s and pins
-`#print axioms` strictly `⊆ {propext}` (zero `Classical.choice`, zero `Quot.sound`,
-zero `sorryAx`, zero `native_decide`).
+Restates the 58 headline theorems spanning `SignLattice`, `PreorderSoundness`,
+`WitnessSOS`, `TropicalMicroscope`, `TropicalMicroscopeV21`, `PepCore`, and `Pep`
+(Nonconvex T=2..5 GD/Momentum, Convex Optimal, and Convex Anytime T=3..5 schedules)
+as anonymous `example`s and pins `#print axioms` strictly `⊆ {propext}` (zero
+`Classical.choice`, zero `Quot.sound`, zero `sorryAx`, zero `native_decide`).
 -/
 
 -- 1. SignLattice headline claims (6)
@@ -314,6 +314,167 @@ example : ∀ (z : List Int),
 example : 2231371 * 438543 < 10000000 * 100000 :=
   NeuralDecompileCert.Pep.ConvexAnytimeT3K3.beats_silver_t3_at_K
 
+-- 6. TropicalMicroscopeV21 headline claims (10)
+example {n : Nat} (G : NeuralDecompileCert.TropicalMicroscope.SimpleGraph n)
+    (hconn : ∀ u, u < n → 1 ≤ NeuralDecompileCert.TropicalMicroscope.deg G u)
+    (k : Nat) (x : Nat → Int) :
+    NeuralDecompileCert.TropicalMicroscope.quadFormA G x *
+      NeuralDecompileCert.TropicalMicroscope.quadFormA G x ≤
+      NeuralDecompileCert.TropicalMicroscopeV21.iterA2Bound G k *
+      (NeuralDecompileCert.TropicalMicroscope.sumSq n x *
+        NeuralDecompileCert.TropicalMicroscope.sumSq n x) :=
+  NeuralDecompileCert.TropicalMicroscopeV21.rayleigh_iterA2_universal G hconn k x
+
+example {n : Nat} (G : NeuralDecompileCert.TropicalMicroscope.SimpleGraph n)
+    (hconn : ∀ u, u < n → 1 ≤ NeuralDecompileCert.TropicalMicroscope.deg G u)
+    (k : Nat) :
+    NeuralDecompileCert.TropicalMicroscopeV21.iterA2Bound G (k + 1) ≤
+      NeuralDecompileCert.TropicalMicroscopeV21.iterA2Bound G k :=
+  NeuralDecompileCert.TropicalMicroscopeV21.iterA2Bound_antitone_step G hconn k
+
+example {n : Nat} (G : NeuralDecompileCert.TropicalMicroscope.SimpleGraph n)
+    (hn : 0 < n)
+    (hconn : ∀ u, u < n → 1 ≤ NeuralDecompileCert.TropicalMicroscope.deg G u)
+    (Delta Pmax : Int)
+    (hP : ∀ u v, u < n → v < n → G.adj u v = true →
+      NeuralDecompileCert.TropicalMicroscope.deg G u *
+        NeuralDecompileCert.TropicalMicroscope.deg G v ≤ Pmax)
+    (hPD : Pmax ≤ Delta * Delta) :
+    NeuralDecompileCert.TropicalMicroscopeV21.rMaxBound G ≤
+      NeuralDecompileCert.TropicalMicroscopeV21.qMaxBound G ∧
+    NeuralDecompileCert.TropicalMicroscopeV21.qMaxBound G ≤
+      NeuralDecompileCert.TropicalMicroscopeV21.sMaxBound G ∧
+    NeuralDecompileCert.TropicalMicroscopeV21.sMaxBound G ≤
+      NeuralDecompileCert.TropicalMicroscope.minInt
+        (NeuralDecompileCert.TropicalMicroscope.twoM G - (Int.ofNat n - 1))
+        (NeuralDecompileCert.TropicalMicroscope.minInt Pmax (Delta * Delta)) :=
+  NeuralDecompileCert.TropicalMicroscopeV21.rMax_le_qMax_universal G hn hconn Delta Pmax hP hPD
+
+example :
+    (∀ u, u < 6 → 1 ≤ NeuralDecompileCert.TropicalMicroscope.deg
+      NeuralDecompileCert.TropicalMicroscopeV21.graphWitness44d u) ∧
+    NeuralDecompileCert.TropicalMicroscopeV21.qMaxBound
+      NeuralDecompileCert.TropicalMicroscopeV21.graphWitness44d = 9 ∧
+    NeuralDecompileCert.TropicalMicroscopeV21.rMaxBound
+      NeuralDecompileCert.TropicalMicroscopeV21.graphWitness44d = 8 ∧
+    NeuralDecompileCert.TropicalMicroscopeV21.rMaxBound
+      NeuralDecompileCert.TropicalMicroscopeV21.graphWitness44d <
+    NeuralDecompileCert.TropicalMicroscopeV21.qMaxBound
+      NeuralDecompileCert.TropicalMicroscopeV21.graphWitness44d :=
+  NeuralDecompileCert.TropicalMicroscopeV21.witness_44d_strict_improvement
+
+example {n : Nat} (G : NeuralDecompileCert.TropicalMicroscope.SimpleGraph n) (x : Nat → Int) :
+    NeuralDecompileCert.TropicalMicroscope.quadFormL2 G x ≤
+      NeuralDecompileCert.TropicalMicroscopeV21.quadFormQ2 G
+        (fun u => NeuralDecompileCert.TropicalMicroscopeV21.absInt (x u)) :=
+  NeuralDecompileCert.TropicalMicroscopeV21.quadFormL_le_quadFormQ_abs G x
+
+example {n : Nat} (G : NeuralDecompileCert.TropicalMicroscope.SimpleGraph n)
+    (hconn : ∀ u, u < n → 1 ≤ NeuralDecompileCert.TropicalMicroscope.deg G u)
+    (k : Nat) (x : Nat → Int) :
+    NeuralDecompileCert.TropicalMicroscope.quadFormL2 G x ≤
+      2 * NeuralDecompileCert.TropicalMicroscopeV21.iterQBound G k *
+        NeuralDecompileCert.TropicalMicroscope.sumSq n x :=
+  NeuralDecompileCert.TropicalMicroscopeV21.rayleigh_laplacian_le_iterQ_universal G hconn k x
+
+example {n : Nat} (G : NeuralDecompileCert.TropicalMicroscope.SimpleGraph n)
+    (hconn : ∀ u, u < n → 1 ≤ NeuralDecompileCert.TropicalMicroscope.deg G u)
+    (k : Nat) :
+    NeuralDecompileCert.TropicalMicroscopeV21.iterQBound G (k + 1) ≤
+      NeuralDecompileCert.TropicalMicroscopeV21.iterQBound G k :=
+  NeuralDecompileCert.TropicalMicroscopeV21.iterQBound_antitone_step G hconn k
+
+example {n : Nat} (G : NeuralDecompileCert.TropicalMicroscope.SimpleGraph n)
+    (hconn : ∀ u, u < n → 1 ≤ NeuralDecompileCert.TropicalMicroscope.deg G u)
+    (Delta Emax Tmax : Int) (hT0 : 0 ≤ Tmax)
+    (hT : ∀ u v, u < n → v < n → G.adj u v = true →
+      NeuralDecompileCert.TropicalMicroscope.deg G u +
+        NeuralDecompileCert.TropicalMicroscope.deg G v -
+        NeuralDecompileCert.TropicalMicroscope.commonNbrs G u v ≤ Tmax)
+    (hTn : Tmax ≤ Int.ofNat n) (hTD : Tmax ≤ 2 * Delta) (x : Nat → Int) :
+    NeuralDecompileCert.TropicalMicroscope.quadFormL2 G x ≤
+      2 * NeuralDecompileCert.TropicalMicroscopeV21.decompiledTarget44e
+        (NeuralDecompileCert.TropicalMicroscopeV21.q2Bound G) Tmax *
+        NeuralDecompileCert.TropicalMicroscope.sumSq n x ∧
+    NeuralDecompileCert.TropicalMicroscopeV21.decompiledTarget44e
+      (NeuralDecompileCert.TropicalMicroscopeV21.q2Bound G) Tmax ≤
+      NeuralDecompileCert.TropicalMicroscope.decompiledTarget44c
+        (Int.ofNat n) (2 * Delta) Emax
+        (NeuralDecompileCert.TropicalMicroscopeV21.merrisBound G) Tmax ∧
+    NeuralDecompileCert.TropicalMicroscope.decompiledTarget44c
+      (Int.ofNat n) (2 * Delta) Emax
+      (NeuralDecompileCert.TropicalMicroscopeV21.merrisBound G) Tmax ≤
+      NeuralDecompileCert.TropicalMicroscope.minInt (Int.ofNat n) (2 * Delta) :=
+  NeuralDecompileCert.TropicalMicroscopeV21.decompiled_44e_sound_and_dominates_44c
+    G hconn Delta Emax Tmax hT0 hT hTn hTD x
+
+example :
+    (∀ u, u < 6 → 1 ≤ NeuralDecompileCert.TropicalMicroscope.deg
+      NeuralDecompileCert.TropicalMicroscopeV21.graphWitness44eQ2 u) ∧
+    (∀ u v, u < 6 → v < 6 →
+      NeuralDecompileCert.TropicalMicroscopeV21.graphWitness44eQ2.adj u v = true →
+      NeuralDecompileCert.TropicalMicroscope.deg
+        NeuralDecompileCert.TropicalMicroscopeV21.graphWitness44eQ2 u +
+      NeuralDecompileCert.TropicalMicroscope.deg
+        NeuralDecompileCert.TropicalMicroscopeV21.graphWitness44eQ2 v -
+      NeuralDecompileCert.TropicalMicroscope.commonNbrs
+        NeuralDecompileCert.TropicalMicroscopeV21.graphWitness44eQ2 u v ≤ 6) ∧
+    NeuralDecompileCert.TropicalMicroscopeV21.merrisBound
+      NeuralDecompileCert.TropicalMicroscopeV21.graphWitness44eQ2 = 6 ∧
+    NeuralDecompileCert.TropicalMicroscopeV21.q2Bound
+      NeuralDecompileCert.TropicalMicroscopeV21.graphWitness44eQ2 = 5 ∧
+    NeuralDecompileCert.TropicalMicroscopeV21.decompiledTarget44e
+      (NeuralDecompileCert.TropicalMicroscopeV21.q2Bound
+        NeuralDecompileCert.TropicalMicroscopeV21.graphWitness44eQ2) 6 <
+    NeuralDecompileCert.TropicalMicroscope.decompiledTarget44c 6 6 6
+      (NeuralDecompileCert.TropicalMicroscopeV21.merrisBound
+        NeuralDecompileCert.TropicalMicroscopeV21.graphWitness44eQ2) 6 :=
+  NeuralDecompileCert.TropicalMicroscopeV21.witness_44e_q2_beats_44c
+
+example :
+    (∀ u, u < 9 → 1 ≤ NeuralDecompileCert.TropicalMicroscope.deg
+      NeuralDecompileCert.TropicalMicroscopeV21.graphWitness44eQ3 u) ∧
+    NeuralDecompileCert.TropicalMicroscopeV21.merrisBound
+      NeuralDecompileCert.TropicalMicroscopeV21.graphWitness44eQ3 = 13 ∧
+    NeuralDecompileCert.TropicalMicroscopeV21.q2Bound
+      NeuralDecompileCert.TropicalMicroscopeV21.graphWitness44eQ3 = 12 ∧
+    NeuralDecompileCert.TropicalMicroscopeV21.q3Bound
+      NeuralDecompileCert.TropicalMicroscopeV21.graphWitness44eQ3 = 11 ∧
+    NeuralDecompileCert.TropicalMicroscopeV21.q3Bound
+      NeuralDecompileCert.TropicalMicroscopeV21.graphWitness44eQ3 <
+    NeuralDecompileCert.TropicalMicroscopeV21.q2Bound
+      NeuralDecompileCert.TropicalMicroscopeV21.graphWitness44eQ3 ∧
+    NeuralDecompileCert.TropicalMicroscopeV21.q2Bound
+      NeuralDecompileCert.TropicalMicroscopeV21.graphWitness44eQ3 <
+    NeuralDecompileCert.TropicalMicroscopeV21.merrisBound
+      NeuralDecompileCert.TropicalMicroscopeV21.graphWitness44eQ3 :=
+  NeuralDecompileCert.TropicalMicroscopeV21.witness_44e_q3_strict_lt_q2
+
+-- 7. Pep T=5 Nonconvex GD/Momentum & Convex Anytime headline claims (6)
+example : ∀ (z : List Int),
+    0 ≤ NeuralDecompileCert.PepCore.quadForm
+      NeuralDecompileCert.Pep.NonconvexT5Gd.dualMat z :=
+  NeuralDecompileCert.Pep.NonconvexT5Gd.dual_quadForm_nonneg
+
+example : ∀ (z : List Int),
+    0 ≤ NeuralDecompileCert.PepCore.quadForm
+      NeuralDecompileCert.Pep.NonconvexT5Mom.dualMat z :=
+  NeuralDecompileCert.Pep.NonconvexT5Mom.dual_quadForm_nonneg
+
+example : 869801 * 459729 < 4000000 * 100000 :=
+  NeuralDecompileCert.Pep.NonconvexT5Mom.beats_optimal_gd
+
+example : 14 * 349471 < 5000000 * 1 :=
+  NeuralDecompileCert.Pep.ConvexAnytimeT5K2.beats_constant_h15
+
+example : ∀ (z : List Int),
+    0 ≤ NeuralDecompileCert.PepCore.quadForm
+      NeuralDecompileCert.Pep.ConvexAnytimeT5K5.dualMat z :=
+  NeuralDecompileCert.Pep.ConvexAnytimeT5K5.dual_quadForm_nonneg
+
+example : 32 * 259491 < 10000000 * 1 :=
+  NeuralDecompileCert.Pep.ConvexAnytimeT5K5.beats_constant_h15
+
 /-! ### Axiom Pins (`1:1` with `comparator.json`, strictly `⊆ {propext}`) -/
 
 /-- info: 'NeuralDecompileCert.sign_le_sound' depends on axioms: [propext] -/
@@ -483,3 +644,67 @@ example : 2231371 * 438543 < 10000000 * 100000 :=
 /-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT3K3.beats_silver_t3_at_K' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms NeuralDecompileCert.Pep.ConvexAnytimeT3K3.beats_silver_t3_at_K
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscopeV21.rayleigh_iterA2_universal' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscopeV21.rayleigh_iterA2_universal
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscopeV21.iterA2Bound_antitone_step' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscopeV21.iterA2Bound_antitone_step
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscopeV21.rMax_le_qMax_universal' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscopeV21.rMax_le_qMax_universal
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscopeV21.witness_44d_strict_improvement' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscopeV21.witness_44d_strict_improvement
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscopeV21.quadFormL_le_quadFormQ_abs' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscopeV21.quadFormL_le_quadFormQ_abs
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscopeV21.rayleigh_laplacian_le_iterQ_universal' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscopeV21.rayleigh_laplacian_le_iterQ_universal
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscopeV21.iterQBound_antitone_step' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscopeV21.iterQBound_antitone_step
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscopeV21.decompiled_44e_sound_and_dominates_44c' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscopeV21.decompiled_44e_sound_and_dominates_44c
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscopeV21.witness_44e_q2_beats_44c' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscopeV21.witness_44e_q2_beats_44c
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscopeV21.witness_44e_q3_strict_lt_q2' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscopeV21.witness_44e_q3_strict_lt_q2
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT5Gd.dual_quadForm_nonneg' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT5Gd.dual_quadForm_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT5Mom.dual_quadForm_nonneg' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT5Mom.dual_quadForm_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT5Mom.beats_optimal_gd' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT5Mom.beats_optimal_gd
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT5K2.beats_constant_h15' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT5K2.beats_constant_h15
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT5K5.dual_quadForm_nonneg' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT5K5.dual_quadForm_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT5K5.beats_constant_h15' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT5K5.beats_constant_h15

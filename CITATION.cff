@@ -2,16 +2,16 @@ cff-version: 1.2.0
 message: "If you use NeuralDecompile in academic or industrial work, please cite it as below."
 type: software
 title: "NeuralDecompile: Witness-First Neural-to-Lean-4 Decompilation, Preorder E-Graphs & Dual-Lane Pure-Init Lean 4.37.0 Palomar 5/5 Certificates"
-version: "2.0.0"
+version: "2.1.0"
 date-released: "2026-12-31"
-doi: "10.5281/zenodo.25824993"
+doi: "10.5281/zenodo.25552906"
 identifiers:
-  - type: doi
-    value: "10.5281/zenodo.25824993"
-    description: "Zenodo archival Version DOI for NeuralDecompile v2.0.0"
   - type: doi
     value: "10.5281/zenodo.25552906"
     description: "Zenodo concept DOI representing all versions (latest release)"
+  - type: doi
+    value: "10.5281/zenodo.25824993"
+    description: "Zenodo archival Version DOI for NeuralDecompile v2.0.0"
   - type: doi
     value: "10.5281/zenodo.25552907"
     description: "Zenodo archival DOI for v1.0.0"
@@ -34,10 +34,11 @@ keywords:
   - "neural-decompilation"
 abstract: >-
   Witness-first neural-to-Lean-4 decompilation architecture combining FP64
-  differentiable PEP BMI discovery, Sparse Tropical Microscopes (Targets 4.4a/4.4b/4.4c),
-  15 exact integer Nonconvex Momentum and Convex Anytime PEP SOS schedules,
-  an offline Rust proof-producing preorder e-graph engine, 36 preserved
-  Mathlib4 v4.36.0 Hilbert-space certificates, and a 0-dependency Pure-Init
-  Lean 4.37.0 Palomar 5/5 certification tower (400 public theorems, 0 Classical.choice,
-  42 Challenge pins, 20 cross-language golden vectors, and 15 kernel refutation
-  negative controls).
+  differentiable PEP BMI discovery, Sparse Tropical Microscopes (Targets 4.4a–4.4e,
+  including universal k-step monotone iterated A^2 and Signless Laplacian Q=D+A
+  Collatz-Wielandt towers), 22 exact integer Nonconvex T=2..5 GD/Momentum and Convex
+  Optimal/Anytime T=3..5 PEP SOS schedules, an offline Rust proof-producing preorder
+  e-graph engine, 36 preserved Mathlib4 v4.36.0 Hilbert-space certificates, and a
+  0-dependency Pure-Init Lean 4.37.0 Palomar 5/5 certification tower (522 public
+  theorems, 0 Classical.choice, 58 Challenge pins, 20 cross-language golden vectors,
+  and 18 kernel refutation negative controls).

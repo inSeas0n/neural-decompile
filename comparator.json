@@ -17,11 +17,11 @@
     "propext"
   ],
   "classical_choice_count": 0,
-  "public_theorems_total": 400,
-  "public_theorems_zero_axiom": 190,
-  "public_theorems_propext_only": 210,
+  "public_theorems_total": 522,
+  "public_theorems_zero_axiom": 254,
+  "public_theorems_propext_only": 268,
   "mathlib4_lane1_theorems_preserved": 36,
-  "comparator_hash": "663a9f4493d4350aac40b48c57c9193ffbbbf5b54eeb6053b7b81122efd5361f",
+  "comparator_hash": "585e739ee22eb4278620fe1fe477d2f3880d1dfee54580d3eaf93dc638cb96c7",
   "theorems": [
     "NeuralDecompileCert.sign_le_sound",
     "NeuralDecompileCert.sign_add_sound",
@@ -64,7 +64,23 @@
     "NeuralDecompileCert.Pep.NonconvexT3Mom.beats_optimal_gd",
     "NeuralDecompileCert.Pep.NonconvexT4Mom.beats_optimal_gd",
     "NeuralDecompileCert.Pep.ConvexOptT5.dual_quadForm_nonneg",
-    "NeuralDecompileCert.Pep.ConvexAnytimeT3K3.beats_silver_t3_at_K"
+    "NeuralDecompileCert.Pep.ConvexAnytimeT3K3.beats_silver_t3_at_K",
+    "NeuralDecompileCert.TropicalMicroscopeV21.rayleigh_iterA2_universal",
+    "NeuralDecompileCert.TropicalMicroscopeV21.iterA2Bound_antitone_step",
+    "NeuralDecompileCert.TropicalMicroscopeV21.rMax_le_qMax_universal",
+    "NeuralDecompileCert.TropicalMicroscopeV21.witness_44d_strict_improvement",
+    "NeuralDecompileCert.TropicalMicroscopeV21.quadFormL_le_quadFormQ_abs",
+    "NeuralDecompileCert.TropicalMicroscopeV21.rayleigh_laplacian_le_iterQ_universal",
+    "NeuralDecompileCert.TropicalMicroscopeV21.iterQBound_antitone_step",
+    "NeuralDecompileCert.TropicalMicroscopeV21.decompiled_44e_sound_and_dominates_44c",
+    "NeuralDecompileCert.TropicalMicroscopeV21.witness_44e_q2_beats_44c",
+    "NeuralDecompileCert.TropicalMicroscopeV21.witness_44e_q3_strict_lt_q2",
+    "NeuralDecompileCert.Pep.NonconvexT5Gd.dual_quadForm_nonneg",
+    "NeuralDecompileCert.Pep.NonconvexT5Mom.dual_quadForm_nonneg",
+    "NeuralDecompileCert.Pep.NonconvexT5Mom.beats_optimal_gd",
+    "NeuralDecompileCert.Pep.ConvexAnytimeT5K2.beats_constant_h15",
+    "NeuralDecompileCert.Pep.ConvexAnytimeT5K5.dual_quadForm_nonneg",
+    "NeuralDecompileCert.Pep.ConvexAnytimeT5K5.beats_constant_h15"
   ],
   "golden_vectors_file": "artifacts/golden_vectors.json",
   "golden_vectors_total": 20,
@@ -144,27 +160,45 @@
       "file": "lean/neg/neg_15_pep_indefinite_pivot.lean",
       "expected_rc": 1,
       "sha256": "fc7d90a0ffdfab65ec5f5ccc808446685615f201d1ab0ff3b97c4804c3676983"
+    },
+    {
+      "file": "lean/neg/neg_16_tropical_44d_overclaim.lean",
+      "expected_rc": 1,
+      "sha256": "854938b0a35040a3433b665c92d19d0173fe53165d813dbdff35582457a11ab4"
+    },
+    {
+      "file": "lean/neg/neg_17_tropical_44e_signless_overclaim.lean",
+      "expected_rc": 1,
+      "sha256": "3ebda050f689ba1d3b47059c6b17fea9d9897fc500b89948e253ab3b5e58a09e"
+    },
+    {
+      "file": "lean/neg/neg_18_pep_t5_corrupted_sos.lean",
+      "expected_rc": 1,
+      "sha256": "99fe2fc7670165016d4a31bd114d1e3a452db15f7a8d5b6827600fe11d4945c1"
     }
   ],
   "file_sha256": {
     "lean/lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e",
-    "lean/lakefile.toml": "41ea91f7d01d09159b8ebaf7432aae8e1063312e213114b61d387c5ee7bccf4d",
+    "lean/lakefile.toml": "f07fc5a184e551f23ae7efccd7d3540a1b32acd8f5641e3b5dc3c7ad952f2357",
     "lean/lake-manifest.json": "9de8c86bbb311d5d72d0474b8cf9ef2dc7771a1de0e42ed8cd12fa2fabe74777",
-    "lean/NeuralDecompileCert.lean": "2597a5332483cc76028d4f39dc4253f32937e7276868e60e0c0bdf1514cb4e1c",
+    "lean/NeuralDecompileCert.lean": "97366c8a91c906826b88844f0b11da9a8be970756e6a205e80b136d14e815b65",
     "lean/NeuralDecompileCert/SignLattice.lean": "cc2a793fc8503f4bfc9c324d71a534857608fbd28d73c01fcb8a89e5039bfd3d",
     "lean/NeuralDecompileCert/PreorderSoundness.lean": "017b63569250fca07fc32615dab01c7e6fd17eb448c82c672413fb58cd57dbed",
     "lean/NeuralDecompileCert/WitnessSOS.lean": "ff665e6ab55a0c377faf27857ca7a3349ad0d5929d8c8f922baf97cabd2ef954",
     "lean/NeuralDecompileCert/TropicalMicroscope.lean": "f2295e3aed3cd0d7e358b22e174c54851adb2f3ba233f5d83b6a92b4461ec184",
+    "lean/NeuralDecompileCert/TropicalMicroscopeV21.lean": "86e607b78162f208ae59a331afc19d5ccdc41b560f959a599be141fa22fb0ad0",
     "lean/NeuralDecompileCert/PepScheduleCore.lean": "363f601c06e4a01b924c9fcfe787f725eb4dd0f443add33b883085e59d3483a0",
-    "lean/NeuralDecompileCert/PepSchedules.lean": "0e3d5d83030ba2dd11f430fb1f57aeb53032fa0f7c4c5f40dd64257afa2236b4",
+    "lean/NeuralDecompileCert/PepSchedules.lean": "4dbdf7cf31de0ebce2f3fa4c1749c3e86a70b4a234141929890311e3c16cf68e",
     "lean/NeuralDecompileCert/Pep/Nonconvex.lean": "468df6632726bd5b8c459b9c40354d3cf3229f1a562df5452c0318817eb65607",
+    "lean/NeuralDecompileCert/Pep/NonconvexT5.lean": "12b498e3adbb9d220372d19272bfede0b005bf69cdc7c25db5c1299d950b6ce1",
     "lean/NeuralDecompileCert/Pep/ConvexOpt.lean": "4500785afcdb3db651ab67da9ca5fa3086f61c49645aacd705f03bfae0dab1e5",
     "lean/NeuralDecompileCert/Pep/ConvexAnytimeT3.lean": "5d3a2560278f213600b202f8fe512e62b244466dff0110c7e83d442db34c4ad0",
     "lean/NeuralDecompileCert/Pep/ConvexAnytimeT4.lean": "8590792b558d695f3ed7ac07bb3ecc6e61c78c98176128b1aac95cab71be55c2",
-    "lean/Challenge.lean": "878a47e7b01416141fd7f0256f2ca2a1d43f03b15d3ede9fa9201c6af698aadf",
-    "lean/VerifyAxioms.lean": "74eeb214b65bb69e5af5d50a5c62f60cc039f007e6b95df943bdceb763a119a2",
+    "lean/NeuralDecompileCert/Pep/ConvexAnytimeT5.lean": "b568b1df1c14c8eacdd6c14fb962e213db37d15cb344b5c8677724c7a302f1a0",
+    "lean/Challenge.lean": "d894d46cfd34c91b78dad6ac11856020545eb671f278d968ed18f1da345b182d",
+    "lean/VerifyAxioms.lean": "b13f1ebebd719066bd24c5135097cfdee459838b87b8f3eb8fa7047004ccf572",
     "lean/EmitGoldenVectors.lean": "e52d3c87befbb25fb1acde3706a22841cc6dfd0499cb67f74f877f7e95cec8c3",
-    "lean/NonVacuity.lean": "fe3d8993ab7aab953a7759a99fab35dac929192b8c4d5b863ce0c5a829753da2"
+    "lean/NonVacuity.lean": "255a7541c8d78707c2c7440818460aae5c132df5b47311a4dbb884d1df002d7f"
   },
   "pinned_theorems": [
     "NeuralDecompile.Discovered.TierB.walk4_equiv_quad",
@@ -188,7 +222,7 @@
       "lean4lean:incompatible_olean_header_v4.37.0",
       "ndjson-replay:mathlib_closure_skipped"
     ],
-    "paranoid_theorems_checked": 42,
-    "dual_lane_audit_note": "Lane 2 (lean/, lake_dir='lean') passes 5/5 Palomar kernels (palomar_ready=true, 42 Challenge theorems, 400 public Pure-Init theorems, 15 negative controls, <10s). Repo-level agy-verify --paranoid also scans preserved Lane 1 (formal/, Mathlib4 v4.36.0, 36 theorems, 0 sorry), which is intentionally untouched."
+    "paranoid_theorems_checked": 58,
+    "dual_lane_audit_note": "Lane 2 (lean/, lake_dir='lean') passes 5/5 Palomar kernels (palomar_ready=true, 58 Challenge theorems, 522 public Pure-Init theorems, 18 negative controls, <15s). Repo-level agy-verify --paranoid also scans preserved Lane 1 (formal/, Mathlib4 v4.36.0, 36 theorems, 0 sorry), which is intentionally untouched."
   }
 }

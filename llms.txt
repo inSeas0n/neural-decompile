@@ -1,21 +1,21 @@
-# NeuralDecompile v2.0.0 — LLM Router
-# Version DOI: https://doi.org/10.5281/zenodo.25824993 | Concept: https://doi.org/10.5281/zenodo.25552906 | v1.0.0: 25552907
+# NeuralDecompile v2.1.0 — LLM Router
+# Concept DOI: https://doi.org/10.5281/zenodo.25552906 | v2.0.0: 25824993 | v1.0.0: 25552907
 
 > Independent research by Jordan D. Endres (ORCID `0009-0007-1081-324X`, https://jordanendres.com) with AI assistance from Gemini 4 Neon xHigh. Not affiliated with Google, DeepMind, Springer Nature, NVIDIA, AMD, Meta, or Rust Foundation.
 
 ## Dual-Lane Architecture
 - **Lane 2 (`lean/`, Pure-`Init` Lean `v4.37.0`, Palomar `5/5`, `0` Mathlib4):**
-  - `SignLattice.lean` (`57` thms) & `PreorderSoundness.lean` (`31` thms): 3-state `SignCtx` + preorder rules (`checkRuleStep_sound`, `bfs_path_sound`) mirroring `rust/egg_simplifier/src/preorder.rs`.
-  - `WitnessSOS.lean` (`33` thms): Artin-Motzkin, Nesbitt, 2x2 Bottcher-Wenzel, 3x3 Sylvester `LDL^T`, `Z[sqrt(2)]` Silver T=3, Heavy-Ball > GD.
-  - `TropicalMicroscope.lean` (`73` thms): universal `A^2` Hong-Perron domination (`4.4a`), triangle-free Mantel-Nosal (`4.4b`), and Merris/Das Laplacian (`4.4c`).
-  - `PepScheduleCore.lean` (`37` thms) + `PepSchedules.lean` (`162` thms, `15` certs): Nonconvex `T=2..4` GD/Momentum > optimal GD, Convex `T=4..5`, Anytime `T=3..4` > Silver `T=3`.
-  - `NonVacuity.lean` (`7` thms): concrete inhabitants across all families.
-  - **Audit:** `400` public thms (`190` `[]`, `210` `[propext]`, `0` `Classical.choice`/`Quot.sound`/`sorryAx`), `42` Challenge pins, `20` golden vectors, `15/15` failing negs (`lean/neg/neg_01..15.lean`).
+  - `SignLattice.lean` (`57`) & `PreorderSoundness.lean` (`31`): 3-state `SignCtx` + preorder rules (`checkRuleStep_sound`, `bfs_path_sound`) mirroring `rust/egg_simplifier/src/preorder.rs`.
+  - `WitnessSOS.lean` (`33`): Artin-Motzkin, Nesbitt, 2x2 Bottcher-Wenzel, 3x3 Sylvester `LDL^T`, `Z[sqrt(2)]` Silver T=3, Heavy-Ball > GD.
+  - `TropicalMicroscope.lean` (`73`) & `TropicalMicroscopeV21.lean` (`47`): universal `A^2` (`4.4a`), triangle-free Mantel-Nosal (`4.4b`), Merris/Das (`4.4c`), plus k-step monotone `A^2` tower `R_max <= Q_max` (`4.4d`) and Signless Laplacian `Q=D+A` tower `Q_3 <= Q_2 <= Merris` (`4.4e`).
+  - `PepScheduleCore.lean` (`37`) + `PepSchedules.lean` (`235`, `22` certs): Nonconvex `T=2..5` GD/Momentum > optimal GD, Convex Optimal `T=4..5`, Convex Anytime `T=3..5` (`T=3` > Silver `T=3`; `T=5` > `h=3/2` at `K=2..5`).
+  - `NonVacuity.lean` (`9`): concrete witnesses across all families.
+  - **Audit:** `522` public thms (`254` `[]`, `268` `[propext]`, `0` `Classical.choice`/`Quot.sound`/`sorryAx`), `58` Challenge pins, `20` golden vectors, `18/18` failing negs (`lean/neg/neg_01..18.lean`).
 - **Lane 1 (`formal/`, Mathlib4 `v4.36.0`, untouched):** `36` Hilbert-space theorems (`0` `sorry`).
 - **Rust & Python (`rust/egg_simplifier/`, `src/neural_decompile/`):** Offline `egg` 0.11 (`8` tests, `20/20` golden parity), FP64 PEP BMI, Z3/SymPy CEGIS, `tropical_microscope.py`, `pep_anytime.py`, zero-PII receipts in `artifacts/`.
 
 ## Verify Commands
 - Lean: `cd lean && lake build && lake env lean -D warningAsError=true -D warn.sorry=true VerifyAxioms.lean && lake env lean -D warningAsError=true -D warn.sorry=true Challenge.lean`
-- Rust: `cargo test --manifest-path rust/egg_simplifier/Cargo.toml --locked`
-- Python: `pytest -q tests/test_{lean_rust_golden_parity,diffo_golden_parity,preorder_egraph,hpr2_resolver,ir,public_hygiene_and_z3,tropical_microscope_v2,pep_anytime_v2}.py`
+- Rust: `cargo test --manifest-path rust/egg_simplifier/Cargo.toml --locked --offline`
+- Python: `pytest -q && ruff check src/ tests/ scripts/`
 - Metadata: `formalization.yaml`, `comparator.json`, `CITATION.cff`, `codemeta.json`, `.zenodo.json`, `SHA256SUMS.txt`

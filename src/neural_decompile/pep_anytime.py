@@ -1,15 +1,16 @@
-"""Exact integer SOS matrix reconstruction & PEP verifier for all 15 v2.0.0 schedules.
+"""Exact integer SOS matrix reconstruction & PEP verifier for all 22 v2.1.0 schedules.
 
 Mirrors `lean/NeuralDecompileCert/PepScheduleCore.lean` and `lean/NeuralDecompileCert/Pep/*.lean`
 using 100% arbitrary-precision Python `int` and `fractions.Fraction` arithmetic (zero GPU,
 zero floating-point tolerance in certificate verification):
 
-  - Nonconvex L-smooth `F_{-1, 1}` GD (`T = 2, 3, 4`) and Momentum (`T = 2, 3, 4`), including
-    strict certified rate wins of Momentum over BOTH constant `h = 1` GD and optimal
+  - Nonconvex L-smooth `F_{-1, 1}` GD (`T = 2, 3, 4, 5`) and Momentum (`T = 2, 3, 4, 5`),
+    including strict certified rate wins of Momentum over BOTH constant `h = 1` GD and optimal
     variable-stepsize GD (`h = 2 / sqrt(3)`).
   - Convex L-smooth `F_{0, 1}` Optimal (`T = 4, 5`) schedules strictly beating constant `h = 3/2`.
   - Convex L-smooth `F_{0, 1}` Anytime schedules (`T = 3, K = 1..3` strictly beating Altschuler-
-    Parrilo Silver `T = 3` at every horizon `K = 1, 2, 3`, and `T = 4, K = 1..4`).
+    Parrilo Silver `T = 3` at every horizon `K = 1, 2, 3`, `T = 4, K = 1..4`, and `T = 5, K = 1..5`
+    near global optimum `8` at `K = 1` (`> 7.99`) and strictly beating `h = 3/2` at all `K = 2..5`).
 """
 
 from __future__ import annotations
@@ -27,12 +28,14 @@ OPTIMAL_GD_NONCONVEX_UB: dict[str, tuple[int, int]] = {
     "nonconvex_t2_mom": (407921, 100000),
     "nonconvex_t3_mom": (561881, 100000),
     "nonconvex_t4_mom": (715841, 100000),
+    "nonconvex_t5_mom": (869801, 100000),
 }
 
 SILVER_T3_CONVEX_UB: dict[str, tuple[int, int]] = {
     "convex_anytime_t3_K1": (765686, 100000),
     "convex_anytime_t3_K2": (582843, 100000),
     "convex_anytime_t3_K3": (2231371, 100000),
+    "convex_anytime_t5_K1": (765686, 100000),
 }
 
 
@@ -411,7 +414,7 @@ def load_pep_anytime_receipt(receipt_path: Path) -> dict[str, Any]:
 
 
 def verify_all_pep_certificates(receipt_path: Path) -> list[PepCertAudit]:
-    """Verify all 15 exact integer PEP SOS certificates from a receipt JSON."""
+    """Verify all exact integer PEP SOS certificates from a v2.0.0 or v2.1.0 receipt JSON."""
     data = load_pep_anytime_receipt(receipt_path)
     certs = data["exact_rational_certificates"]["certificates"]
     return [verify_certificate(c) for c in certs]

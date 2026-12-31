@@ -11,6 +11,8 @@
     5. Concrete `SimpleGraph` (`S(3,3)` and triangle-free `K_{2,3}`) witnesses (`TropicalMicroscope`)
     6. Concrete Nonconvex Momentum `T=2` dual PSD & `f_elim = 0` witnesses (`Pep.NonconvexT2Mom`)
     7. Concrete Convex Anytime `T=3, K=1` & Convex Optimal `T=5` witnesses (`Pep.ConvexAnytimeT3K1`, `Pep.ConvexOptT5`)
+    8. Concrete TropicalMicroscopeV21 monotone tower witnesses (`graphWitness44d`, `graphWitness44eQ2`, `graphWitness44eQ3`)
+    9. Concrete NonconvexT5Mom & ConvexAnytimeT5K5 exact integer SOS witnesses (`Pep.NonconvexT5Mom`, `Pep.ConvexAnytimeT5K5`)
 
   Pure `Init`-only Lean 4.37.0: 0 Mathlib, 0 `sorryAx`, 0 `native_decide`, 0 `Classical.choice`, strictly `⊆ {propext}`.
 -/
@@ -115,5 +117,28 @@ theorem nonvac_pep_convex_anytime_witness :
     PepCore.allZero Pep.ConvexOptT5.fElimInt = true ∧
     (0 : Int) ≤ PepCore.quadForm Pep.ConvexAnytimeT3K1.dualMat [1, 0, 0, 0, 0] :=
   ⟨rfl, rfl, rfl, rfl, rfl, Int.NonNeg.mk 127899549525930000⟩
+
+/-- Concrete zero-axiom witness inhabiting `TropicalMicroscopeV21` (`4.4d` and `4.4e`). -/
+theorem nonvac_tropical_v21_witness :
+    TropicalMicroscopeV21.decompiledTarget44d 8 = 8 ∧
+    TropicalMicroscopeV21.decompiledTarget44e 5 6 = 5 ∧
+    TropicalMicroscopeV21.graphWitness44d.adj 0 1 = true ∧
+    TropicalMicroscopeV21.graphWitness44eQ2.adj 1 2 = true ∧
+    TropicalMicroscopeV21.graphWitness44eQ3.adj 1 8 = true :=
+  ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+/-- Concrete zero-axiom witness inhabiting `Pep.NonconvexT5Mom` and `Pep.ConvexAnytimeT5K5`. -/
+theorem nonvac_pep_t5_witness :
+    PepCore.allNonneg Pep.NonconvexT5Mom.wInt = true ∧
+    PepCore.allLamNonneg Pep.NonconvexT5Mom.lamList = true ∧
+    PepCore.allZero Pep.NonconvexT5Mom.fElimInt = true ∧
+    PepCore.allTermsNonneg Pep.NonconvexT5Mom.sosTerms = true ∧
+    PepCore.allLamNonneg Pep.ConvexAnytimeT5K5.lamList = true ∧
+    PepCore.allZero Pep.ConvexAnytimeT5K5.fElimInt = true ∧
+    (0 : Int) ≤ PepCore.quadForm Pep.NonconvexT5Mom.dualMat [1, 0, 0, 0, 0, 0] ∧
+    (0 : Int) ≤ PepCore.quadForm Pep.ConvexAnytimeT5K5.dualMat [1, 0, 0, 0, 0, 0, 0] :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl,
+    Int.NonNeg.mk 27780871357598383025713288693197709056,
+    Int.NonNeg.mk 3957797638472629200000⟩
 
 end NonVacuity

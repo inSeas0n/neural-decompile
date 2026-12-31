@@ -24,6 +24,8 @@ from neural_decompile.tropical_microscope import (
     TARGET_44A_DAG,
     TARGET_44B_DAG,
     TARGET_44C_DAG,
+    TARGET_44D_DAG,
+    TARGET_44E_DAG,
     complete_bipartite_graph,
     complete_graph,
     cycle_graph,
@@ -33,16 +35,26 @@ from neural_decompile.tropical_microscope import (
     eval_target_44a,
     eval_target_44b,
     eval_target_44c,
+    eval_target_44d,
+    eval_target_44e,
     extract_graph_invariants,
     generate_connected_test_graphs,
+    iter_a2_tower,
+    iter_q_tower,
     verify_all_targets_z3,
     verify_target_44a_z3,
     verify_target_44b_z3,
     verify_target_44c_z3,
+    verify_target_44d_z3,
+    verify_target_44e_z3,
+    witness_44d_graph,
+    witness_44e_q2_graph,
+    witness_44e_q3_graph,
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 RECEIPT_PATH = REPO_ROOT / "artifacts" / "tropical_microscope_v2_receipt.json"
+RECEIPT_V21_PATH = REPO_ROOT / "artifacts" / "tropical_microscope_v21_receipt.json"
 
 
 def test_tropical_microscope_v2_receipt_gates_and_honest_kill() -> None:
@@ -221,3 +233,105 @@ def test_z3_universal_soundness_domination_separation_and_mutants() -> None:
     hong = z3.If(two_m - nm1 <= dsq, two_m - nm1, dsq)
     s.add(nm1 >= 2, two_m >= 2 * nm1, q_max >= 1, q_max > hong)
     assert s.check() == z3.sat
+
+
+def test_tropical_microscope_v21_receipt_monotone_towers_and_hard_negatives() -> None:
+    """Verify v2.1.0 Targets 4.4d & 4.4e monotone towers, witnesses, Z3, and zero-PII receipt."""
+    assert RECEIPT_V21_PATH.is_file(), f"Missing v2.1.0 receipt: {RECEIPT_V21_PATH}"
+    raw_text = RECEIPT_V21_PATH.read_text(encoding="utf-8")
+    assert "c:\\" not in raw_text.lower() and "c:/" not in raw_text.lower()
+    receipt = json.loads(raw_text)
+
+    assert receipt["release"] == "v2.1.0"
+    assert receipt["dataset_config"]["n_holdout"] == 1200
+    assert receipt["dataset_config"]["n_adv_cegis"] == 1000
+    assert receipt["dataset_config"]["seed_holdout"] == 20269999
+    assert receipt["dataset_config"]["seed_adv"] == 20267777
+
+    for split_key in ("holdout_benchmark", "adversarial_benchmark"):
+        sp = receipt[split_key]
+        assert sp["violations_44d"] == 0
+        assert sp["violations_44e_laplacian_mu1"] == 0
+        assert sp["violations_44e_signless_q1_q2"] == 0
+        assert sp["violations_44e_signless_q1_q3"] == 0
+        assert sp["monotonicity_violations_a2"] == 0
+        assert sp["monotonicity_violations_q"] == 0
+        assert sp["exact_vs_float_max_drift_44d"] == 0.0
+        assert sp["exact_vs_float_max_drift_44e"] == 0.0
+        assert sp["target_4_4d_vs_q_max"]["strict_beat_frac_nontrivial"] >= 0.50
+        assert sp["target_4_4d_vs_q_max"]["stage0_50pct_gate_passed"] is True
+
+    # Concrete witness 4.4d: R_max = 8 < 9 = Q_max
+    w44d = extract_graph_invariants(witness_44d_graph())
+    assert w44d["q_max"] == 9 and w44d["r_max"] == 8
+    assert eval_target_44d(
+        w44d["two_m"],
+        w44d["n_minus_1"],
+        w44d["delta_sq"],
+        w44d["p_max"],
+        w44d["s_max"],
+        w44d["q_max"],
+        w44d["r_max"],
+    ) == 8
+    assert w44d["lam1_sq"] <= w44d["r_max"] < w44d["q_max"]
+
+    # Concrete witness 4.4e Q2 beats 4.4c: min(Q_2, tri_lap) = 5 < 6 = min(Merris, tri_lap)
+    wq2 = extract_graph_invariants(witness_44e_q2_graph())
+    assert wq2["merris_ceil"] == 6 and wq2["q2_bound"] == 5 and wq2["tri_lap"] == 6
+    b44e = eval_target_44e(
+        wq2["n"],
+        wq2["two_delta"],
+        wq2["e_max"],
+        wq2["merris_ceil"],
+        wq2["q2_bound"],
+        wq2["tri_lap"],
+    )
+    b44c = eval_target_44c(
+        wq2["n"], wq2["two_delta"], wq2["e_max"], wq2["merris_ceil"], wq2["tri_lap"]
+    )
+    assert b44e == 5 < 6 == b44c
+    assert wq2["mu1"] <= b44e
+
+    # Concrete witness 4.4e multi-step strict tower: Q_3 = 11 < Q_2 = 12 < Merris = 13
+    wq3 = extract_graph_invariants(witness_44e_q3_graph())
+    assert (wq3["merris_ceil"], wq3["q2_bound"], wq3["q3_bound"]) == (13, 12, 11)
+    assert wq3["mu1"] <= wq3["q1_eig"] <= wq3["q3_bound"] < wq3["q2_bound"] < wq3["merris_ceil"]
+
+    # Check 5-step monotone non-increasing A^2 and Q towers across diverse graphs
+    gen_graphs, _ = generate_connected_test_graphs(n_general=80, n_trifree=20)
+    for adj in gen_graphs:
+        a2_t = iter_a2_tower(adj, steps=5)
+        q_t = iter_q_tower(adj, steps=5)
+        assert all(a2_t[i + 1] <= a2_t[i] for i in range(4))
+        assert all(q_t[i + 1] <= q_t[i] for i in range(4))
+        inv = extract_graph_invariants(adj)
+        assert inv["lam1_sq"] <= a2_t[-1] + 1e-9
+        assert inv["mu1"] <= inv["q1_eig"] + 1e-9
+        assert inv["q1_eig"] <= q_t[-1] + 1e-9
+        assert float(
+            eval_dag_exact(TARGET_44D_DAG, {k: int(inv[k]) for k in TARGET_44D_DAG["inputs"]})
+        ) == float(inv["r_max"])
+        assert float(
+            eval_dag_exact(TARGET_44E_DAG, {k: int(inv[k]) for k in TARGET_44E_DAG["inputs"]})
+        ) == float(min(inv["q2_bound"], inv["tri_lap"]))
+
+    # Z3 universal audits + hard-negative mutants for 4.4d & 4.4e
+    assert verify_target_44d_z3()["all_z3_passed"] is True
+    assert verify_target_44e_z3()["all_z3_passed"] is True
+
+    # Hard-negative 4.4d: overclaiming R_max - 1 fails on K_3 (lam1^2 = 4 > 3)
+    k3 = extract_graph_invariants(complete_graph(3))
+    assert k3["r_max"] == 4 and k3["lam1_sq"] > (k3["r_max"] - 1) + 0.5
+    # Hard-negative 4.4e: overclaiming Q_2 - 1 fails on K_3 (q_1 = 4 > 3)
+    assert k3["q2_bound"] == 4 and k3["q1_eig"] > (k3["q2_bound"] - 1) + 0.5
+
+    # Hard-negative Z3 mutant on 4.4e: flipping ReLU sign breaks equivalence
+    mut_44e = {
+        "inputs": ["n", "two_delta", "e_max", "merris_ceil", "q2_bound", "tri_lap"],
+        "nodes": [{"name": "h0", "terms": [["q2_bound", 1], ["tri_lap", 1]]}],
+        "out_terms": [["h0", -1], ["q2_bound", 1]],
+        "out_denom": 1,
+    }
+    res_mut_44e = verify_target_44e_z3(mut_44e)
+    assert res_mut_44e["z3_equiv_on_domain"] == "sat"
+    assert res_mut_44e["all_z3_passed"] is False

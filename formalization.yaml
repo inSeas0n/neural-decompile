@@ -63,19 +63,19 @@ related_formalizations:
 automation:
   ai_assisted: true
   primary_model: "Gemini 4 Neon xHigh"
-  notes: "Dual-lane architecture: Lane 1 preserves 36 Mathlib4 v4.36.0 Hilbert-space theorems untouched in formal/; Lane 2 is a 0-dependency Pure-Init Lean 4.37.0 Palomar 5/5 tower (400 public theorems: 190 zero-axiom incl. 6 zero-axiom NonVacuity witnesses, 210 propext-only, 0 Classical.choice, 42 Challenge pins, 15 negative controls) under lean/."
+  notes: "Dual-lane architecture: Lane 1 preserves 36 Mathlib4 v4.36.0 Hilbert-space theorems untouched in formal/; Lane 2 is a 0-dependency Pure-Init Lean 4.37.0 Palomar 5/5 tower (522 public theorems: 254 zero-axiom incl. 7 zero-axiom NonVacuity witnesses, 268 propext-only, 0 Classical.choice, 58 Challenge pins, 18 negative controls) under lean/."
 
 status:
   sorry_count: 0
-  lean_pos_files: 27
+  lean_pos_files: 30
   lean_pos_files_lane1_formal: 12
-  lean_pos_files_lane2_pure_init: 15
-  lean_neg_files: 15
-  public_theorems_pure_init: 400
-  public_theorems_pure_init_zero_axiom: 190
-  public_theorems_pure_init_propext_only: 210
+  lean_pos_files_lane2_pure_init: 18
+  lean_neg_files: 18
+  public_theorems_pure_init: 522
+  public_theorems_pure_init_zero_axiom: 254
+  public_theorems_pure_init_propext_only: 268
   public_theorems_mathlib4_lane1: 36
-  lean_pos_theorems_all_decls: 450
+  lean_pos_theorems_all_decls: 588
   golden_vectors_total: 20
   main_results:
     - declaration: "NeuralDecompileCert.evalSign_sound"
@@ -141,3 +141,18 @@ status:
     - declaration: "NeuralDecompileCert.Pep.ConvexAnytimeT3K3.beats_silver_t3_at_K"
       file: "lean/NeuralDecompileCert/Pep/ConvexAnytimeT3.lean"
       summary: "Strict certified rate improvement of Convex Anytime T=3 schedule over Silver T=3 at K=3"
+    - declaration: "NeuralDecompileCert.TropicalMicroscopeV21.iterA2Bound_antitone_step"
+      file: "lean/NeuralDecompileCert/TropicalMicroscopeV21.lean"
+      summary: "Universal monotone tightening of the k-step iterated A^2 Collatz-Wielandt tower (Target 4.4d: R_max <= Q_max <= S_max <= Hong-Perron)"
+    - declaration: "NeuralDecompileCert.TropicalMicroscopeV21.iterQBound_antitone_step"
+      file: "lean/NeuralDecompileCert/TropicalMicroscopeV21.lean"
+      summary: "Universal monotone tightening of the k-step Signless Laplacian Q=D+A Collatz-Wielandt tower (Target 4.4e: Q_3 <= Q_2 <= Merris <= 2*Delta)"
+    - declaration: "NeuralDecompileCert.TropicalMicroscopeV21.decompiled_44e_sound_and_dominates_44c"
+      file: "lean/NeuralDecompileCert/TropicalMicroscopeV21.lean"
+      summary: "Universal Laplacian soundness and domination min(Q_2, tri_lap) <= min(Merris, tri_lap) <= min(n, 2*Delta)"
+    - declaration: "NeuralDecompileCert.Pep.NonconvexT5Mom.beats_optimal_gd"
+      file: "lean/NeuralDecompileCert/Pep/NonconvexT5.lean"
+      summary: "Strict certified rate improvement of Nonconvex T=5 Momentum over optimal variable-stepsize GD (h = 2/sqrt(3))"
+    - declaration: "NeuralDecompileCert.Pep.ConvexAnytimeT5K5.beats_constant_h15"
+      file: "lean/NeuralDecompileCert/Pep/ConvexAnytimeT5.lean"
+      summary: "Universal exact integer SOS certificate for Convex Anytime T=5 beating constant h=3/2 at all multi-step horizons K=2..5"
