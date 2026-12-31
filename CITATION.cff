@@ -2,13 +2,16 @@ cff-version: 1.2.0
 message: "If you use NeuralDecompile in academic or industrial work, please cite it as below."
 type: software
 title: "NeuralDecompile: Witness-First Neural-to-Lean-4 Decompilation, Preorder E-Graphs & Dual-Lane Pure-Init Lean 4.37.0 Palomar 5/5 Certificates"
-version: "2.1.0"
+version: "2.2.0"
 date-released: "2026-12-31"
 doi: "10.5281/zenodo.25552906"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25552906"
     description: "Zenodo concept DOI representing all versions (latest release)"
+  - type: doi
+    value: "10.5281/zenodo.25827092"
+    description: "Zenodo archival Version DOI for NeuralDecompile v2.1.0"
   - type: doi
     value: "10.5281/zenodo.25824993"
     description: "Zenodo archival Version DOI for NeuralDecompile v2.0.0"
@@ -34,11 +37,15 @@ keywords:
   - "neural-decompilation"
 abstract: >-
   Witness-first neural-to-Lean-4 decompilation architecture combining FP64
-  differentiable PEP BMI discovery, Sparse Tropical Microscopes (Targets 4.4a–4.4e,
-  including universal k-step monotone iterated A^2 and Signless Laplacian Q=D+A
-  Collatz-Wielandt towers), 22 exact integer Nonconvex T=2..5 GD/Momentum and Convex
-  Optimal/Anytime T=3..5 PEP SOS schedules, an offline Rust proof-producing preorder
+  differentiable PEP BMI discovery, Sparse Tropical Microscopes (Targets 4.4a–4.4h:
+  universal k-step monotone A^2 & Signless Laplacian Q towers, exact-rational step-1
+  Collatz-Wielandt spectral sandwiches, fractional clique-deflated Laplacian bounds,
+  and a constructive degree-weighted Hoffman independence/chromatic lower bound
+  theorem for arbitrary irregular graphs), 62 exact integer PEP SOS schedules
+  (Nonconvex T=2..6 GD/Momentum, Convex Optimal T=4..5, Convex Anytime GD/Momentum
+  T=3..10 beating Silver T=3/7/15 at every horizon via split-SOS, and Strongly Convex
+  F_{1/10,1} T=3,5 & F_{1/100,1} T=5), an offline Rust proof-producing preorder
   e-graph engine, 36 preserved Mathlib4 v4.36.0 Hilbert-space certificates, and a
-  0-dependency Pure-Init Lean 4.37.0 Palomar 5/5 certification tower (522 public
-  theorems, 0 Classical.choice, 58 Challenge pins, 20 cross-language golden vectors,
-  and 18 kernel refutation negative controls).
+  0-dependency Pure-Init Lean 4.37.0 Palomar 5/5 certification tower (1,024 public
+  theorems, 0 Classical.choice, 80 Challenge pins, 20 cross-language golden vectors,
+  and 36 kernel refutation negative controls).

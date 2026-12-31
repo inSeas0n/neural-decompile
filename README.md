@@ -2,13 +2,13 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
-    <img alt="NeuralDecompile v2.1.0 — Dual-Lane Pure-Init Lean 4.37.0 Palomar 5/5, Mathlib4 v4.36.0, Monotone Tropical Microscopes, Exact PEP SOS Schedules &amp; Rust Preorder E-Graph" src="assets/hero-light.svg" width="100%">
+    <img alt="NeuralDecompile v2.2.0 — Dual-Lane Pure-Init Lean 4.37.0 Palomar 7/7, Mathlib4 v4.36.0, Sparse Tropical Microscopes (4.4a–4.4h), 62 Exact PEP SOS Schedules &amp; Rust Preorder E-Graph" src="assets/hero-light.svg" width="100%">
   </picture>
 </p>
 
 <p align="center">
-  <a href="lean/lean-toolchain"><img src="https://img.shields.io/badge/Lean_4.37.0-522_Pure--Init_%7C_0_Choice-1A73E8?style=flat-square" alt="Lean 4.37.0 Pure-Init"></a>
-  <a href="comparator.json"><img src="https://img.shields.io/badge/Palomar-5%2F5_KERNEL__PARANOID-00A859?style=flat-square" alt="Palomar 5/5"></a>
+  <a href="lean/lean-toolchain"><img src="https://img.shields.io/badge/Lean_4.37.0-1%2C024_Pure--Init_%7C_0_Choice-1A73E8?style=flat-square" alt="Lean 4.37.0 Pure-Init"></a>
+  <a href="comparator.json"><img src="https://img.shields.io/badge/Palomar-7%2F7_KERNEL__PARANOID-00A859?style=flat-square" alt="Palomar 7/7"></a>
   <a href="formal/"><img src="https://img.shields.io/badge/Mathlib4_v4.36.0-36_theorems_%7C_0_sorry-6D28D9?style=flat-square" alt="Mathlib4 v4.36.0"></a>
   <a href="rust/egg_simplifier/"><img src="https://img.shields.io/badge/Rust_E--Graph-20%2F20_Golden_Vectors-EA580C?style=flat-square" alt="Rust Preorder E-Graph"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-334155?style=flat-square" alt="License: MIT"></a>
@@ -18,7 +18,7 @@
 > **[@inSeas0n Research Constellation](https://github.com/inSeas0n)** · [Pillar II · Silicon & Neural Compilers](https://jordanendres.com) · [Agent Index](llms.txt) · [All Repos](https://github.com/inSeas0n/inSeas0n/blob/main/docs/CATALOG.md)
 <!-- fleet:constellation:end -->
 
-# NeuralDecompile (`v2.1.0`)
+# NeuralDecompile (`v2.2.0`)
 
 Witness-first neural-to-Lean-4 decompilation system. NeuralDecompile trains FP64 differentiable PEP BMI and sparse input-concave tropical circuits, polishes them via SciPy L-BFGS-B / LOO pruning, snaps constants over $`\mathbb{Q} \to \mathbb{Q}(\sqrt{d}) \to \mathbb{Q}(\zeta_n)`$, checks every bound against CVXPY/CLARABEL SDPs and Z3-CEGIS, and emits proof-carrying Lean 4 certificates backed by an offline Rust preorder e-graph.
 
@@ -26,20 +26,22 @@ Witness-first neural-to-Lean-4 decompilation system. NeuralDecompile trains FP64
 
 | Lane | Toolchain | Theorems (`0` `sorry`) | Axioms | Verified Scope |
 | :--- | :--- | :---: | :--- | :--- |
-| **Lane 2 (`lean/`)** | Pure-`Init` `v4.37.0` (`0` deps) | **522** (`+58` Challenge pins) | `254` `[]`, `268` `[propext]`, **`0` Choice** | `SignLattice` (`57`), `PreorderSoundness` (`31`), `WitnessSOS` (`33`), `TropicalMicroscope` (`73`), `TropicalMicroscopeV21` (`47`), `PepScheduleCore` (`37`), `PepSchedules` (`235` across `22` certs), `NonVacuity` (`9`), `20` golden vectors, `18` negs |
+| **Lane 2 (`lean/`)** | Pure-`Init` `v4.37.0` (`0` deps) | **1,024** (`+80` Challenge pins) | `615` `[]`, `409` `[propext]`, **`0` Choice** | `SignLattice` (`57`), `PreorderSoundness` (`31`), `WitnessSOS` (`33`), `TropicalMicroscope` `4.4a–4.4h` (`240` across `5` modules), `PepScheduleCore` (`38`), `PepSchedules` (`614` across `62` certs), `NonVacuity` (`11`), `20` golden vectors, `36` negs |
 | **Lane 1 (`formal/`)** | Mathlib4 `v4.36.0` (untouched) | **36** (`11` files) | Standard Mathlib4 | Silver $`T=3`$ ($`\mathbb{Q}(\sqrt{2})`$), Nesterov NAG, Heavy-Ball, Polyak–PL, $`2\times 2`$ Böttcher–Wenzel, Motzkin/Nesbitt, Schur/Sylvester, $`C_4`$ |
 
-Lane 2 passes **Palomar 5/5 `KERNEL_PARANOID`** (`con-leche`, `con-ron`, `lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`) across all `58` Challenge headline theorems ([formalization.yaml](formalization.yaml), [comparator.json](comparator.json)).
+Lane 2 passes **Palomar 7/7 `KERNEL_PARANOID`** (`con-leche`, `con-ron`, `kernel6-trusted-closure`, `kernel7-qed-leaf`, `lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`) across all `80` Challenge headline theorems ([formalization.yaml](formalization.yaml), [comparator.json](comparator.json)).
 
-## v2.1.0 & v2.0.0 Breakthrough Promotions
+## v2.2.0, v2.1.0 & v2.0.0 Breakthrough Promotions
 
-1. **Universal Monotone Higher-Order Tropical Microscopes ([TropicalMicroscope.lean](lean/NeuralDecompileCert/TropicalMicroscope.lean), [TropicalMicroscopeV21.lean](lean/NeuralDecompileCert/TropicalMicroscopeV21.lean), [tropical_microscope.py](src/neural_decompile/tropical_microscope.py), [v2.0 receipt](artifacts/tropical_microscope_v2_receipt.json), [v2.1 receipt](artifacts/tropical_microscope_v21_receipt.json)):**
-   - **Targets 4.4a–4.4c:** General connected $`Q_{\max}`$ (`81.98%` strict beat vs Hong–Perron), triangle-free Mantel–Nosal $`\min(m, P_{\max})`$ (`69.72%` beat + $`K_3`$ guard necessity `neg_10`), and Laplacian $`\min(\text{Merris}, \text{tri\_lap})`$ (`95.22%` beat vs $`2\Delta`$, `62.86%` vs $`\min(n, 2\Delta)`$).
-   - **Target 4.4d ($`k`$-Step Iterated $`A^2`$ Monotone Tower):** Universal monotone tightening `iterA2Bound G (k + 1) ≤ iterA2Bound G k` yielding $`R_{\max} \le Q_{\max} \le S_{\max} \le \min(2m-(n-1), P_{\max}, \Delta^2)`$, beating $`Q_{\max}`$ on `79.90%` (`330/413`) of integer-improvable holdout graphs (`45.31%` further gap reduction; `92.00%` vs Hong–Perron, `0` violations) with concrete $`n=6`$ witness $`R_{\max}=8 < 9=Q_{\max}`$.
-   - **Target 4.4e ($`k`$-Step Signless Laplacian $`Q=D+A`$ Monotone Tower):** Universal $`x^\top L x \le |x|^\top Q |x|`$ and `iterQBound G (k + 1) ≤ iterQBound G k` bounding both $`q_1(G)`$ and $`\mu_1(G)`$ via $`Q_3 \le Q_2 \le \text{Merris} \le 2\Delta`$ and $`\min(Q_2, \text{tri\_lap}) \le \min(\text{Merris}, \text{tri\_lap}) \le \min(n, 2\Delta)`$ (`64.09%`/`83.40%` strict beats on $`q_1`$ holdouts) plus strict witnesses $`5 < 6`$ and $`Q_3=11 < Q_2=12 < \text{Merris}=13`$.
-2. **Exact Integer Nonconvex $`T=2..5`$ Momentum & Convex Anytime $`T=3..5`$ PEP SOS Schedules ([PepScheduleCore.lean](lean/NeuralDecompileCert/PepScheduleCore.lean), [PepSchedules.lean](lean/NeuralDecompileCert/PepSchedules.lean), [discover_pep_t5_exact.py](scripts/discover_pep_t5_exact.py), [pep_anytime.py](src/neural_decompile/pep_anytime.py), [v2.1 receipt](artifacts/pep_anytime_v21_receipt.json)):**
-   - **Nonconvex $`F_{-1,1}`$ (`8` certs, $`T = 2..5`$ GD & Momentum):** Exact integer `buildSosMat == dualMat`, `f_elim == 0`, and kernel-checked strict wins of Nonconvex Momentum over BOTH constant $`h=1`$ GD and optimal variable-stepsize GD ($`h = 2/\sqrt{3}`$) at every $`T \in \{2, 3, 4, 5\}`$ (at $`T=5`$: $`C_5 = 8.700778 > 869801/100000 > 1 + 40/(3\sqrt{3})`$).
-   - **Convex $`F_{0,1}`$ Optimal (`2` certs, $`T = 4, 5`$) & Anytime (`12` certs, $`T = 3, 4, 5`$):** Exact integer SOS dual certificates including Convex Anytime $`T = 3`$ strictly beating Silver $`T = 3`$ at every $`K \in \{1, 2, 3\}`$ and Convex Anytime $`T = 5`$ achieving $`7.9967`$ at $`K=1`$ (near global 1-step supremum $`8`$) while strictly beating constant $`h=3/2`$ at ALL $`K \in \{2, 3, 4, 5\}`$ (`14.31, 20.79, 27.78, 38.54` vs `14, 20, 26, 32`), plus `5` PEP negative controls (`neg_12..neg_15`, `neg_18`).
+1. **Universal Sparse Tropical Microscopes `4.4a–4.4h` ([TropicalMicroscope.lean](lean/NeuralDecompileCert/TropicalMicroscope.lean), [V21](lean/NeuralDecompileCert/TropicalMicroscopeV21.lean), [V22F](lean/NeuralDecompileCert/TropicalMicroscopeV22F.lean), [V22G](lean/NeuralDecompileCert/TropicalMicroscopeV22G.lean), [V22H](lean/NeuralDecompileCert/TropicalMicroscopeV22H.lean)):**
+   - **Targets `4.4a–4.4e` (`v2.0–v2.1`):** General $`Q_{\max}`$, triangle-free Mantel–Nosal, Merris/Das Laplacian, plus universal monotone $`k`$-step $`A^2`$ (`R_max <= Q_max`) and Signless Laplacian $`Q=D+A`$ (`Q_3 <= Q_2 <= Merris`) towers.
+   - **Target `4.4f` (Exact-Rational Step-1 Collatz–Wielandt Sandwich):** Arbitrary-$`n`$ zero-division `prodExcept2` proof of `cw_quad_upper_sound` & odd-step $`A^2`$ commutation (`cw_a2_step1_upper_monotone`), beating `v2.1` $`R_{\max}`$ on `93.67%` (`82.80%` gap cut) and $`Q_3`$ on `93.83%` across `1,200` graphs (`0` violations, Z3 `6/6`).
+   - **Target `4.4g` (Fractional Clique-Deflated Laplacian Sandwich):** Exact Lagrange clique identity (`clique_edgeSum_eq_lagrange`) + `laplacian_cw_cliqueDeflated_upper`, hitting `10/10` exact $`\mu_1(K_n)=n`$ ($`K_3..K_{12}`$), `94.50%` holdout / `100.0%` clustered beats over $`Q_3`$, and `73.17%` beats over `min(Q_3, tri_lap, n)` (`0` violations across `1,600` graphs, Z3 `5/5`).
+   - **Target `4.4h` (Normalized Laplacian & Constructive Irregular-Graph Hoffman Chromatic Theorem):** Universal `norm_laplacian_cw_cliqueDeflated_upper`, `hoffman_indep_vol_bound` ($`p W_S \le (p-q) W`$), and `hoffman_chromatic_lower_bound` ($`p \le c(p-q)`$, $`\chi(G) \ge 3`$ whenever $`p < 2q`$) for arbitrary regular/irregular graphs with zero eigenvalues/Mathlib (`10/10` exact $`K_3..K_{12}`$, `92.58%` holdout / `99.75%` clustered beat universal `2`, `0` violations across `1,600` graphs, Z3 `5/5` incl. `41/41` 4-vertex graphs).
+2. **62 Exact Integer PEP SOS Schedules ([PepScheduleCore.lean](lean/NeuralDecompileCert/PepScheduleCore.lean), [PepSchedules.lean](lean/NeuralDecompileCert/PepSchedules.lean), [V22Phase1..3](lean/NeuralDecompileCert/Pep/V22Phase3.lean)):**
+   - **Nonconvex $`F_{-1,1}`$ (`10` certs, $`T = 2..6`$ GD & Momentum):** Kernel-checked strict Momentum wins over BOTH constant $`h=1`$ and optimal variable-stepsize GD ($`h=2/\sqrt{3}`$) at every $`T \in \{2..6\}`$ (at $`T=6`$: $`C_6 = 10.240058 > 10237605/1000000 > 1+16/\sqrt{3}`$).
+   - **Convex $`F_{0,1}`$ Optimal (`2`) & Anytime GD/Momentum (`37` certs, $`T = 3..10`$):** Exact integer split-SOS (`quadForm_nonneg_of_split_sos_cert`, `0` `set_option`) certifying Convex Momentum Anytime $`T=3`$ (beating Silver $`T=3`$ `3/3`), $`T=5`$ (`+22.8%` over `v2.1` GD), $`T=7`$ (beating Silver $`T=7`$ `7/7`), and **$T=10$ (`[7.99..119.49]`, beating Altschuler–Parrilo Silver $T=15$ prefix `[7.66..67.95]` at ALL `10/10` horizons, `7.58x` at $K=8$, `1.76x` at $K=10$)**.
+   - **Strongly Convex $`F_{\mu,1}`$ Momentum Anytime (`13` certs):** First Pure-`Init` exact integer SOS certificates for $`\kappa=10`$ ($`T=3, 5`$, up to `179.47`, `12.06x` vs `optGD`, `9.12x` vs Nesterov, `2.31x` vs `constGD(1.45)`) and ill-conditioned $`\kappa=100`$ ($`T=5`$, `[8.08..52.09]`, beating `optGD` `21.32x`, Nesterov `15.62x`, and `constGD(1.5)` `1.504x` at ALL `5/5` horizons).
 
 ## Rust Preorder E-Graph & Differential Parity
 
@@ -84,13 +86,13 @@ ruff check src/ tests/ scripts/
 pytest -q tests/test_lean_rust_golden_parity.py tests/test_diffo_golden_parity.py \
   tests/test_preorder_egraph.py tests/test_hpr2_resolver.py tests/test_ir.py \
   tests/test_public_hygiene_and_z3.py tests/test_tropical_microscope_v2.py \
-  tests/test_pep_anytime_v2.py
+  tests/test_pep_anytime_v2.py tests/test_v22_phase123_parity.py
 ```
 
 Optional HPR2 Mathlib premise lookup is strictly opt-in via `NEURAL_DECOMPILE_HPR2_PATH` (`DEFAULT_HPR2_PATH = None`).
 
 ## Attribution & Non-Affiliation
 
-Authored by **Jordan D. Endres** (Independent Researcher, Madison, WI · ORCID [0009-0007-1081-324X](https://orcid.org/0009-0007-1081-324X) · [jordanendres.com](https://jordanendres.com)) with AI assistance from Antigravity (**Gemini 4 Neon xHigh**). Licensed under [MIT](LICENSE). Archival DOIs: Concept [`10.5281/zenodo.25552906`](https://doi.org/10.5281/zenodo.25552906) · `v2.0.0` [`10.5281/zenodo.25824993`](https://doi.org/10.5281/zenodo.25824993) · `v1.0.0` [`10.5281/zenodo.25552907`](https://doi.org/10.5281/zenodo.25552907).
+Authored by **Jordan D. Endres** (Independent Researcher, Madison, WI · ORCID [0009-0007-1081-324X](https://orcid.org/0009-0007-1081-324X) · [jordanendres.com](https://jordanendres.com)) with AI assistance from Antigravity (**Gemini 4 Neon xHigh**). Licensed under [MIT](LICENSE). Archival DOIs: Concept [`10.5281/zenodo.25552906`](https://doi.org/10.5281/zenodo.25552906) · `v2.1.0` [`10.5281/zenodo.25827092`](https://doi.org/10.5281/zenodo.25827092) · `v2.0.0` [`10.5281/zenodo.25824993`](https://doi.org/10.5281/zenodo.25824993) · `v1.0.0` [`10.5281/zenodo.25552907`](https://doi.org/10.5281/zenodo.25552907).
 
 > **Affiliation Disclaimer:** This work is independent research by Jordan D. Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., Springer Nature / Nature Portfolio, NVIDIA Corporation, AMD, Meta Platforms, or the Rust Foundation. Preprints and software releases are self-published independent technical artifacts; any references to Gemini, PyTorch, CUDA, or Rust tools denote third-party software used or evaluated, and all trademarks belong to their respective owners.

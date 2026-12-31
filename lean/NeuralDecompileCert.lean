@@ -3,5 +3,8 @@ import NeuralDecompileCert.PreorderSoundness
 import NeuralDecompileCert.WitnessSOS
 import NeuralDecompileCert.TropicalMicroscope
 import NeuralDecompileCert.TropicalMicroscopeV21
+import NeuralDecompileCert.TropicalMicroscopeV22F
+import NeuralDecompileCert.TropicalMicroscopeV22G
+import NeuralDecompileCert.TropicalMicroscopeV22H
 import NeuralDecompileCert.PepScheduleCore
 import NeuralDecompileCert.PepSchedules

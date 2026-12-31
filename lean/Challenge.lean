@@ -3,7 +3,7 @@ import NeuralDecompileCert
 /-!
 # Palomar Challenge Surface — `NeuralDecompileCert` (Pure-`Init` Lean `4.37.0`)
 
-Restates the 58 headline theorems spanning `SignLattice`, `PreorderSoundness`,
+Restates the 80 headline theorems spanning `SignLattice`, `PreorderSoundness`,
 `WitnessSOS`, `TropicalMicroscope`, `TropicalMicroscopeV21`, `PepCore`, and `Pep`
 (Nonconvex T=2..5 GD/Momentum, Convex Optimal, and Convex Anytime T=3..5 schedules)
 as anonymous `example`s and pins `#print axioms` strictly `⊆ {propext}` (zero
@@ -475,6 +475,165 @@ example : ∀ (z : List Int),
 example : 32 * 259491 < 10000000 * 1 :=
   NeuralDecompileCert.Pep.ConvexAnytimeT5K5.beats_constant_h15
 
+-- 8. v2.2.0 Split-SOS, Nonconvex T=6, Convex Anytime T=3/5/7/10, SC kappa=10/100 & Tropical 4.4f/4.4g/4.4h (22)
+example (d : Nat) (M : List (List Int)) (termsA termsB : List (Int × List Int))
+    (h_eq : M = NeuralDecompileCert.PepCore.matAdd
+      (NeuralDecompileCert.PepCore.buildSosMat d termsA)
+      (NeuralDecompileCert.PepCore.buildSosMat d termsB))
+    (h_lenA : NeuralDecompileCert.PepCore.allTermsLen d termsA = true)
+    (h_posA : NeuralDecompileCert.PepCore.allTermsNonneg termsA = true)
+    (h_lenB : NeuralDecompileCert.PepCore.allTermsLen d termsB = true)
+    (h_posB : NeuralDecompileCert.PepCore.allTermsNonneg termsB = true) :
+    ∀ (z : List Int), 0 ≤ NeuralDecompileCert.PepCore.quadForm M z :=
+  NeuralDecompileCert.PepCore.quadForm_nonneg_of_split_sos_cert
+    d M termsA termsB h_eq h_lenA h_posA h_lenB h_posB
+
+example : (16 * 1000000) * (16 * 1000000) < 3 * (9237605 * 9237605) :=
+  NeuralDecompileCert.Pep.opt_gd_t6_ub_sound
+
+example : ∀ (z : List Int),
+    0 ≤ NeuralDecompileCert.PepCore.quadForm
+      NeuralDecompileCert.Pep.NonconvexT6Mom.dualMat z :=
+  NeuralDecompileCert.Pep.NonconvexT6Mom.dual_quadForm_nonneg
+
+example : 10237605 * 976557 < 10000000 * 1000000 :=
+  NeuralDecompileCert.Pep.NonconvexT6Mom.beats_optimal_gd
+
+example : 2231371 * 406101 < 10000000 * 100000 :=
+  NeuralDecompileCert.Pep.ConvexMomAnytimeT3K3.beats_silver_t3
+
+example : 3853699 * 13207 < 625000 * 100000 :=
+  NeuralDecompileCert.Pep.ConvexMomAnytimeT5K5.beats_v21_gd_anytime
+
+example : ∀ (z : List Int),
+    0 ≤ NeuralDecompileCert.PepCore.quadForm
+      NeuralDecompileCert.Pep.ConvexMomAnytimeT7K7.dualMat z :=
+  NeuralDecompileCert.Pep.ConvexMomAnytimeT7K7.dual_quadForm_nonneg
+
+example : 5867900 * 68017 < 5000000 * 100000 :=
+  NeuralDecompileCert.Pep.ConvexMomAnytimeT7K7.beats_silver_t7
+
+example : ∀ (z : List Int),
+    0 ≤ NeuralDecompileCert.PepCore.quadForm
+      NeuralDecompileCert.Pep.StrongConvexK10MomT5K5.dualMat z :=
+  NeuralDecompileCert.Pep.StrongConvexK10MomT5K5.dual_quadForm_nonneg
+
+example : 778008 * 55719 < 10000000 * 10000 :=
+  NeuralDecompileCert.Pep.StrongConvexK10MomT5K5.beats_const_gd145_sc
+
+example : ∀ (z : List Int),
+    0 ≤ NeuralDecompileCert.PepCore.quadForm
+      NeuralDecompileCert.Pep.ConvexMomAnytimeT10K10.dualMat z :=
+  NeuralDecompileCert.Pep.ConvexMomAnytimeT10K10.dual_quadForm_nonneg
+
+example : 6795 * 41843 < 5000000 * 100 :=
+  NeuralDecompileCert.Pep.ConvexMomAnytimeT10K10.beats_silver_t15
+
+example : ∀ (z : List Int),
+    0 ≤ NeuralDecompileCert.PepCore.quadForm
+      NeuralDecompileCert.Pep.StrongConvexK100MomT5K5.dualMat z :=
+  NeuralDecompileCert.Pep.StrongConvexK100MomT5K5.dual_quadForm_nonneg
+
+example : 346311 * 23999 < 1250000 * 10000 :=
+  NeuralDecompileCert.Pep.StrongConvexK100MomT5K5.beats_const_gd15_sc100
+
+example (n : Nat) (M : Nat → Nat → Nat) (v : Nat → Nat) (p q : Nat)
+    (hsym : ∀ i j, i < n → j < n → M i j = M j i)
+    (hv : ∀ i, i < n → 0 < v i)
+    (hub : ∀ i, i < n → q * NeuralDecompileCert.TropicalMicroscopeV22F.matVecNat n M v i ≤ p * v i)
+    (x : Nat → Int) :
+    Int.ofNat q * NeuralDecompileCert.TropicalMicroscopeV22F.quadFormInt n M x ≤
+      Int.ofNat p * NeuralDecompileCert.TropicalMicroscopeV22F.normSqInt n x :=
+  NeuralDecompileCert.TropicalMicroscopeV22F.cw_quad_upper_sound n M v p q hsym hv hub x
+
+example (n : Nat) (A : Nat → Nat → Nat) (v : Nat → Nat) (p q : Nat)
+    (hub : ∀ j, j < n →
+      q * NeuralDecompileCert.TropicalMicroscopeV22F.matVecNat n
+        (NeuralDecompileCert.TropicalMicroscopeV22F.matMulNat n A A) v j ≤ p * v j) :
+    ∀ i, i < n →
+      q * NeuralDecompileCert.TropicalMicroscopeV22F.matVecNat n
+        (NeuralDecompileCert.TropicalMicroscopeV22F.matMulNat n A A)
+        (NeuralDecompileCert.TropicalMicroscopeV22F.matVecNat n A v) i ≤
+      p * NeuralDecompileCert.TropicalMicroscopeV22F.matVecNat n A v i :=
+  NeuralDecompileCert.TropicalMicroscopeV22F.cw_a2_step1_upper_monotone n A v p q hub
+
+example : 53 * 3 < 23 * 7 ∧ 23 * 1 < 8 * 3 ∧ 8 * 9 < 73 * 1 ∧ 73 < 9 * 9 :=
+  NeuralDecompileCert.TropicalMicroscopeV22F.witnessA2_strict_sandwich_beats_v21_rmax
+
+example (n : Nat) (c : Nat → Nat) (x : Nat → Int) :
+    (NeuralDecompileCert.TropicalMicroscopeV22G.sumInt n fun i =>
+      NeuralDecompileCert.TropicalMicroscopeV22G.sumInt n fun j =>
+        Int.ofNat (c i * c j) * ((x i - x j) * (x i - x j))) +
+    2 * ((NeuralDecompileCert.TropicalMicroscopeV22G.sumInt n fun i => Int.ofNat (c i) * x i) *
+         (NeuralDecompileCert.TropicalMicroscopeV22G.sumInt n fun j => Int.ofNat (c j) * x j)) =
+    2 * Int.ofNat (NeuralDecompileCert.TropicalMicroscopeV22G.sumNat n c) *
+      (NeuralDecompileCert.TropicalMicroscopeV22G.sumInt n fun i => Int.ofNat (c i) * (x i * x i)) :=
+  NeuralDecompileCert.TropicalMicroscopeV22G.clique_edgeSum_eq_lagrange n c x
+
+example (n : Nat) (A : Nat → Nat → Nat) (dScale : Nat)
+    (cliques : List (Nat × (Nat → Nat))) (rem : Nat → Nat → Nat)
+    (hrem_sym : ∀ i j, i < n → j < n → rem i j = rem j i)
+    (hrem_diag : ∀ i, i < n → rem i i = 0)
+    (hsplit : ∀ i j, i < n → j < n → i ≠ j →
+      dScale * A i j = NeuralDecompileCert.TropicalMicroscopeV22G.cliqueCov cliques i j + rem i j)
+    (v : Nat → Nat) (p q : Nat)
+    (hv : ∀ i, i < n → 0 < v i)
+    (hub : ∀ i, i < n →
+      q * NeuralDecompileCert.TropicalMicroscopeV22G.matVecNat n
+        (NeuralDecompileCert.TropicalMicroscopeV22G.deflatedMat n cliques rem) v i ≤ p * v i)
+    (x : Nat → Int) :
+    Int.ofNat q * (Int.ofNat dScale *
+      NeuralDecompileCert.TropicalMicroscopeV22G.laplacianEdgeSum n A x) ≤
+    2 * (Int.ofNat p * NeuralDecompileCert.TropicalMicroscopeV22G.normSqInt n x) :=
+  NeuralDecompileCert.TropicalMicroscopeV22G.laplacian_cw_cliqueDeflated_upper
+    n A dScale cliques rem hrem_sym hrem_diag hsplit v p q hv hub x
+
+example (n : Nat) (A : Nat → Nat → Nat) (d : Nat → Nat) (dScale : Nat)
+    (cliques : List (Nat × (Nat → Nat))) (rem : Nat → Nat → Nat)
+    (hrem_sym : ∀ i j, i < n → j < n → rem i j = rem j i)
+    (hrem_diag : ∀ i, i < n → rem i i = 0)
+    (hsplit : ∀ i j, i < n → j < n → i ≠ j →
+      dScale * A i j = NeuralDecompileCert.TropicalMicroscopeV22H.cliqueCov cliques i j + rem i j)
+    (v : Nat → Nat) (p q : Nat)
+    (hv : ∀ i, i < n → 0 < v i)
+    (hub : ∀ i, i < n →
+      q * NeuralDecompileCert.TropicalMicroscopeV22H.matVecNat n
+        (NeuralDecompileCert.TropicalMicroscopeV22H.deflatedMat n cliques rem) v i ≤
+      p * (d i * v i))
+    (x : Nat → Int) :
+    Int.ofNat (q * dScale) * NeuralDecompileCert.TropicalMicroscopeV22H.laplacianEdgeSum n A x ≤
+    2 * (Int.ofNat p * NeuralDecompileCert.TropicalMicroscopeV22H.degNormSqInt n d x) :=
+  NeuralDecompileCert.TropicalMicroscopeV22H.norm_laplacian_cw_cliqueDeflated_upper
+    n A d dScale cliques rem hrem_sym hrem_diag hsplit v p q hv hub x
+
+example (n : Nat) (A : Nat → Nat → Nat) (p q : Nat)
+    (hA_sym : ∀ i j, i < n → j < n → A i j = A j i)
+    (hA_diag : ∀ i, i < n → A i i = 0)
+    (hvol : 0 < NeuralDecompileCert.TropicalMicroscopeV22H.volNat n A)
+    (hub : ∀ x : Nat → Int,
+      Int.ofNat q * NeuralDecompileCert.TropicalMicroscopeV22H.laplacianEdgeSum n A x ≤
+      2 * (Int.ofNat p * NeuralDecompileCert.TropicalMicroscopeV22H.degNormSqInt n
+        (NeuralDecompileCert.TropicalMicroscopeV22H.degNat n A) x))
+    (ind : Nat → Bool)
+    (hind : NeuralDecompileCert.TropicalMicroscopeV22H.IsIndepSet n A ind) :
+    p * NeuralDecompileCert.TropicalMicroscopeV22H.indVolNat n A ind ≤
+      (p - q) * NeuralDecompileCert.TropicalMicroscopeV22H.volNat n A :=
+  NeuralDecompileCert.TropicalMicroscopeV22H.hoffman_indep_vol_bound
+    n A p q hA_sym hA_diag hvol hub ind hind
+
+example (n : Nat) (A : Nat → Nat → Nat) (p q c : Nat) (col : Nat → Nat)
+    (hA_sym : ∀ i j, i < n → j < n → A i j = A j i)
+    (hA_diag : ∀ i, i < n → A i i = 0)
+    (hvol : 0 < NeuralDecompileCert.TropicalMicroscopeV22H.volNat n A)
+    (hub : ∀ x : Nat → Int,
+      Int.ofNat q * NeuralDecompileCert.TropicalMicroscopeV22H.laplacianEdgeSum n A x ≤
+      2 * (Int.ofNat p * NeuralDecompileCert.TropicalMicroscopeV22H.degNormSqInt n
+        (NeuralDecompileCert.TropicalMicroscopeV22H.degNat n A) x))
+    (hcol : NeuralDecompileCert.TropicalMicroscopeV22H.ProperColoring n A c col) :
+    p ≤ c * (p - q) :=
+  NeuralDecompileCert.TropicalMicroscopeV22H.hoffman_chromatic_lower_bound
+    n A p q c col hA_sym hA_diag hvol hub hcol
+
 /-! ### Axiom Pins (`1:1` with `comparator.json`, strictly `⊆ {propext}`) -/
 
 /-- info: 'NeuralDecompileCert.sign_le_sound' depends on axioms: [propext] -/
@@ -708,3 +867,90 @@ example : 32 * 259491 < 10000000 * 1 :=
 /-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT5K5.beats_constant_h15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms NeuralDecompileCert.Pep.ConvexAnytimeT5K5.beats_constant_h15
+/-- info: 'NeuralDecompileCert.PepCore.quadForm_nonneg_of_split_sos_cert' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.PepCore.quadForm_nonneg_of_split_sos_cert
+
+/-- info: 'NeuralDecompileCert.Pep.opt_gd_t6_ub_sound' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.opt_gd_t6_ub_sound
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT6Mom.dual_quadForm_nonneg' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT6Mom.dual_quadForm_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT6Mom.beats_optimal_gd' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT6Mom.beats_optimal_gd
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexMomAnytimeT3K3.beats_silver_t3' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexMomAnytimeT3K3.beats_silver_t3
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexMomAnytimeT5K5.beats_v21_gd_anytime' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexMomAnytimeT5K5.beats_v21_gd_anytime
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexMomAnytimeT7K7.dual_quadForm_nonneg' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexMomAnytimeT7K7.dual_quadForm_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexMomAnytimeT7K7.beats_silver_t7' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexMomAnytimeT7K7.beats_silver_t7
+
+/-- info: 'NeuralDecompileCert.Pep.StrongConvexK10MomT5K5.dual_quadForm_nonneg' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.StrongConvexK10MomT5K5.dual_quadForm_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.StrongConvexK10MomT5K5.beats_const_gd145_sc' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.StrongConvexK10MomT5K5.beats_const_gd145_sc
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexMomAnytimeT10K10.dual_quadForm_nonneg' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexMomAnytimeT10K10.dual_quadForm_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexMomAnytimeT10K10.beats_silver_t15' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexMomAnytimeT10K10.beats_silver_t15
+
+/-- info: 'NeuralDecompileCert.Pep.StrongConvexK100MomT5K5.dual_quadForm_nonneg' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.StrongConvexK100MomT5K5.dual_quadForm_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.StrongConvexK100MomT5K5.beats_const_gd15_sc100' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.StrongConvexK100MomT5K5.beats_const_gd15_sc100
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscopeV22F.cw_quad_upper_sound' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscopeV22F.cw_quad_upper_sound
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscopeV22F.cw_a2_step1_upper_monotone' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscopeV22F.cw_a2_step1_upper_monotone
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscopeV22F.witnessA2_strict_sandwich_beats_v21_rmax' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscopeV22F.witnessA2_strict_sandwich_beats_v21_rmax
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscopeV22G.clique_edgeSum_eq_lagrange' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscopeV22G.clique_edgeSum_eq_lagrange
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscopeV22G.laplacian_cw_cliqueDeflated_upper' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscopeV22G.laplacian_cw_cliqueDeflated_upper
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscopeV22H.norm_laplacian_cw_cliqueDeflated_upper' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscopeV22H.norm_laplacian_cw_cliqueDeflated_upper
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscopeV22H.hoffman_indep_vol_bound' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscopeV22H.hoffman_indep_vol_bound
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscopeV22H.hoffman_chromatic_lower_bound' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscopeV22H.hoffman_chromatic_lower_bound

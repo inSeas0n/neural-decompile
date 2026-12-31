@@ -20,7 +20,7 @@
   "site_root": "",
   "include_staging": false,
   "online": false,
-  "duration_ms": 5995,
+  "duration_ms": 8190,
   "total_repos": 1,
   "failed_repos": 0,
   "repos": [
@@ -31,13 +31,13 @@
       "doi_synced": true,
       "sha256_policy": "full",
       "sha256_verified": true,
-      "sha256_count": 112,
+      "sha256_count": 143,
       "lean_lexical_clean": true,
-      "lean_total_files": 36,
-      "lean_pos_files": 18,
-      "lean_neg_files": 18,
-      "lean_pos_theorems": 583,
-      "comparator_hash": "1991d26d31c40a963659c6e09ca0624b9fbbb1bc4511ec266599578d1f8ce225",
+      "lean_total_files": 60,
+      "lean_pos_files": 24,
+      "lean_neg_files": 36,
+      "lean_pos_theorems": 1172,
+      "comparator_hash": "33453fbbdd122fb3e54bc683c86191e8bb368852506312970fde0f13bbd519bd",
       "kernels_passed": [
         "con-leche",
         "con-ron",
@@ -51,11 +51,11 @@
         "lean4lean:incompatible_olean_header_v4.37.0"
       ],
       "paranoid_checked_files": 1,
-      "paranoid_theorems_checked": 58,
+      "paranoid_theorems_checked": 80,
       "palomar_ready": true,
       "kernel6_trusted_closure": {
         "status": "PASS_TRUSTED_CLOSURE",
-        "checked_targets": 58,
+        "checked_targets": 80,
         "smuggled_count": 0,
         "zero_writes": true
       },
@@ -65,9 +65,9 @@
         "advisor_non_interference": true,
         "phase1_pre_import_passed": true,
         "phase2_compiled_scanned": true,
-        "modules_scanned": 18,
-        "decls_scanned": 1196,
-        "theorems_scanned": 610
+        "modules_scanned": 24,
+        "decls_scanned": 2041,
+        "theorems_scanned": 1112
       },
       "palomar_7kernel_passed": true,
       "trust_profile": {
@@ -77,13 +77,10 @@
       },
       "tex_files": 0,
       "tex_thm_envs": 0,
-      "version": "2.1.0",
+      "version": "2.2.0",
       "version_doi": "10.5281/zenodo.25552906",
-      "violations": [],
-      "dual_lane_comparator_hash": "585e739ee22eb4278620fe1fe477d2f3880d1dfee54580d3eaf93dc638cb96c7",
-      "lane2_comparator_hash": "1991d26d31c40a963659c6e09ca0624b9fbbb1bc4511ec266599578d1f8ce225"
+      "violations": []
     }
   ],
-  "site_violations": [],
-  "audit_scope": "clean_tempdir_5kernel_paranoid_lane2_omitting_formal_v2_1_0"
+  "site_violations": []
 }

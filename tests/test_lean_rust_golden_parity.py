@@ -209,23 +209,23 @@ def test_palomar_metadata_and_zero_classical_choice_lock() -> None:
     assert comp["lake_dir"] == "lean"
     assert comp["lean_version"] == "v4.37.0"
     assert comp["classical_choice_count"] == 0
-    assert comp["public_theorems_total"] == 522
-    assert comp["public_theorems_zero_axiom"] == 254
-    assert comp["public_theorems_propext_only"] == 268
-    assert comp["public_theorems_zero_axiom"] + comp["public_theorems_propext_only"] == 522
+    assert comp["public_theorems_total"] == 1024
+    assert comp["public_theorems_zero_axiom"] == 615
+    assert comp["public_theorems_propext_only"] == 409
+    assert comp["public_theorems_zero_axiom"] + comp["public_theorems_propext_only"] == 1024
     assert comp["golden_vectors_total"] == gv["total_vectors"] == 20
     assert comp["golden_vectors_sha256"] == gv_sha
-    assert len(comp["theorems"]) == 58
-    assert len(comp["negative_controls"]) == 18
+    assert len(comp["theorems"]) == 80
+    assert len(comp["negative_controls"]) == 36
 
     receipt = comp["paranoid_kernel_receipt"]
-    assert len(receipt["kernels_passed"]) == 5
-    assert receipt["paranoid_theorems_checked"] == len(comp["theorems"]) == 58
+    assert len(receipt["kernels_passed"]) == 7
+    assert receipt["paranoid_theorems_checked"] == len(comp["theorems"]) == 80
 
     # Verify lowercase neg_*.lean naming (NTFS case-safe)
     neg_dir = LEAN_DIR / "neg"
     neg_names = sorted(p.name for p in neg_dir.glob("*.lean"))
-    assert len(neg_names) == 18
+    assert len(neg_names) == 36
     assert [n for n in neg_names if n.startswith("Neg")] == []
     assert all(n.startswith("neg_") for n in neg_names)
 
@@ -234,8 +234,8 @@ def test_palomar_metadata_and_zero_classical_choice_lock() -> None:
     ch_text = (LEAN_DIR / "Challenge.lean").read_text(encoding="utf-8")
     va_infos = re.findall(r"(?m)^/-- info: (.*) -/$", va_text)
     ch_infos = re.findall(r"(?m)^/-- info: (.*) -/$", ch_text)
-    assert len(va_infos) == 531  # 522 public theorems + 9 executable/emitter defs
-    assert len(ch_infos) == 58
+    assert len(va_infos) == 1033  # 1024 public theorems + 9 executable/emitter defs
+    assert len(ch_infos) == 80
     for info in (*va_infos, *ch_infos):
         assert "Classical.choice" not in info, f"Classical.choice leaked in {info}"
         assert "sorryAx" not in info, f"sorryAx leaked in {info}"
@@ -244,7 +244,7 @@ def test_palomar_metadata_and_zero_classical_choice_lock() -> None:
 
     va_zero = sum("does not depend on any axioms" in ln for ln in va_infos)
     va_propext = sum("depends on axioms: [propext]" in ln for ln in va_infos)
-    assert va_zero == 261 and va_propext == 270
+    assert va_zero == 622 and va_propext == 411
 
     # Verify Challenge.lean pins match comparator.json theorems 1:1
     ch_printed = re.findall(r"(?m)^#print axioms (\S+)$", ch_text)
@@ -254,7 +254,7 @@ def test_palomar_metadata_and_zero_classical_choice_lock() -> None:
     fy_text = (REPO_ROOT / "formalization.yaml").read_text(encoding="utf-8")
     assert 'lake_dir: "lean"' in fy_text
     assert 'lean_version: "v4.37.0"' in fy_text
-    assert "public_theorems_pure_init: 522" in fy_text
+    assert "public_theorems_pure_init: 1024" in fy_text
     assert "public_theorems_mathlib4_lane1: 36" in fy_text
     assert "golden_vectors_total: 20" in fy_text
 

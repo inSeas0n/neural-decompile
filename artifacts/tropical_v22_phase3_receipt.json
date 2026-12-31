@@ -1,0 +1,123 @@
+{
+  "clustered_400": {
+    "count": 400,
+    "gap_reduction_pct": 72.84,
+    "hoffman_indep_violations": 0,
+    "mean_gap_44h": 0.08264,
+    "mean_gap_trivial_2": 0.30421,
+    "mu_violations": 0,
+    "spectral_chi_ge_3_count": 399,
+    "spectral_chi_ge_4_count": 7,
+    "strictly_beats_trivial_2_count": 399,
+    "strictly_beats_trivial_2_pct": 99.75
+  },
+  "execution_rail": "100% CPU-Only (CUDA_VISIBLE_DEVICES=-1, 0 GPU)",
+  "holdout_1200": {
+    "count": 1200,
+    "gap_reduction_pct": 68.36,
+    "hoffman_indep_violations": 0,
+    "mean_gap_44h": 0.10334,
+    "mean_gap_trivial_2": 0.32659,
+    "mu_violations": 0,
+    "spectral_chi_ge_3_count": 1111,
+    "spectral_chi_ge_4_count": 3,
+    "strictly_beats_trivial_2_count": 1111,
+    "strictly_beats_trivial_2_pct": 92.58
+  },
+  "kn_details": [
+    {
+      "chi_exact_match": true,
+      "hoffman_chi_lb": 3,
+      "mu_exact": 1.5,
+      "n": 3,
+      "ub_exact_match": true,
+      "ub_frac": "3/2"
+    },
+    {
+      "chi_exact_match": true,
+      "hoffman_chi_lb": 4,
+      "mu_exact": 1.333333,
+      "n": 4,
+      "ub_exact_match": true,
+      "ub_frac": "4/3"
+    },
+    {
+      "chi_exact_match": true,
+      "hoffman_chi_lb": 5,
+      "mu_exact": 1.25,
+      "n": 5,
+      "ub_exact_match": true,
+      "ub_frac": "5/4"
+    },
+    {
+      "chi_exact_match": true,
+      "hoffman_chi_lb": 6,
+      "mu_exact": 1.2,
+      "n": 6,
+      "ub_exact_match": true,
+      "ub_frac": "6/5"
+    },
+    {
+      "chi_exact_match": true,
+      "hoffman_chi_lb": 7,
+      "mu_exact": 1.166667,
+      "n": 7,
+      "ub_exact_match": true,
+      "ub_frac": "7/6"
+    },
+    {
+      "chi_exact_match": true,
+      "hoffman_chi_lb": 8,
+      "mu_exact": 1.142857,
+      "n": 8,
+      "ub_exact_match": true,
+      "ub_frac": "8/7"
+    },
+    {
+      "chi_exact_match": true,
+      "hoffman_chi_lb": 9,
+      "mu_exact": 1.125,
+      "n": 9,
+      "ub_exact_match": true,
+      "ub_frac": "9/8"
+    },
+    {
+      "chi_exact_match": true,
+      "hoffman_chi_lb": 10,
+      "mu_exact": 1.111111,
+      "n": 10,
+      "ub_exact_match": true,
+      "ub_frac": "10/9"
+    },
+    {
+      "chi_exact_match": true,
+      "hoffman_chi_lb": 11,
+      "mu_exact": 1.1,
+      "n": 11,
+      "ub_exact_match": true,
+      "ub_frac": "11/10"
+    },
+    {
+      "chi_exact_match": true,
+      "hoffman_chi_lb": 12,
+      "mu_exact": 1.090909,
+      "n": 12,
+      "ub_exact_match": true,
+      "ub_frac": "12/11"
+    }
+  ],
+  "kn_exactness_K3_to_K12": true,
+  "release": "v2.2.0",
+  "schema": "neural_decompile.v22.tropical_44h.receipt.v1",
+  "verdict": "CERTIFIED_TARGET_44H_BREAKTHROUGH",
+  "z3_audit": {
+    "all_no_isolated_n4_norm_lap_unsat": true,
+    "all_passed": true,
+    "checked_no_isolated_n4_count": 41,
+    "hoffman_chromatic_3_unsat": "unsat",
+    "hoffman_indep_ratio_unsat": "unsat",
+    "hoffman_sharp_k3_sat": "sat",
+    "spectral_non_bipartite_unsat": "unsat",
+    "z3_version": "5.5.0"
+  }
+}

@@ -350,6 +350,25 @@ theorem quadForm_nonneg_of_sos_cert (d : Nat) (M : List (List Int)) (terms : Lis
   rw [h_eq]
   exact quadForm_buildSosMat_nonneg d terms z h_len h_pos
 
+/-- Split-SOS matrix equality bridge: splits large SOS decompositions (`> 70` terms, e.g. `T = 10`)
+    into two bounded halves joined by `matAdd` so `decide` stays well within default `maxRecDepth`. -/
+theorem quadForm_nonneg_of_split_sos_cert (d : Nat) (M : List (List Int))
+    (termsA termsB : List (Int × List Int))
+    (h_eq : M = matAdd (buildSosMat d termsA) (buildSosMat d termsB))
+    (h_lenA : allTermsLen d termsA = true)
+    (h_posA : allTermsNonneg termsA = true)
+    (h_lenB : allTermsLen d termsB = true)
+    (h_posB : allTermsNonneg termsB = true) :
+    ∀ (z : List Int), 0 ≤ quadForm M z := by
+  intro z
+  have hA := buildSosMat_shape d termsA h_lenA
+  have hB := buildSosMat_shape d termsB h_lenB
+  rw [h_eq, quadForm_add (buildSosMat d termsA) (buildSosMat d termsB) z
+        (hA.1.trans hB.1.symm)
+        (fun r1 hr1 r2 hr2 => (hA.2 r1 hr1).trans (hB.2 r2 hr2).symm)]
+  exact Int.add_nonneg (quadForm_buildSosMat_nonneg d termsA z h_lenA h_posA)
+                       (quadForm_buildSosMat_nonneg d termsB z h_lenB h_posB)
+
 /-! ### Universal PEP Function-Elimination & Conic Combination Soundness -/
 
 def weightedSumPairs (pairs : List (Nat × Nat × Int × List (List Int)))

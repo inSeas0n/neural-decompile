@@ -141,4 +141,26 @@ theorem nonvac_pep_t5_witness :
     Int.NonNeg.mk 27780871357598383025713288693197709056,
     Int.NonNeg.mk 3957797638472629200000⟩
 
+/-- Concrete zero-axiom witness inhabiting `TropicalMicroscopeV22F/G/H` (`4.4f`, `4.4g`, `4.4h`). -/
+theorem nonvac_tropical_v22_witness :
+    TropicalMicroscopeV22F.adjWitnessA2 0 1 = 1 ∧
+    TropicalMicroscopeV22G.d5Adj 0 1 = 1 ∧
+    TropicalMicroscopeV22H.completeAdj 0 1 = 1 ∧
+    TropicalMicroscopeV22H.twoK5BridgeAdj 0 1 = 1 ∧
+    TropicalMicroscopeV22H.k4LeafAdj 0 1 = 1 :=
+  ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+/-- Concrete zero-axiom witness inhabiting `Pep` v2.2 (`NonconvexT6Mom`, `ConvexMomAnytimeT10K10`, `StrongConvexK100MomT5K5`). -/
+theorem nonvac_pep_v22_witness :
+    PepCore.allNonneg Pep.NonconvexT6Mom.wInt = true ∧
+    PepCore.allLamNonneg Pep.NonconvexT6Mom.lamList = true ∧
+    PepCore.allZero Pep.NonconvexT6Mom.fElimInt = true ∧
+    PepCore.allLamNonneg Pep.ConvexMomAnytimeT10K10.lamList = true ∧
+    PepCore.allZero Pep.ConvexMomAnytimeT10K10.fElimInt = true ∧
+    PepCore.allTermsNonneg Pep.ConvexMomAnytimeT10K10.sosTermsA = true ∧
+    PepCore.allTermsNonneg Pep.ConvexMomAnytimeT10K10.sosTermsB = true ∧
+    PepCore.allLamNonneg Pep.StrongConvexK100MomT5K5.lamList = true ∧
+    PepCore.allZero Pep.StrongConvexK100MomT5K5.fElimInt = true :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
 end NonVacuity

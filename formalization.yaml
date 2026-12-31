@@ -63,19 +63,19 @@ related_formalizations:
 automation:
   ai_assisted: true
   primary_model: "Gemini 4 Neon xHigh"
-  notes: "Dual-lane architecture: Lane 1 preserves 36 Mathlib4 v4.36.0 Hilbert-space theorems untouched in formal/; Lane 2 is a 0-dependency Pure-Init Lean 4.37.0 Palomar 5/5 tower (522 public theorems: 254 zero-axiom incl. 7 zero-axiom NonVacuity witnesses, 268 propext-only, 0 Classical.choice, 58 Challenge pins, 18 negative controls) under lean/."
+  notes: "Dual-lane architecture: Lane 1 preserves 36 Mathlib4 v4.36.0 Hilbert-space theorems untouched in formal/; Lane 2 is a 0-dependency Pure-Init Lean 4.37.0 Palomar 7/7 tower (1,024 public theorems: 615 zero-axiom incl. 9 zero-axiom NonVacuity witnesses, 409 propext-only, 0 Classical.choice, 80 Challenge pins, 36 negative controls) under lean/."
 
 status:
   sorry_count: 0
-  lean_pos_files: 30
+  lean_pos_files: 36
   lean_pos_files_lane1_formal: 12
-  lean_pos_files_lane2_pure_init: 18
-  lean_neg_files: 18
-  public_theorems_pure_init: 522
-  public_theorems_pure_init_zero_axiom: 254
-  public_theorems_pure_init_propext_only: 268
+  lean_pos_files_lane2_pure_init: 24
+  lean_neg_files: 36
+  public_theorems_pure_init: 1024
+  public_theorems_pure_init_zero_axiom: 615
+  public_theorems_pure_init_propext_only: 409
   public_theorems_mathlib4_lane1: 36
-  lean_pos_theorems_all_decls: 588
+  lean_pos_theorems_all_decls: 1177
   golden_vectors_total: 20
   main_results:
     - declaration: "NeuralDecompileCert.evalSign_sound"
@@ -156,3 +156,27 @@ status:
     - declaration: "NeuralDecompileCert.Pep.ConvexAnytimeT5K5.beats_constant_h15"
       file: "lean/NeuralDecompileCert/Pep/ConvexAnytimeT5.lean"
       summary: "Universal exact integer SOS certificate for Convex Anytime T=5 beating constant h=3/2 at all multi-step horizons K=2..5"
+    - declaration: "NeuralDecompileCert.PepCore.quadForm_nonneg_of_split_sos_cert"
+      file: "lean/NeuralDecompileCert/PepScheduleCore.lean"
+      summary: "Universal Pure-Init split-SOS bridge certifying high-term decompositions (T=10) within default maxRecDepth"
+    - declaration: "NeuralDecompileCert.Pep.NonconvexT6Mom.beats_optimal_gd"
+      file: "lean/NeuralDecompileCert/Pep/V22Phase1.lean"
+      summary: "Strict certified rate improvement of Nonconvex T=6 Momentum over optimal variable-stepsize GD (1 + 16/sqrt(3))"
+    - declaration: "NeuralDecompileCert.Pep.ConvexMomAnytimeT7K7.beats_silver_t7"
+      file: "lean/NeuralDecompileCert/Pep/V22Phase2.lean"
+      summary: "Convex Momentum Anytime T=7 strictly dominating Altschuler-Parrilo Silver T=7 at all 7/7 horizons"
+    - declaration: "NeuralDecompileCert.Pep.ConvexMomAnytimeT10K10.beats_silver_t15"
+      file: "lean/NeuralDecompileCert/Pep/V22Phase3.lean"
+      summary: "Convex Momentum Anytime T=10 strictly dominating Altschuler-Parrilo Silver T=15 prefix at all 10/10 horizons via split-SOS"
+    - declaration: "NeuralDecompileCert.Pep.StrongConvexK100MomT5K5.beats_const_gd15_sc100"
+      file: "lean/NeuralDecompileCert/Pep/V22Phase3.lean"
+      summary: "First Pure-Init exact integer SOS certification for ill-conditioned Strongly Convex F_{1/100,1} T=5 beating optGD, Nesterov, and constGD(1.5)"
+    - declaration: "NeuralDecompileCert.TropicalMicroscopeV22F.cw_quad_upper_sound"
+      file: "lean/NeuralDecompileCert/TropicalMicroscopeV22F.lean"
+      summary: "Arbitrary-n zero-division prodExcept2 Collatz-Wielandt quadratic upper bound and exact-rational step-1 spectral sandwich (Target 4.4f)"
+    - declaration: "NeuralDecompileCert.TropicalMicroscopeV22G.laplacian_cw_cliqueDeflated_upper"
+      file: "lean/NeuralDecompileCert/TropicalMicroscopeV22G.lean"
+      summary: "Universal fractional clique-deflated Collatz-Wielandt Laplacian upper bound via exact Lagrange clique identity (Target 4.4g)"
+    - declaration: "NeuralDecompileCert.TropicalMicroscopeV22H.hoffman_chromatic_lower_bound"
+      file: "lean/NeuralDecompileCert/TropicalMicroscopeV22H.lean"
+      summary: "Universal constructive degree-weighted Hoffman independence ratio and chromatic lower bound theorem for arbitrary regular and irregular graphs (Target 4.4h)"

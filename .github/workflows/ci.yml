@@ -146,4 +146,7 @@ jobs:
             tests/test_preorder_egraph.py \
             tests/test_hpr2_resolver.py \
             tests/test_ir.py \
-            tests/test_public_hygiene_and_z3.py
+            tests/test_public_hygiene_and_z3.py \
+            tests/test_tropical_microscope_v2.py \
+            tests/test_pep_anytime_v2.py \
+            tests/test_v22_phase123_parity.py
