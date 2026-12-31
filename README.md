@@ -2,12 +2,12 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
-    <img alt="NeuralDecompile v1.0.0 — Dual-Lane Pure-Init Lean 4.37.0 Palomar 5/5, Mathlib4 v4.36.0, Rust Preorder E-Graph &amp; RTX sm_89 Discovery" src="assets/hero-light.svg" width="100%">
+    <img alt="NeuralDecompile v2.0.0 — Dual-Lane Pure-Init Lean 4.37.0 Palomar 5/5, Mathlib4 v4.36.0, Sparse Tropical Microscopes, Exact PEP SOS Schedules &amp; Rust Preorder E-Graph" src="assets/hero-light.svg" width="100%">
   </picture>
 </p>
 
 <p align="center">
-  <a href="lean/lean-toolchain"><img src="https://img.shields.io/badge/Lean_4.37.0-121_Pure--Init_%7C_0_Choice-1A73E8?style=flat-square" alt="Lean 4.37.0 Pure-Init"></a>
+  <a href="lean/lean-toolchain"><img src="https://img.shields.io/badge/Lean_4.37.0-400_Pure--Init_%7C_0_Choice-1A73E8?style=flat-square" alt="Lean 4.37.0 Pure-Init"></a>
   <a href="comparator.json"><img src="https://img.shields.io/badge/Palomar-5%2F5_KERNEL__PARANOID-00A859?style=flat-square" alt="Palomar 5/5"></a>
   <a href="formal/"><img src="https://img.shields.io/badge/Mathlib4_v4.36.0-36_theorems_%7C_0_sorry-6D28D9?style=flat-square" alt="Mathlib4 v4.36.0"></a>
   <a href="rust/egg_simplifier/"><img src="https://img.shields.io/badge/Rust_E--Graph-20%2F20_Golden_Vectors-EA580C?style=flat-square" alt="Rust Preorder E-Graph"></a>
@@ -18,18 +18,28 @@
 > **[@inSeas0n Research Constellation](https://github.com/inSeas0n)** · [Pillar II · Silicon & Neural Compilers](https://jordanendres.com) · [Agent Index](llms.txt) · [All Repos](https://github.com/inSeas0n/inSeas0n/blob/main/docs/CATALOG.md)
 <!-- fleet:constellation:end -->
 
-# NeuralDecompile (`v1.0.0`)
+# NeuralDecompile (`v2.0.0`)
 
-Witness-first neural-to-Lean-4 decompilation system. NeuralDecompile trains FP64 differentiable PEP BMI and rational Lyapunov certificates, polishes them via SciPy L-BFGS-B, snaps constants over $`\mathbb{Q} \to \mathbb{Q}(\sqrt{d}) \to \mathbb{Q}(\zeta_n)`$, checks every bound against CVXPY/CLARABEL SDPs, and emits proof-carrying Lean 4 certificates backed by an offline Rust preorder e-graph.
+Witness-first neural-to-Lean-4 decompilation system. NeuralDecompile trains FP64 differentiable PEP BMI and sparse input-concave tropical circuits, polishes them via SciPy L-BFGS-B / LOO pruning, snaps constants over $`\mathbb{Q} \to \mathbb{Q}(\sqrt{d}) \to \mathbb{Q}(\zeta_n)`$, checks every bound against CVXPY/CLARABEL SDPs and Z3-CEGIS, and emits proof-carrying Lean 4 certificates backed by an offline Rust preorder e-graph.
 
 ## Dual-Lane Formal Verification
 
 | Lane | Toolchain | Theorems (`0` `sorry`) | Axioms | Verified Scope |
 | :--- | :--- | :---: | :--- | :--- |
-| **Lane 2 (`lean/`)** | Pure-`Init` `v4.37.0` (`0` deps) | **121** (`+24` Challenge pins) | `33` `[]`, `88` `[propext]`, **`0` Choice** | `SignLattice` (`57`), `PreorderSoundness` (`31`), `WitnessSOS` (`33`), `20` golden vectors, `8` negs |
+| **Lane 2 (`lean/`)** | Pure-`Init` `v4.37.0` (`0` deps) | **400** (`+42` Challenge pins) | `190` `[]`, `210` `[propext]`, **`0` Choice** | `SignLattice` (`57`), `PreorderSoundness` (`31`), `WitnessSOS` (`33`), `TropicalMicroscope` (`73`), `PepScheduleCore` (`37`), `PepSchedules` (`162` across `15` certs), `NonVacuity` (`7`), `20` golden vectors, `15` negs |
 | **Lane 1 (`formal/`)** | Mathlib4 `v4.36.0` (untouched) | **36** (`11` files) | Standard Mathlib4 | Silver $`T=3`$ ($`\mathbb{Q}(\sqrt{2})`$), Nesterov NAG, Heavy-Ball, Polyak–PL, $`2\times 2`$ Böttcher–Wenzel, Motzkin/Nesbitt, Schur/Sylvester, $`C_4`$ |
 
-Lane 2 passes **Palomar 5/5 `KERNEL_PARANOID`** (`con-leche`, `con-ron`, `lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`) in `2.71 s` ([formalization.yaml](formalization.yaml), [comparator.json](comparator.json)).
+Lane 2 passes **Palomar 5/5 `KERNEL_PARANOID`** (`con-leche`, `con-ron`, `lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`) across all `42` Challenge headline theorems ([formalization.yaml](formalization.yaml), [comparator.json](comparator.json)).
+
+## v2.0.0 Breakthrough Promotions
+
+1. **Sparse Tropical Microscopes ([TropicalMicroscope.lean](lean/NeuralDecompileCert/TropicalMicroscope.lean), [tropical_microscope.py](src/neural_decompile/tropical_microscope.py), [tropical_microscope_v2_receipt.json](artifacts/tropical_microscope_v2_receipt.json)):**
+   - **Target 4.4a (General Connected $`\lambda_1(G)^2`$):** Universal Collatz–Wielandt $`A^2`$ Rayleigh bound $`Q_{\max} \le S_{\max} \le \min(2m-(n-1), P_{\max}, \Delta^2)`$, beating Hong–Perron on `81.98%` of non-trivial holdout graphs (`85.37%` mean gap reduction, `0` violations).
+   - **Target 4.4b (Triangle-Free $`\lambda_1(G)^2`$):** Universal weighted Mantel–Nosal + $`P_{\max}`$ bound $`\min(m, P_{\max}) \le \min(2m-(n-1), \Delta^2)`$ (`69.72%` strict beat, `67.97%` gap reduction) plus $`K_3`$ kernel counterexample proving `TriangleFree` guard necessity (`neg_10`).
+   - **Target 4.4c (Laplacian $`\mu_1(G)`$):** Universal Merris + Das/Li–Zhang bound $`\min(\text{merris\_ceil}, \text{tri\_lap}) \le \min(n, 2\Delta)`$ (`95.22%` beat vs $`2\Delta`$, `62.86%` beat vs $`\min(n, 2\Delta)`$).
+2. **Exact Integer Nonconvex Momentum & Convex Anytime PEP SOS Schedules ([PepScheduleCore.lean](lean/NeuralDecompileCert/PepScheduleCore.lean), [PepSchedules.lean](lean/NeuralDecompileCert/PepSchedules.lean), [pep_anytime.py](src/neural_decompile/pep_anytime.py), [pep_anytime_v2_receipt.json](artifacts/pep_anytime_v2_receipt.json)):**
+   - **Nonconvex $`F_{-1,1}`$ (`6` certs, $`T = 2, 3, 4`$ GD & Momentum):** Exact integer `buildSosMat == dualMat`, `f_elim == 0`, and kernel-checked strict wins of Nonconvex Momentum over BOTH constant $`h=1`$ GD and optimal variable-stepsize GD ($`h = 2/\sqrt{3}`$) at every $`T \in \{2, 3, 4\}`$.
+   - **Convex $`F_{0,1}`$ Optimal (`2` certs, $`T = 4, 5`$) & Anytime (`7` certs, $`T = 3, K = 1..3`$ & $`T = 4, K = 1..4`$):** Exact integer SOS dual certificates including Convex Anytime $`T = 3`$ strictly beating Altschuler–Parrilo Silver $`T = 3`$ at every horizon $`K \in \{1, 2, 3\}`$, plus `4` planted hard-negative controls (`neg_12..neg_15`).
 
 ## Rust Preorder E-Graph & Differential Parity
 
@@ -69,10 +79,12 @@ cd .. && (cd artifacts && sha256sum -c golden_vectors.json.sha256)
 cargo test --manifest-path rust/egg_simplifier/Cargo.toml --locked
 cargo build --release --manifest-path rust/egg_simplifier/Cargo.toml --locked
 
-# 3. Fast CPU Python differential parity, Z3 & hygiene (no PyTorch required)
+# 3. Fast CPU Python differential parity, Z3, Tropical Microscopes, PEP SOS & hygiene (no GPU)
 ruff check src/ tests/ scripts/
-pytest -q tests/test_lean_rust_golden_parity.py tests/test_preorder_egraph.py \
-  tests/test_hpr2_resolver.py tests/test_ir.py tests/test_public_hygiene_and_z3.py
+pytest -q tests/test_lean_rust_golden_parity.py tests/test_diffo_golden_parity.py \
+  tests/test_preorder_egraph.py tests/test_hpr2_resolver.py tests/test_ir.py \
+  tests/test_public_hygiene_and_z3.py tests/test_tropical_microscope_v2.py \
+  tests/test_pep_anytime_v2.py
 ```
 
 Optional HPR2 Mathlib premise lookup is strictly opt-in via `NEURAL_DECOMPILE_HPR2_PATH` (`DEFAULT_HPR2_PATH = None`).

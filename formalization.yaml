@@ -63,19 +63,19 @@ related_formalizations:
 automation:
   ai_assisted: true
   primary_model: "Gemini 4 Neon xHigh"
-  notes: "Dual-lane architecture: Lane 1 preserves 36 Mathlib4 v4.36.0 Hilbert-space theorems untouched in formal/; Lane 2 is a 0-dependency Pure-Init Lean 4.37.0 Palomar 5/5 tower (125 public theorems: 37 zero-axiom incl. 4 NonVacuity witnesses, 88 propext-only, 0 Classical.choice) under lean/."
+  notes: "Dual-lane architecture: Lane 1 preserves 36 Mathlib4 v4.36.0 Hilbert-space theorems untouched in formal/; Lane 2 is a 0-dependency Pure-Init Lean 4.37.0 Palomar 5/5 tower (400 public theorems: 190 zero-axiom incl. 6 zero-axiom NonVacuity witnesses, 210 propext-only, 0 Classical.choice, 42 Challenge pins, 15 negative controls) under lean/."
 
 status:
   sorry_count: 0
-  lean_pos_files: 19
-  lean_pos_files_lane1_formal: 11
-  lean_pos_files_lane2_pure_init: 8
-  lean_neg_files: 8
-  public_theorems_pure_init: 125
-  public_theorems_pure_init_zero_axiom: 37
-  public_theorems_pure_init_propext_only: 88
+  lean_pos_files: 27
+  lean_pos_files_lane1_formal: 12
+  lean_pos_files_lane2_pure_init: 15
+  lean_neg_files: 15
+  public_theorems_pure_init: 400
+  public_theorems_pure_init_zero_axiom: 190
+  public_theorems_pure_init_propext_only: 210
   public_theorems_mathlib4_lane1: 36
-  lean_pos_theorems_all_decls: 172
+  lean_pos_theorems_all_decls: 450
   golden_vectors_total: 20
   main_results:
     - declaration: "NeuralDecompileCert.evalSign_sound"
@@ -117,3 +117,27 @@ status:
     - declaration: "NeuralDecompileCert.heavy_ball_beats_gd_strict"
       file: "lean/NeuralDecompileCert/WitnessSOS.lean"
       summary: "Strict cleared-denominator acceleration of Polyak Heavy-Ball over optimal GD"
+    - declaration: "NeuralDecompileCert.TropicalMicroscope.decompiled_44a_sound_and_dominates_hong_perron"
+      file: "lean/NeuralDecompileCert/TropicalMicroscope.lean"
+      summary: "Universal Collatz-Wielandt A^2 Rayleigh soundness and Hong-Perron domination for Target 4.4a (Q_max <= S_max <= min(2m-(n-1), Delta^2))"
+    - declaration: "NeuralDecompileCert.TropicalMicroscope.decompiled_44b_sound_and_dominates_hong_perron"
+      file: "lean/NeuralDecompileCert/TropicalMicroscope.lean"
+      summary: "Universal Mantel-Nosal + P_max soundness and Hong-Perron domination for triangle-free Target 4.4b"
+    - declaration: "NeuralDecompileCert.TropicalMicroscope.decompiled_44c_sound_and_dominates_universal"
+      file: "lean/NeuralDecompileCert/TropicalMicroscope.lean"
+      summary: "Universal Merris + Das/Li-Zhang Laplacian soundness and min(n, 2*Delta) domination for Target 4.4c"
+    - declaration: "NeuralDecompileCert.PepCore.quadForm_nonneg_of_sos_cert"
+      file: "lean/NeuralDecompileCert/PepScheduleCore.lean"
+      summary: "Universal Pure-Init integer SOS quadratic-form PSD soundness engine over arbitrary trajectory vectors"
+    - declaration: "NeuralDecompileCert.Pep.NonconvexT2Mom.beats_optimal_gd"
+      file: "lean/NeuralDecompileCert/Pep/Nonconvex.lean"
+      summary: "Strict certified rate improvement of Nonconvex T=2 Momentum over optimal variable-stepsize GD"
+    - declaration: "NeuralDecompileCert.Pep.NonconvexT4Mom.beats_optimal_gd"
+      file: "lean/NeuralDecompileCert/Pep/Nonconvex.lean"
+      summary: "Strict certified rate improvement of Nonconvex T=4 Momentum over optimal variable-stepsize GD"
+    - declaration: "NeuralDecompileCert.Pep.ConvexOptT5.dual_quadForm_nonneg"
+      file: "lean/NeuralDecompileCert/Pep/ConvexOpt.lean"
+      summary: "Universal dual SOS PSD certificate for Convex L-smooth optimal T=5 stepsize schedule"
+    - declaration: "NeuralDecompileCert.Pep.ConvexAnytimeT3K3.beats_silver_t3_at_K"
+      file: "lean/NeuralDecompileCert/Pep/ConvexAnytimeT3.lean"
+      summary: "Strict certified rate improvement of Convex Anytime T=3 schedule over Silver T=3 at K=3"

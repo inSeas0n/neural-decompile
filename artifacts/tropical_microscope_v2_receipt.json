@@ -1,0 +1,355 @@
+{
+  "schema": "neural_decompile.v2.tropical_microscope.receipt.v1",
+  "wave": 124,
+  "tier": "TIER_C",
+  "execution_rail": "100% CPU-Only (CUDA_VISIBLE_DEVICES=-1, 0 GPU)",
+  "elapsed_sec": 79.74,
+  "dataset_config": {
+    "n_train": 2600,
+    "n_holdout": 1200,
+    "n_adv_cegis": 1000,
+    "graph_orders": "3..24",
+    "seed_train": 20261230,
+    "seed_holdout": 20269999,
+    "seed_adv": 20267777,
+    "zero_formula_labels": true
+  },
+  "diagnostic_4_4a_6feat_honest_kill": {
+    "status": "HONEST_KILL_STAGE0",
+    "reason": "1-step S_max achieves 45.56% strict beat on non-trivial holdouts (<50% Stage-0 gate) due to universal-vertex threshold/split/pineapple graphs where S_0 = 2m - (n-1).",
+    "dag": {
+      "inputs": [
+        "two_m",
+        "n_minus_1",
+        "delta_sq",
+        "p_max",
+        "s_max",
+        "delta_min_nm1"
+      ],
+      "nodes": [],
+      "out_terms": [
+        [
+          "s_max",
+          1
+        ]
+      ],
+      "out_denom": 1,
+      "n_relu_nodes": 0,
+      "n_active_edges": 1,
+      "init_params": 90,
+      "sparsity_pct": 98.89,
+      "trained_on_raw_eigenvalues_only": true,
+      "winning_seed": 101,
+      "cegis_rounds": 0,
+      "cegis_graphs_injected": 0,
+      "final_train_obj": 0.049518,
+      "train_graphs": 2600,
+      "holdout_graphs": 1200,
+      "adversarial_graphs": 1000,
+      "train_violations": 0,
+      "holdout_violations": 0,
+      "adversarial_violations": 0,
+      "mean_train_slack": 4.6971,
+      "mean_holdout_slack": 4.4744
+    },
+    "stage0_metrics_vs_hong_perron": {
+      "n_holdout": 1200,
+      "n_nontrivial": 799,
+      "holdout_violations": 0,
+      "exact_vs_float_max_drift": 0.0,
+      "strict_beat_frac_nontrivial": 0.4556,
+      "mean_gap_reduction_pct": 44.23,
+      "mean_per_graph_gap_reduction_pct": 28.31,
+      "mean_slack_baseline": 8.0227,
+      "mean_slack_decompiled": 4.4744,
+      "stage0_kill_switch_passed": false
+    }
+  },
+  "target_4_4a_general_connected_lambda1_sq": {
+    "status": "CERTIFIED",
+    "discovered_law": "lambda_1(G)^2 <= Q_max = max_u ceil((A^2 S)_u / S_u) <= S_max <= min(2m-(n-1), P_max, Delta^2)",
+    "dag": {
+      "inputs": [
+        "two_m",
+        "n_minus_1",
+        "delta_sq",
+        "p_max",
+        "s_max",
+        "delta_min_nm1",
+        "q_max",
+        "w2_max"
+      ],
+      "nodes": [],
+      "out_terms": [
+        [
+          "q_max",
+          1
+        ]
+      ],
+      "out_denom": 1,
+      "n_relu_nodes": 0,
+      "n_active_edges": 1,
+      "init_params": 152,
+      "sparsity_pct": 99.34,
+      "trained_on_raw_eigenvalues_only": true,
+      "winning_seed": 404,
+      "cegis_rounds": 0,
+      "cegis_graphs_injected": 0,
+      "final_train_obj": 0.018271,
+      "train_graphs": 2600,
+      "holdout_graphs": 1200,
+      "adversarial_graphs": 1000,
+      "train_violations": 0,
+      "holdout_violations": 0,
+      "adversarial_violations": 0,
+      "mean_train_slack": 1.2233,
+      "mean_holdout_slack": 1.1735
+    },
+    "stage0_metrics_vs_hong_perron": {
+      "n_holdout": 1200,
+      "n_nontrivial": 799,
+      "holdout_violations": 0,
+      "exact_vs_float_max_drift": 0.0,
+      "strict_beat_frac_nontrivial": 0.8198,
+      "mean_gap_reduction_pct": 85.37,
+      "mean_per_graph_gap_reduction_pct": 66.16,
+      "mean_slack_baseline": 8.0227,
+      "mean_slack_decompiled": 1.1735,
+      "stage0_kill_switch_passed": true
+    },
+    "z3_audit": {
+      "z3_equiv_all_Z": "unsat",
+      "z3_equiv_on_domain": "unsat",
+      "z3_domination_vs_baseline": "unsat",
+      "z3_strict_separation": "sat",
+      "z3_separation_witness": {
+        "two_m": 4,
+        "n_minus_1": 2,
+        "delta_sq": 2,
+        "p_max": 1,
+        "s_max": 1,
+        "delta_min_nm1": 2,
+        "q_max": 1,
+        "w2_max": 1
+      },
+      "all_z3_passed": true
+    }
+  },
+  "target_4_4b_trifree_connected_lambda1_sq": {
+    "status": "CERTIFIED",
+    "discovered_law": "TriangleFree(G) => lambda_1(G)^2 <= min(m, P_max) <= min(2m-(n-1), Delta^2)",
+    "dag": {
+      "inputs": [
+        "m",
+        "two_m_minus_nm1",
+        "p_max",
+        "delta_sq"
+      ],
+      "nodes": [
+        {
+          "name": "h0",
+          "terms": [
+            [
+              "m",
+              -1
+            ],
+            [
+              "p_max",
+              1
+            ]
+          ]
+        }
+      ],
+      "out_terms": [
+        [
+          "h0",
+          -1
+        ],
+        [
+          "p_max",
+          1
+        ]
+      ],
+      "out_denom": 1,
+      "n_relu_nodes": 1,
+      "n_active_edges": 4,
+      "init_params": 84,
+      "sparsity_pct": 95.24,
+      "trained_on_raw_eigenvalues_only": true,
+      "winning_seed": 101,
+      "cegis_rounds": 0,
+      "cegis_graphs_injected": 0,
+      "final_train_obj": 0.031086,
+      "train_graphs": 2600,
+      "holdout_graphs": 1200,
+      "adversarial_graphs": 1000,
+      "train_violations": 0,
+      "holdout_violations": 0,
+      "adversarial_violations": 0,
+      "mean_train_slack": 3.2057,
+      "mean_holdout_slack": 3.0993
+    },
+    "stage0_metrics_vs_hong_perron": {
+      "n_holdout": 1200,
+      "n_nontrivial": 743,
+      "holdout_violations": 0,
+      "exact_vs_float_max_drift": 0.0,
+      "strict_beat_frac_nontrivial": 0.6972,
+      "mean_gap_reduction_pct": 67.97,
+      "mean_per_graph_gap_reduction_pct": 46.04,
+      "mean_slack_baseline": 9.6751,
+      "mean_slack_decompiled": 3.0993,
+      "stage0_kill_switch_passed": true
+    },
+    "general_graph_violations_if_trifree_guard_dropped": 506,
+    "z3_audit": {
+      "z3_equiv_all_Z": "unsat",
+      "z3_equiv_on_domain": "unsat",
+      "z3_domination_vs_baseline": "unsat",
+      "z3_strict_separation": "sat",
+      "z3_separation_witness": {
+        "m": 3,
+        "two_m_minus_nm1": 4,
+        "p_max": 4,
+        "delta_sq": 4
+      },
+      "all_z3_passed": true
+    }
+  },
+  "target_4_4c_laplacian_mu1": {
+    "status": "CERTIFIED",
+    "discovered_law": "mu_1(G) <= min(merris_ceil, tri_lap) <= min(n, 2*Delta) <= 2*Delta",
+    "dag": {
+      "inputs": [
+        "n",
+        "two_delta",
+        "e_max",
+        "merris_ceil",
+        "tri_lap"
+      ],
+      "nodes": [
+        {
+          "name": "h0",
+          "terms": [
+            [
+              "merris_ceil",
+              1
+            ],
+            [
+              "tri_lap",
+              -1
+            ]
+          ]
+        }
+      ],
+      "out_terms": [
+        [
+          "h0",
+          -1
+        ],
+        [
+          "merris_ceil",
+          1
+        ]
+      ],
+      "out_denom": 1,
+      "n_relu_nodes": 1,
+      "n_active_edges": 4,
+      "init_params": 101,
+      "sparsity_pct": 96.04,
+      "trained_on_raw_eigenvalues_only": true,
+      "winning_seed": 404,
+      "cegis_rounds": 0,
+      "cegis_graphs_injected": 0,
+      "final_train_obj": 0.030387,
+      "train_graphs": 2600,
+      "holdout_graphs": 1200,
+      "adversarial_graphs": 1000,
+      "train_violations": 0,
+      "holdout_violations": 0,
+      "adversarial_violations": 0,
+      "mean_train_slack": 0.6975,
+      "mean_holdout_slack": 0.6741
+    },
+    "stage0_metrics_vs_2delta": {
+      "n_holdout": 1200,
+      "n_nontrivial": 1151,
+      "holdout_violations": 0,
+      "exact_vs_float_max_drift": 0.0,
+      "strict_beat_frac_nontrivial": 0.9522,
+      "mean_gap_reduction_pct": 90.79,
+      "mean_per_graph_gap_reduction_pct": 82.84,
+      "mean_slack_baseline": 7.3174,
+      "mean_slack_decompiled": 0.6741,
+      "stage0_kill_switch_passed": true
+    },
+    "stage0_metrics_vs_min_n_2delta": {
+      "n_holdout": 1200,
+      "n_nontrivial": 595,
+      "holdout_violations": 0,
+      "exact_vs_float_max_drift": 0.0,
+      "strict_beat_frac_nontrivial": 0.6286,
+      "mean_gap_reduction_pct": 58.22,
+      "mean_per_graph_gap_reduction_pct": 42.64,
+      "mean_slack_baseline": 1.6132,
+      "mean_slack_decompiled": 0.6741,
+      "stage0_kill_switch_passed": true
+    },
+    "z3_audit": {
+      "z3_equiv_all_Z": "unsat",
+      "z3_equiv_on_domain": "unsat",
+      "z3_domination_vs_baseline": "unsat",
+      "z3_strict_separation": "sat",
+      "z3_separation_witness": {
+        "n": 3,
+        "two_delta": 3,
+        "e_max": 3,
+        "merris_ceil": 3,
+        "tri_lap": 2
+      },
+      "all_z3_passed": true
+    }
+  },
+  "lean4_audit": {
+    "toolchain": "leanprover/lean4:v4.37.0",
+    "positive_file": "lean/NeuralDecompileCert/TropicalMicroscope.lean",
+    "positive_rc": 0,
+    "positive_theorem_count": 73,
+    "positive_axioms": [
+      "'NeuralDecompileCert.TropicalMicroscope.decompiledTarget44b_eq_min' depends on axioms: [propext]",
+      "'NeuralDecompileCert.TropicalMicroscope.decompiledTarget44c_eq_min' depends on axioms: [propext]",
+      "'NeuralDecompileCert.TropicalMicroscope.rayleigh_a2_weighted_bound' depends on axioms: [propext]",
+      "'NeuralDecompileCert.TropicalMicroscope.sVec_le_hong_universal' depends on axioms: [propext]",
+      "'NeuralDecompileCert.TropicalMicroscope.sVec_le_pMax_universal' depends on axioms: [propext]",
+      "'NeuralDecompileCert.TropicalMicroscope.qMax_dom_sMax_universal' depends on axioms: [propext]",
+      "'NeuralDecompileCert.TropicalMicroscope.decompiled_44a_sound_and_dominates_hong_perron' depends on axioms: [propext]",
+      "'NeuralDecompileCert.TropicalMicroscope.weighted_mantel_universal' depends on axioms: [propext]",
+      "'NeuralDecompileCert.TropicalMicroscope.rayleigh_nosal_trifree_universal' depends on axioms: [propext]",
+      "'NeuralDecompileCert.TropicalMicroscope.rayleigh_pMax_universal' depends on axioms: [propext]",
+      "'NeuralDecompileCert.TropicalMicroscope.decompiled_44b_sound_and_dominates_hong_perron' depends on axioms: [propext]",
+      "'NeuralDecompileCert.TropicalMicroscope.rayleigh_laplacian_le_merris_universal' depends on axioms: [propext]",
+      "'NeuralDecompileCert.TropicalMicroscope.rayleigh_laplacian_le_das_trilap_universal' depends on axioms: [propext]",
+      "'NeuralDecompileCert.TropicalMicroscope.triLap_le_n_and_twoDelta_universal' depends on axioms: [propext]",
+      "'NeuralDecompileCert.TropicalMicroscope.decompiled_44c_sound_and_dominates_universal' depends on axioms: [propext]",
+      "'NeuralDecompileCert.TropicalMicroscope.witness_44a_strict_improvement' depends on axioms: [propext]",
+      "'NeuralDecompileCert.TropicalMicroscope.witness_44b_strict_improvement' depends on axioms: [propext]",
+      "'NeuralDecompileCert.TropicalMicroscope.witness_44b_trifree_guard_necessary' depends on axioms: [propext]",
+      "'NeuralDecompileCert.TropicalMicroscope.witness_44c_strict_improvement' depends on axioms: [propext]"
+    ],
+    "zero_classical_choice": true,
+    "zero_sorry_ax": true,
+    "zero_native_decide": true,
+    "negative_rc": 1,
+    "negative_falsifications_proved": 3,
+    "emitted_defs": {
+      "target_4_4a": "def decompiledTarget44a (_two_m : Int) (_n_minus_1 : Int) (_delta_sq : Int) (_p_max : Int) (_s_max : Int) (_delta_min_nm1 : Int) (q_max : Int) (_w2_max : Int) : Int :=\n  q_max",
+      "target_4_4b": "def decompiledTarget44b (m : Int) (_two_m_minus_nm1 : Int) (p_max : Int) (_delta_sq : Int) : Int :=\n  let h0 := reluInt ((-m) + p_max)\n  (-h0) + p_max",
+      "target_4_4c": "def decompiledTarget44c (_n : Int) (_two_delta : Int) (_e_max : Int) (merris_ceil : Int) (tri_lap : Int) : Int :=\n  let h0 := reluInt (merris_ceil + (-tri_lap))\n  (-h0) + merris_ceil"
+    },
+    "negative_files": [
+      "lean/neg/neg_09_tropical_44a_mutated.lean",
+      "lean/neg/neg_10_tropical_44b_dropped_trifree.lean",
+      "lean/neg/neg_11_tropical_44c_tightened.lean"
+    ]
+  }
+}

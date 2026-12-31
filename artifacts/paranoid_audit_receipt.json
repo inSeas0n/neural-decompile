@@ -3,7 +3,6 @@
   "lean_check_level": "KERNEL_PARANOID",
   "paranoid": true,
   "palomar_ready": true,
-  "check_git_hygiene": true,
   "kernels_passed": [
     "con-leche",
     "con-ron",
@@ -18,9 +17,8 @@
   ],
   "repos_root": "..",
   "site_root": "",
-  "include_staging": true,
+  "include_staging": false,
   "online": false,
-  "duration_ms": 68327,
   "total_repos": 1,
   "failed_repos": 0,
   "repos": [
@@ -31,15 +29,13 @@
       "doi_synced": true,
       "sha256_policy": "full",
       "sha256_verified": true,
-      "sha256_count": 99,
-      "git_hygiene_checked": true,
-      "git_hygiene_clean": true,
+      "sha256_count": 119,
       "lean_lexical_clean": true,
-      "lean_total_files": 28,
-      "lean_pos_files": 20,
-      "lean_neg_files": 8,
-      "lean_pos_theorems": 172,
-      "comparator_hash": "c37cca66f07b93e6afcb7ace4de2e052a5773053138e35336d911a6932b43a16",
+      "lean_total_files": 42,
+      "lean_pos_files": 27,
+      "lean_neg_files": 15,
+      "lean_pos_theorems": 450,
+      "comparator_hash": "663a9f4493d4350aac40b48c57c9193ffbbbf5b54eeb6053b7b81122efd5361f",
       "kernels_passed": [
         "con-leche",
         "con-ron",
@@ -53,15 +49,20 @@
         "ndjson-replay:mathlib_closure_skipped"
       ],
       "paranoid_checked_files": 2,
-      "paranoid_theorems_checked": 24,
+      "paranoid_theorems_checked": 42,
       "palomar_ready": true,
+      "trust_profile": {
+        "checking_class": "C3",
+        "artifact_boundary": "A",
+        "profile": "C3/A"
+      },
       "tex_files": 0,
       "tex_thm_envs": 0,
-      "version": "1.0.0",
-      "version_doi": "10.5281/zenodo.25552907",
+      "version": "2.0.0",
+      "version_doi": "10.5281/zenodo.25552906",
       "violations": []
     }
   ],
   "site_violations": [],
-  "audit_scope": "clean_live_checkout_5kernel_paranoid_dual_lane"
+  "audit_scope": "clean_live_checkout_5kernel_paranoid_dual_lane_v2_0_0"
 }

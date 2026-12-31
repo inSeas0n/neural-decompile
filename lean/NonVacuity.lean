@@ -8,8 +8,11 @@
     2. `checkRuleStep` + `checkBfsPath` executable preorder path (`PreorderSoundness`)
     3. `motzkinPoly`, 3x3 `sylvesterD2`/`sylvesterD3`, and sharp traceless `Mat2` Pauli pair (`WitnessSOS`)
     4. Positive Nesbitt triple, `ZSqrt2` Silver pivot positivity, and Heavy-Ball parameters (`WitnessSOS`)
+    5. Concrete `SimpleGraph` (`S(3,3)` and triangle-free `K_{2,3}`) witnesses (`TropicalMicroscope`)
+    6. Concrete Nonconvex Momentum `T=2` dual PSD & `f_elim = 0` witnesses (`Pep.NonconvexT2Mom`)
+    7. Concrete Convex Anytime `T=3, K=1` & Convex Optimal `T=5` witnesses (`Pep.ConvexAnytimeT3K1`, `Pep.ConvexOptT5`)
 
-  Pure `Init`-only Lean 4.37.0: 0 Mathlib, 0 `sorryAx`, 0 `native_decide`, literally 0 axioms.
+  Pure `Init`-only Lean 4.37.0: 0 Mathlib, 0 `sorryAx`, 0 `native_decide`, 0 `Classical.choice`, strictly `⊆ {propext}`.
 -/
 import NeuralDecompileCert
 
@@ -74,5 +77,43 @@ theorem nonvac_nesbitt_silver_heavy_ball_witness :
     (⟨17, -6⟩ : ZSqrt2).isPos = true ∧
     ((0 : Int) < 1 ∧ (1 : Int) < 3) :=
   ⟨⟨Int.NonNeg.mk 0, Int.NonNeg.mk 1, Int.NonNeg.mk 2⟩, rfl, rfl, ⟨Int.NonNeg.mk 0, Int.NonNeg.mk 1⟩⟩
+
+/-- Concrete witnesses inhabiting `TropicalMicroscope` (`S(3,3)` and `TriangleFree K_{2,3}`). -/
+theorem nonvac_tropical_microscope_witness :
+    TropicalMicroscope.twoM TropicalMicroscope.graphDoubleStar8 = 14 ∧
+    TropicalMicroscope.twoM TropicalMicroscope.graphK23 = 12 ∧
+    TropicalMicroscope.TriangleFree TropicalMicroscope.graphK23 ∧
+    TropicalMicroscope.decompiledTarget44a 14 7 16 16 7 7 6 7 = 6 ∧
+    TropicalMicroscope.decompiledTarget44b 6 8 6 9 = 6 ∧
+    TropicalMicroscope.decompiledTarget44c 8 8 8 6 8 = 6 := by
+  refine ⟨rfl, rfl, ?_, rfl, rfl, rfl⟩
+  intro u v w hu hv hw huv hvw
+  match u, hu with
+  | 0, _ | 1, _ | 2, _ | 3, _ | 4, _ =>
+    match v, hv with
+    | 0, _ | 1, _ | 2, _ | 3, _ | 4, _ =>
+      match w, hw with
+      | 0, _ | 1, _ | 2, _ | 3, _ | 4, _ =>
+        first | exact Bool.noConfusion huv | exact Bool.noConfusion hvw | rfl
+
+/-- Concrete zero-axiom witness inhabiting `Pep.NonconvexT2Mom` dual PSD and `f_elim = 0`. -/
+theorem nonvac_pep_nonconvex_mom_witness :
+    PepCore.allNonneg Pep.NonconvexT2Mom.wInt = true ∧
+    PepCore.allLamNonneg Pep.NonconvexT2Mom.lamList = true ∧
+    PepCore.allZero Pep.NonconvexT2Mom.fElimInt = true ∧
+    PepCore.dot Pep.NonconvexT2Mom.fElimInt [5, 3, 1] = 0 ∧
+    PepCore.allTermsNonneg Pep.NonconvexT2Mom.sosTerms = true ∧
+    (0 : Int) ≤ PepCore.quadForm Pep.NonconvexT2Mom.dualMat [1, 0, 0] :=
+  ⟨rfl, rfl, rfl, rfl, rfl, Int.NonNeg.mk 9634510001391275⟩
+
+/-- Concrete zero-axiom witness inhabiting `Pep.ConvexAnytimeT3K1` and `Pep.ConvexOptT5` SOS certificates. -/
+theorem nonvac_pep_convex_anytime_witness :
+    PepCore.allLamNonneg Pep.ConvexAnytimeT3K1.lamList = true ∧
+    PepCore.allZero Pep.ConvexAnytimeT3K1.fElimInt = true ∧
+    PepCore.allTermsNonneg Pep.ConvexAnytimeT3K1.sosTerms = true ∧
+    PepCore.allLamNonneg Pep.ConvexOptT5.lamList = true ∧
+    PepCore.allZero Pep.ConvexOptT5.fElimInt = true ∧
+    (0 : Int) ≤ PepCore.quadForm Pep.ConvexAnytimeT3K1.dualMat [1, 0, 0, 0, 0] :=
+  ⟨rfl, rfl, rfl, rfl, rfl, Int.NonNeg.mk 127899549525930000⟩
 
 end NonVacuity

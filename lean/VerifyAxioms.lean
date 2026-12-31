@@ -3,13 +3,14 @@ import NonVacuity
 import EmitGoldenVectors
 
 /-!
-# Exhaustive Axiom Audit — All 125 Public Pure-`Init` Theorems & 9 Executable/Emitter Defs
+# Exhaustive Axiom Audit — All 400 Public Pure-`Init` Theorems & 9 Executable/Emitter Defs
 
 Pins `#print axioms` across every public theorem in `SignLattice`,
-`PreorderSoundness`, `WitnessSOS`, and `NonVacuity`, plus the remaining
-7 public `Sign`/`ZSqrt2` defs and `EmitGoldenVectors.buildJson`/`main`:
-strictly `⊆ {propext}` (0 `Classical.choice`, 0 `Quot.sound`, 0 `sorryAx`,
-0 `native_decide`, 0 `Lean.ofReduceBool`).
+`PreorderSoundness`, `WitnessSOS`, `TropicalMicroscope`, `PepScheduleCore`,
+`PepSchedules` (all 15 Nonconvex GD/Momentum, Convex Optimal, and Convex Anytime
+certificates), and `NonVacuity`, plus the 7 public `Sign`/`ZSqrt2` defs and
+`EmitGoldenVectors.buildJson`/`main`: strictly `⊆ {propext}` (0 `Classical.choice`,
+0 `Quot.sound`, 0 `sorryAx`, 0 `native_decide`, 0 `Lean.ofReduceBool`).
 -/
 
 /-- info: 'NeuralDecompileCert.int_sq_nonneg' does not depend on any axioms -/
@@ -496,6 +497,1094 @@ strictly `⊆ {propext}` (0 `Classical.choice`, 0 `Quot.sound`, 0 `sorryAx`,
 #guard_msgs (whitespace := lax) in
 #print axioms NeuralDecompileCert.heavy_ball_lyapunov_psd_cleared
 
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.minInt_le_left' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.minInt_le_left
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.minInt_le_right' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.minInt_le_right
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.le_minInt' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.le_minInt
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.int_sq_nonneg' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.int_sq_nonneg
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.int_le_of_sub_nonneg' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.int_le_of_sub_nonneg
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.int_sub_nonneg_of_le' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.int_sub_nonneg_of_le
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.int_pos_of_nonneg_of_ne' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.int_pos_of_nonneg_of_ne
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.int_two_mul_eq_add' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.int_two_mul_eq_add
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.int_two_mul_le_sq' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.int_two_mul_le_sq
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.int_neg_two_mul_le_sq' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.int_neg_two_mul_le_sq
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.int_four_mul_le_sq_add' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.int_four_mul_le_sq_add
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.int_le_of_mul_le_mul_left_pos' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.int_le_of_mul_le_mul_left_pos
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.int_le_of_mul_le_mul_right_pos' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.int_le_of_mul_le_mul_right_pos
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.int_mul_le_mul_of_nonneg' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.int_mul_le_mul_of_nonneg
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.int_mul4' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.int_mul4
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.sumFin_zero' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.sumFin_zero
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.sumFin_const' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.sumFin_const
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.sumFin_congr' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.sumFin_congr
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.sumFin_add' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.sumFin_add
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.sumFin_sub' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.sumFin_sub
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.sumFin_mul_left' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.sumFin_mul_left
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.sumFin_mul_right' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.sumFin_mul_right
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.sumFin_le' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.sumFin_le
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.sumFin_nonneg' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.sumFin_nonneg
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.sumFin_swap' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.sumFin_swap
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.nat_beq_true_eq' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.nat_beq_true_eq
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.nat_beq_false_ne' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.nat_beq_false_ne
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.sumFin_delta' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.sumFin_delta
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.int_cs_term_expand' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.int_cs_term_expand
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.cauchy_schwarz_sumFin' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.cauchy_schwarz_sumFin
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.cauchy_schwarz_double' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.cauchy_schwarz_double
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.prodFin_pos' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.prodFin_pos
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.prodFinSkip_pos' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.prodFinSkip_pos
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.prodFinSkip_mul' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.prodFinSkip_mul
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.argmaxFin_lt' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.argmaxFin_lt
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.argmaxFin_ge' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.argmaxFin_ge
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.adjInt_symm' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.adjInt_symm
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.adjInt_irrefl' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.adjInt_irrefl
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.adjInt_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.adjInt_nonneg
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.adjInt_le_one' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.adjInt_le_one
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.adjInt_sq' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.adjInt_sq
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.sumSq_nonneg' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.sumSq_nonneg
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.quadFormL2_nonneg' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.quadFormL2_nonneg
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.deg_nonneg' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.deg_nonneg
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.decompiledTarget44b_eq_min' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.decompiledTarget44b_eq_min
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.decompiledTarget44c_eq_min' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.decompiledTarget44c_eq_min
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.entryA2_nonneg' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.entryA2_nonneg
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.entryA2_symm' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.entryA2_symm
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.matMulA2_eq_entryA2' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.matMulA2_eq_entryA2
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.sumSq_matMulA_eq_quadA2' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.sumSq_matMulA_eq_quadA2
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.cleared_amgm_pos' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.cleared_amgm_pos
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.rayleigh_a2_weighted_bound' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.rayleigh_a2_weighted_bound
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.sVec_le_hong_universal' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.sVec_le_hong_universal
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.sVec_le_pMax_universal' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.sVec_le_pMax_universal
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.qMax_dom_sMax_universal' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.qMax_dom_sMax_universal
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.decompiled_44a_sound_and_dominates_hong_perron' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.decompiled_44a_sound_and_dominates_hong_perron
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.weighted_mantel_universal' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.weighted_mantel_universal
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.rayleigh_nosal_trifree_universal' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.rayleigh_nosal_trifree_universal
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.rayleigh_pMax_universal' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.rayleigh_pMax_universal
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.decompiled_44b_sound_and_dominates_hong_perron' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.decompiled_44b_sound_and_dominates_hong_perron
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.cleared_merris_edge' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.cleared_merris_edge
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.rayleigh_laplacian_le_merris_universal' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.rayleigh_laplacian_le_merris_universal
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.quadFormL2_eq_two_xLx' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.quadFormL2_eq_two_xLx
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.two_sumSq_matMulL_eq' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.two_sumSq_matMulL_eq
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.matMulL_diff_identity' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.matMulL_diff_identity
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.sum_nonedge_amgm' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.sum_nonedge_amgm
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.rayleigh_laplacian_le_das_trilap_universal' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.rayleigh_laplacian_le_das_trilap_universal
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.triLap_le_n_and_twoDelta_universal' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.triLap_le_n_and_twoDelta_universal
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.decompiled_44c_sound_and_dominates_universal' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.decompiled_44c_sound_and_dominates_universal
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.witness_44a_strict_improvement' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.witness_44a_strict_improvement
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.witness_44c_strict_improvement' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.witness_44c_strict_improvement
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.witness_44b_strict_improvement' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.witness_44b_strict_improvement
+
+/-- info: 'NeuralDecompileCert.TropicalMicroscope.witness_44b_trifree_guard_necessary' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.TropicalMicroscope.witness_44b_trifree_guard_necessary
+
+/-- info: 'NeuralDecompileCert.PepCore.sq_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.PepCore.sq_nonneg
+
+/-- info: 'NeuralDecompileCert.PepCore.mul_nonneg_of_nonneg' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.PepCore.mul_nonneg_of_nonneg
+
+/-- info: 'NeuralDecompileCert.PepCore.dot_comm' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.PepCore.dot_comm
+
+/-- info: 'NeuralDecompileCert.PepCore.dot_zero_right' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.PepCore.dot_zero_right
+
+/-- info: 'NeuralDecompileCert.PepCore.dot_zero_left' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.PepCore.dot_zero_left
+
+/-- info: 'NeuralDecompileCert.PepCore.dot_scale_left' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.PepCore.dot_scale_left
+
+/-- info: 'NeuralDecompileCert.PepCore.dot_scale_right' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.PepCore.dot_scale_right
+
+/-- info: 'NeuralDecompileCert.PepCore.dot_add_left' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.PepCore.dot_add_left
+
+/-- info: 'NeuralDecompileCert.PepCore.dot_add_right' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.PepCore.dot_add_right
+
+/-- info: 'NeuralDecompileCert.PepCore.matVec_zero' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.PepCore.matVec_zero
+
+/-- info: 'NeuralDecompileCert.PepCore.quadForm_zero' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.PepCore.quadForm_zero
+
+/-- info: 'NeuralDecompileCert.PepCore.matVec_scale' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.PepCore.matVec_scale
+
+/-- info: 'NeuralDecompileCert.PepCore.quadForm_scale' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.PepCore.quadForm_scale
+
+/-- info: 'NeuralDecompileCert.PepCore.matVec_add' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.PepCore.matVec_add
+
+/-- info: 'NeuralDecompileCert.PepCore.list_map_len' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.PepCore.list_map_len
+
+/-- info: 'NeuralDecompileCert.PepCore.matVec_len' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.PepCore.matVec_len
+
+/-- info: 'NeuralDecompileCert.PepCore.quadForm_add' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.PepCore.quadForm_add
+
+/-- info: 'NeuralDecompileCert.PepCore.matVec_outer' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.PepCore.matVec_outer
+
+/-- info: 'NeuralDecompileCert.PepCore.quadForm_outer_self' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.PepCore.quadForm_outer_self
+
+/-- info: 'NeuralDecompileCert.PepCore.vecZero_len' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.PepCore.vecZero_len
+
+/-- info: 'NeuralDecompileCert.PepCore.matZero_len' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.PepCore.matZero_len
+
+/-- info: 'NeuralDecompileCert.PepCore.matZero_row_len' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.PepCore.matZero_row_len
+
+/-- info: 'NeuralDecompileCert.PepCore.vecScale_len' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.PepCore.vecScale_len
+
+/-- info: 'NeuralDecompileCert.PepCore.matScale_len' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.PepCore.matScale_len
+
+/-- info: 'NeuralDecompileCert.PepCore.matScale_row_len' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.PepCore.matScale_row_len
+
+/-- info: 'NeuralDecompileCert.PepCore.vecAdd_len' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.PepCore.vecAdd_len
+
+/-- info: 'NeuralDecompileCert.PepCore.matAdd_len' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.PepCore.matAdd_len
+
+/-- info: 'NeuralDecompileCert.PepCore.matAdd_row_len' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.PepCore.matAdd_row_len
+
+/-- info: 'NeuralDecompileCert.PepCore.outerMat_len' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.PepCore.outerMat_len
+
+/-- info: 'NeuralDecompileCert.PepCore.outerMat_row_len' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.PepCore.outerMat_row_len
+
+/-- info: 'NeuralDecompileCert.PepCore.buildSosMat_shape' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.PepCore.buildSosMat_shape
+
+/-- info: 'NeuralDecompileCert.PepCore.quadForm_buildSosMat_nonneg' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.PepCore.quadForm_buildSosMat_nonneg
+
+/-- info: 'NeuralDecompileCert.PepCore.quadForm_nonneg_of_sos_cert' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.PepCore.quadForm_nonneg_of_sos_cert
+
+/-- info: 'NeuralDecompileCert.PepCore.weightedSumPairs_nonneg' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.PepCore.weightedSumPairs_nonneg
+
+/-- info: 'NeuralDecompileCert.PepCore.weightedSumDescent_nonneg' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.PepCore.weightedSumDescent_nonneg
+
+/-- info: 'NeuralDecompileCert.PepCore.dot_allZero_left' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.PepCore.dot_allZero_left
+
+/-- info: 'NeuralDecompileCert.PepCore.min_sq_le_weightedSqSum' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.PepCore.min_sq_le_weightedSqSum
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT2Gd.weights_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT2Gd.weights_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT2Gd.weights_sum_pos' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT2Gd.weights_sum_pos
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT2Gd.weights_sum_eq_scale' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT2Gd.weights_sum_eq_scale
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT2Gd.nus_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT2Gd.nus_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT2Gd.lams_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT2Gd.lams_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT2Gd.f_elim_exact_zero' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT2Gd.f_elim_exact_zero
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT2Gd.sos_terms_len_ok' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT2Gd.sos_terms_len_ok
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT2Gd.sos_pivots_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT2Gd.sos_pivots_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT2Gd.dual_mat_eq_sos' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT2Gd.dual_mat_eq_sos
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT2Gd.dual_quadForm_nonneg' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT2Gd.dual_quadForm_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT2Gd.f_elim_universal' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT2Gd.f_elim_universal
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT2Gd.min_grad_norm_bound' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT2Gd.min_grad_norm_bound
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT2Gd.beats_constant_h1' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT2Gd.beats_constant_h1
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT3Gd.weights_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT3Gd.weights_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT3Gd.weights_sum_pos' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT3Gd.weights_sum_pos
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT3Gd.weights_sum_eq_scale' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT3Gd.weights_sum_eq_scale
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT3Gd.nus_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT3Gd.nus_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT3Gd.lams_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT3Gd.lams_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT3Gd.f_elim_exact_zero' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT3Gd.f_elim_exact_zero
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT3Gd.sos_terms_len_ok' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT3Gd.sos_terms_len_ok
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT3Gd.sos_pivots_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT3Gd.sos_pivots_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT3Gd.dual_mat_eq_sos' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT3Gd.dual_mat_eq_sos
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT3Gd.dual_quadForm_nonneg' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT3Gd.dual_quadForm_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT3Gd.f_elim_universal' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT3Gd.f_elim_universal
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT3Gd.min_grad_norm_bound' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT3Gd.min_grad_norm_bound
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT3Gd.beats_constant_h1' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT3Gd.beats_constant_h1
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT4Gd.weights_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT4Gd.weights_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT4Gd.weights_sum_pos' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT4Gd.weights_sum_pos
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT4Gd.weights_sum_eq_scale' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT4Gd.weights_sum_eq_scale
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT4Gd.nus_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT4Gd.nus_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT4Gd.lams_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT4Gd.lams_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT4Gd.f_elim_exact_zero' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT4Gd.f_elim_exact_zero
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT4Gd.sos_terms_len_ok' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT4Gd.sos_terms_len_ok
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT4Gd.sos_pivots_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT4Gd.sos_pivots_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT4Gd.dual_mat_eq_sos' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT4Gd.dual_mat_eq_sos
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT4Gd.dual_quadForm_nonneg' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT4Gd.dual_quadForm_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT4Gd.f_elim_universal' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT4Gd.f_elim_universal
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT4Gd.min_grad_norm_bound' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT4Gd.min_grad_norm_bound
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT4Gd.beats_constant_h1' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT4Gd.beats_constant_h1
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT2Mom.weights_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT2Mom.weights_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT2Mom.weights_sum_pos' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT2Mom.weights_sum_pos
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT2Mom.weights_sum_eq_scale' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT2Mom.weights_sum_eq_scale
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT2Mom.nus_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT2Mom.nus_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT2Mom.lams_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT2Mom.lams_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT2Mom.f_elim_exact_zero' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT2Mom.f_elim_exact_zero
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT2Mom.sos_terms_len_ok' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT2Mom.sos_terms_len_ok
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT2Mom.sos_pivots_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT2Mom.sos_pivots_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT2Mom.dual_mat_eq_sos' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT2Mom.dual_mat_eq_sos
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT2Mom.dual_quadForm_nonneg' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT2Mom.dual_quadForm_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT2Mom.f_elim_universal' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT2Mom.f_elim_universal
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT2Mom.min_grad_norm_bound' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT2Mom.min_grad_norm_bound
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT2Mom.beats_constant_h1' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT2Mom.beats_constant_h1
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT2Mom.beats_optimal_gd' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT2Mom.beats_optimal_gd
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT3Mom.weights_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT3Mom.weights_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT3Mom.weights_sum_pos' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT3Mom.weights_sum_pos
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT3Mom.weights_sum_eq_scale' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT3Mom.weights_sum_eq_scale
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT3Mom.nus_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT3Mom.nus_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT3Mom.lams_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT3Mom.lams_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT3Mom.f_elim_exact_zero' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT3Mom.f_elim_exact_zero
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT3Mom.sos_terms_len_ok' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT3Mom.sos_terms_len_ok
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT3Mom.sos_pivots_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT3Mom.sos_pivots_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT3Mom.dual_mat_eq_sos' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT3Mom.dual_mat_eq_sos
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT3Mom.dual_quadForm_nonneg' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT3Mom.dual_quadForm_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT3Mom.f_elim_universal' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT3Mom.f_elim_universal
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT3Mom.min_grad_norm_bound' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT3Mom.min_grad_norm_bound
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT3Mom.beats_constant_h1' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT3Mom.beats_constant_h1
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT3Mom.beats_optimal_gd' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT3Mom.beats_optimal_gd
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT4Mom.weights_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT4Mom.weights_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT4Mom.weights_sum_pos' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT4Mom.weights_sum_pos
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT4Mom.weights_sum_eq_scale' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT4Mom.weights_sum_eq_scale
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT4Mom.nus_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT4Mom.nus_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT4Mom.lams_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT4Mom.lams_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT4Mom.f_elim_exact_zero' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT4Mom.f_elim_exact_zero
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT4Mom.sos_terms_len_ok' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT4Mom.sos_terms_len_ok
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT4Mom.sos_pivots_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT4Mom.sos_pivots_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT4Mom.dual_mat_eq_sos' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT4Mom.dual_mat_eq_sos
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT4Mom.dual_quadForm_nonneg' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT4Mom.dual_quadForm_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT4Mom.f_elim_universal' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT4Mom.f_elim_universal
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT4Mom.min_grad_norm_bound' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT4Mom.min_grad_norm_bound
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT4Mom.beats_constant_h1' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT4Mom.beats_constant_h1
+
+/-- info: 'NeuralDecompileCert.Pep.NonconvexT4Mom.beats_optimal_gd' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.NonconvexT4Mom.beats_optimal_gd
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexOptT4.scale_pos' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexOptT4.scale_pos
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexOptT4.lams_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexOptT4.lams_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexOptT4.f_elim_exact_zero' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexOptT4.f_elim_exact_zero
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexOptT4.sos_terms_len_ok' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexOptT4.sos_terms_len_ok
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexOptT4.sos_pivots_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexOptT4.sos_pivots_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexOptT4.dual_mat_eq_sos' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexOptT4.dual_mat_eq_sos
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexOptT4.dual_quadForm_nonneg' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexOptT4.dual_quadForm_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexOptT4.f_elim_universal' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexOptT4.f_elim_universal
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexOptT4.beats_constant_h15' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexOptT4.beats_constant_h15
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexOptT5.scale_pos' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexOptT5.scale_pos
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexOptT5.lams_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexOptT5.lams_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexOptT5.f_elim_exact_zero' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexOptT5.f_elim_exact_zero
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexOptT5.sos_terms_len_ok' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexOptT5.sos_terms_len_ok
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexOptT5.sos_pivots_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexOptT5.sos_pivots_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexOptT5.dual_mat_eq_sos' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexOptT5.dual_mat_eq_sos
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexOptT5.dual_quadForm_nonneg' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexOptT5.dual_quadForm_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexOptT5.f_elim_universal' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexOptT5.f_elim_universal
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexOptT5.beats_constant_h15' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexOptT5.beats_constant_h15
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT3K1.scale_pos' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT3K1.scale_pos
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT3K1.lams_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT3K1.lams_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT3K1.f_elim_exact_zero' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT3K1.f_elim_exact_zero
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT3K1.sos_terms_len_ok' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT3K1.sos_terms_len_ok
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT3K1.sos_pivots_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT3K1.sos_pivots_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT3K1.dual_mat_eq_sos' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT3K1.dual_mat_eq_sos
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT3K1.dual_quadForm_nonneg' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT3K1.dual_quadForm_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT3K1.f_elim_universal' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT3K1.f_elim_universal
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT3K1.beats_silver_t3_at_K' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT3K1.beats_silver_t3_at_K
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT3K2.scale_pos' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT3K2.scale_pos
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT3K2.lams_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT3K2.lams_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT3K2.f_elim_exact_zero' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT3K2.f_elim_exact_zero
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT3K2.sos_terms_len_ok' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT3K2.sos_terms_len_ok
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT3K2.sos_pivots_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT3K2.sos_pivots_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT3K2.dual_mat_eq_sos' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT3K2.dual_mat_eq_sos
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT3K2.dual_quadForm_nonneg' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT3K2.dual_quadForm_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT3K2.f_elim_universal' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT3K2.f_elim_universal
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT3K2.beats_constant_h15' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT3K2.beats_constant_h15
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT3K2.beats_silver_t3_at_K' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT3K2.beats_silver_t3_at_K
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT3K3.scale_pos' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT3K3.scale_pos
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT3K3.lams_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT3K3.lams_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT3K3.f_elim_exact_zero' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT3K3.f_elim_exact_zero
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT3K3.sos_terms_len_ok' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT3K3.sos_terms_len_ok
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT3K3.sos_pivots_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT3K3.sos_pivots_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT3K3.dual_mat_eq_sos' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT3K3.dual_mat_eq_sos
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT3K3.dual_quadForm_nonneg' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT3K3.dual_quadForm_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT3K3.f_elim_universal' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT3K3.f_elim_universal
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT3K3.beats_constant_h15' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT3K3.beats_constant_h15
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT3K3.beats_silver_t3_at_K' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT3K3.beats_silver_t3_at_K
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT4K1.scale_pos' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT4K1.scale_pos
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT4K1.lams_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT4K1.lams_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT4K1.f_elim_exact_zero' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT4K1.f_elim_exact_zero
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT4K1.sos_terms_len_ok' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT4K1.sos_terms_len_ok
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT4K1.sos_pivots_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT4K1.sos_pivots_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT4K1.dual_mat_eq_sos' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT4K1.dual_mat_eq_sos
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT4K1.dual_quadForm_nonneg' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT4K1.dual_quadForm_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT4K1.f_elim_universal' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT4K1.f_elim_universal
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT4K2.scale_pos' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT4K2.scale_pos
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT4K2.lams_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT4K2.lams_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT4K2.f_elim_exact_zero' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT4K2.f_elim_exact_zero
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT4K2.sos_terms_len_ok' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT4K2.sos_terms_len_ok
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT4K2.sos_pivots_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT4K2.sos_pivots_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT4K2.dual_mat_eq_sos' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT4K2.dual_mat_eq_sos
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT4K2.dual_quadForm_nonneg' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT4K2.dual_quadForm_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT4K2.f_elim_universal' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT4K2.f_elim_universal
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT4K3.scale_pos' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT4K3.scale_pos
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT4K3.lams_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT4K3.lams_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT4K3.f_elim_exact_zero' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT4K3.f_elim_exact_zero
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT4K3.sos_terms_len_ok' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT4K3.sos_terms_len_ok
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT4K3.sos_pivots_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT4K3.sos_pivots_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT4K3.dual_mat_eq_sos' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT4K3.dual_mat_eq_sos
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT4K3.dual_quadForm_nonneg' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT4K3.dual_quadForm_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT4K3.f_elim_universal' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT4K3.f_elim_universal
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT4K3.beats_constant_h15' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT4K3.beats_constant_h15
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT4K4.scale_pos' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT4K4.scale_pos
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT4K4.lams_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT4K4.lams_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT4K4.f_elim_exact_zero' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT4K4.f_elim_exact_zero
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT4K4.sos_terms_len_ok' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT4K4.sos_terms_len_ok
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT4K4.sos_pivots_nonneg' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT4K4.sos_pivots_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT4K4.dual_mat_eq_sos' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT4K4.dual_mat_eq_sos
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT4K4.dual_quadForm_nonneg' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT4K4.dual_quadForm_nonneg
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT4K4.f_elim_universal' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT4K4.f_elim_universal
+
+/-- info: 'NeuralDecompileCert.Pep.ConvexAnytimeT4K4.beats_constant_h15' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralDecompileCert.Pep.ConvexAnytimeT4K4.beats_constant_h15
+
 /-- info: 'NonVacuity.nonvac_sign_ctx_sound_witness' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms NonVacuity.nonvac_sign_ctx_sound_witness
@@ -511,6 +1600,18 @@ strictly `⊆ {propext}` (0 `Classical.choice`, 0 `Quot.sound`, 0 `sorryAx`,
 /-- info: 'NonVacuity.nonvac_nesbitt_silver_heavy_ball_witness' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms NonVacuity.nonvac_nesbitt_silver_heavy_ball_witness
+
+/-- info: 'NonVacuity.nonvac_tropical_microscope_witness' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NonVacuity.nonvac_tropical_microscope_witness
+
+/-- info: 'NonVacuity.nonvac_pep_nonconvex_mom_witness' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NonVacuity.nonvac_pep_nonconvex_mom_witness
+
+/-- info: 'NonVacuity.nonvac_pep_convex_anytime_witness' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms NonVacuity.nonvac_pep_convex_anytime_witness
 
 /-! ### Executable Definitions & Golden-Vector Emitter Closure (`⊆ {propext}`) -/
 

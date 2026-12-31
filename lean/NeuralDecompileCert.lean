@@ -1,3 +1,6 @@
 import NeuralDecompileCert.SignLattice
 import NeuralDecompileCert.PreorderSoundness
 import NeuralDecompileCert.WitnessSOS
+import NeuralDecompileCert.TropicalMicroscope
+import NeuralDecompileCert.PepScheduleCore
+import NeuralDecompileCert.PepSchedules
