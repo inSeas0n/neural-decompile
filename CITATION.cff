@@ -4,8 +4,11 @@ type: software
 title: "NeuralDecompile: Witness-First Neural-to-Lean-4 Decompilation, Preorder E-Graphs & Dual-Lane Pure-Init Lean 4.37.0 Palomar 5/5 Certificates"
 version: "2.0.0"
 date-released: "2026-12-31"
-doi: "10.5281/zenodo.25552906"
+doi: "10.5281/zenodo.25824993"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25824993"
+    description: "Zenodo archival Version DOI for NeuralDecompile v2.0.0"
   - type: doi
     value: "10.5281/zenodo.25552906"
     description: "Zenodo concept DOI representing all versions (latest release)"
@@ -15,7 +18,6 @@ identifiers:
 license: MIT
 repository-code: "https://github.com/inSeas0n/neural-decompile"
 url: "https://jordanendres.com"
-# identifiers: Zenodo Version and Concept DOIs backfilled in Brief B after manual mint.
 authors:
   - given-names: "Jordan D."
     family-names: "Endres"
